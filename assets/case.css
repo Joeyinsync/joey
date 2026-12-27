@@ -365,3 +365,17 @@ body[data-ac="site"] .cta-p{clip-path:polygon(40px 0,calc(100% - 40px) 0,100% 40
 .nxt-in span{font-size:17px;font-weight:600;color:rgb(var(--l2))}
 .nxt-in b{font-family:var(--f-h);font-weight:var(--fw-h);letter-spacing:var(--ls-h);text-transform:var(--tt-h);font-size:calc(clamp(40px,8.4vw,140px)*var(--k-h));line-height:.98}
 @media(prefers-reduced-motion:reduce){.pin{height:auto!important}.pin-in{position:relative!important;height:auto!important;min-height:100svh}}
+.shift-c .h4{font-family:var(--f-h);font-weight:var(--fw-h);letter-spacing:var(--ls-h);text-transform:var(--tt-h);font-size:calc(clamp(22px,2.1vw,34px)*var(--k-h));line-height:1.12;text-wrap:balance}
+.shift-c .h4 b{font-weight:inherit;color:rgb(var(--l2))}
+.gate-t h2{font:700 clamp(32px,5.4vw,88px)/1 var(--f-h);letter-spacing:-.03em;margin-block:12px 20px;text-wrap:balance;text-shadow:0 6px 40px #000}
+.lede{font-size:clamp(18px,1.6vw,24px);line-height:1.5;max-width:60ch;margin-bottom:clamp(24px,4vh,44px)}
+/* Guildstew hero: the promise left, the key art right, the facts as one long menu card */
+.cv.gs .cv-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:center}
+.gs-l .client{width:clamp(150px,15vw,240px);height:auto;margin-bottom:14px;filter:drop-shadow(0 6px 0 rgba(120,44,4,.5))}
+.cv.gs h1{font-size:clamp(33px,min(4.5vw,8vh),76px);line-height:1.06;text-shadow:0 4px 0 #8a3206,0 14px 34px rgba(90,30,0,.5)}
+.cv.gs .sub{margin-top:18px;font-weight:500}
+.gs-r img{width:100%;height:auto;border-radius:30px;border:11px solid #fff6e6;box-shadow:0 12px 0 #a8450a,0 60px 80px -30px rgba(50,14,0,.85);rotate:2.4deg}
+.facts.row4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 26px;padding:16px 30px}
+.facts.row4>div{border:0;padding:8px 0}
+.facts.row4 dt{color:#c2480a}
+@media(max-width:900px){.cv.gs .cv-in{grid-template-columns:minmax(0,1fr)}.facts.row4{grid-template-columns:1fr 1fr;padding:12px 20px}.gs-r{margin-block:8px 16px}}
