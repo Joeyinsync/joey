@@ -467,3 +467,4 @@ html:not(.js) .hand-c{display:flex;flex-wrap:wrap;justify-content:center;gap:18p
 html:not(.js) .tc{position:relative;inset:auto;margin:0;left:auto;top:auto;transform:none}
 html:not(.js) .net7,html.calm .net7{position:relative;inset:auto;gap:30px;align-content:start;padding-block:calc(var(--nav-h) + 30px) 60px}
 html.calm .net7{min-height:100svh}
+.foot a.cr{display:inline;color:#fff;text-decoration:underline;text-underline-offset:3px}
