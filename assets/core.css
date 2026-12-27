@@ -687,3 +687,6 @@ body[data-ac="guildstew"] .skip{color:#2a0d03}
 footer{background:linear-gradient(rgba(var(--glass),.35),rgba(var(--glass),.9));border-top:1px solid rgba(var(--l1),.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
 @media (prefers-reduced-motion:reduce){[data-tilt]{transform:none!important}html.js [data-rv]{translate:none!important}[data-lit] .w{opacity:1}}
+/* footer always sits on its own ground */
+footer{background:linear-gradient(180deg,rgba(var(--glass,8,9,20),.72),rgba(var(--glass,8,9,20),.94) 40%)}
+.foot{color:#d5dbe9}

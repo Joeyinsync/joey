@@ -359,3 +359,5 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
 .mai-t p{color:#eef0fa}
 .dev-c .btn:not(.pri){background:rgba(8,9,24,.9)}
 .ach-r li span{font-size:16px}
+
+.gx .big,.st .big{text-transform:none}

@@ -423,3 +423,20 @@ body[data-ac="guildstew"] .shot figcaption{background:#5a2106;color:#fff1dc}
 .more-in .tag{font:500 16px/1.5 var(--f-d);letter-spacing:0;text-transform:none;color:var(--text-2)}
 .more-in :is(.plan-days,.plan-tracks) *{font-family:var(--f-d);font-size:15px;letter-spacing:0;text-transform:none}
 .hand-note{font-size:16.5px;color:var(--text-2)}
+@media(max-width:900px){
+  .crt figcaption span{display:block;margin-top:3px}
+  body[data-ac="site"] #teasers{padding-block:34px;background:linear-gradient(180deg,transparent,rgba(5,15,19,.86) 8% 92%,transparent)}
+  .days-hd .sec-title{margin-bottom:12px}
+}
+.deep-hd,.ccta{position:relative}
+.deep-hd p{color:var(--text)}
+/* phone: closing words and the next case never fight a picture */
+@media(max-width:900px){
+  .cta7>div:first-child{position:relative;isolation:isolate}
+  .cta7>div:first-child::before{content:"";position:absolute;z-index:-1;inset:-30px -20px;background:linear-gradient(180deg,transparent,rgba(var(--glass),.8) 14% 86%,transparent)}
+  body[data-ac="guildstew"] .cta7>div:first-child::before{background:linear-gradient(180deg,transparent,rgba(140,44,4,.72) 14% 86%,transparent)}
+  .nxt{min-height:0}.nxt img{position:relative;inset:auto;height:34svh;transform:none;display:block}
+  .nxt::after,.nxt[data-ac="guildstew"]::after{display:none}
+  .nxt-in{min-height:0;padding-block:22px 34px;background:rgb(var(--glass))}
+  .nxt[data-ac="guildstew"] .nxt-in{background:#d44c0b}.nxt[data-ac="guildstew"] .nxt-in span{color:#fff}
+}

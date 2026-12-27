@@ -108,7 +108,7 @@
     ' float seam=ss(.035,0.,abs(f-.5)*2.-.0)+ss(.022,.0,abs(fract(wall*2.5+.5)-.5));vec3 col=steel*(1.-seam*.55);',
     ' vec3 lc=mix(vec3(.45,.90,1.),vec3(1.,.42,.20),step(.94,hash1(cell+20.)));',
     ' float strip=(1.-side)*up*(1.-corner)*ss(.17,.12,abs(wall))*ss(.33,.27,abs(f-.5));float pool=exp(-abs(f-.5)*3.);',
-    ' col+=lc*strip*L*2.6;col+=lc*L*pool*((1.-side)*up*.12+side*ss(-1.,1.,wall*sign(1.))*.13+(1.-side)*(1.-up)*.20*exp(-wall*wall*1.6)+corner*.10);',
+    ' col+=lc*strip*L*mix(2.6,.55,step(u_res.x,u_res.y));col+=lc*L*pool*((1.-side)*up*.12+side*ss(-1.,1.,wall*sign(1.))*.13+(1.-side)*(1.-up)*.20*exp(-wall*wall*1.6)+corner*.10);',
     ' float pipe=corner*ss(.16,.0,abs(fract((a.x-a.y)*3.)-.5))+side*(ss(.05,.0,abs(wall-.52))+ss(.03,.0,abs(wall-.40)));col+=vec3(.10,.17,.19)*pipe*(.4+pool*L);',
     ' float fr=(1.-side)*(1.-up)*(1.-corner);col+=fr*vec3(.95,.70,.10)*ss(.045,.03,abs(abs(wall)-.66))*step(.5,fract(tr*5.+wall*.8))*.20*(.3+pool*L);col+=fr*lc*L*ss(.2,.0,abs(wall))*pool*.24*vnoise(vec2(wall*26.,tr*2.6));',
     ' float rib=ss(.07,.03,abs(f-.02))+ss(.07,.03,abs(f-.98));col=mix(col,vec3(.018,.032,.038)+vec3(.30,.55,.62)*ss(.05,.0,abs(abs(f-.5)-.44))*.10*L,rib*.85);',

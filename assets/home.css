@@ -207,3 +207,19 @@
 .soc i{font:700 15px/1 var(--f-d);color:rgb(var(--l2));font-style:normal}
 @media(max-width:900px){.msg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.a1 .ms,.a2 li{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}.a2 .code i{width:11ch;animation:none!important}.a3 li::before{background-size:100% 100%;animation:none!important}}
+/* ── phone: picture on top, words on solid colour underneath, nothing shines through ── */
+@media(max-width:900px){
+  .dk{display:flex;flex-direction:column;min-height:0}
+  .dk-pic{position:relative;inset:auto;height:clamp(190px,30svh,270px);flex:none}
+  .dk-pic::after,.dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,rgb(var(--glass)) 0,transparent 34%)!important}
+  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,#e2540f 0,transparent 30%)!important}
+  .dk-pic img,.dk[data-ac="crimson"] .dk-pic img{width:100%;height:100%;margin:0;object-position:50% 40%;transform:none}
+  .dk[data-ac="guildstew"] .dk-pic img{object-position:78% 40%}
+  .dk-t{align-self:stretch;padding:14px 22px 28px;gap:14px;background:rgb(var(--glass))}
+  .dk[data-ac="guildstew"] .dk-t{background:#e2540f}
+  .dk[data-ac="guildstew"] .dk-n{font-size:clamp(34px,9.4vw,60px);line-height:1.06}
+  .dk-l{font-size:18px}
+  .close>.sec-title,.close>.close-lede{position:relative;z-index:1}
+  .close::before{content:"";position:absolute;z-index:0;inset:0 -20px auto;height:clamp(300px,60svh,520px);background:linear-gradient(180deg,transparent,rgba(5,6,16,.82) 30% 80%,transparent)}
+}
+.close-lede{color:#e6ecf8}
