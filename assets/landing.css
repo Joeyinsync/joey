@@ -119,3 +119,12 @@
 .lp-final p{margin-top:16px;max-width:56ch;color:var(--text-2);font-size:clamp(16px,1.3vw,18.5px);line-height:1.6}
 .lp-final .close-rows{margin-top:var(--s4)}
 @media(max-width:520px){.lp-final .hero-cta .btn{flex:1 1 100%}}
+
+/* the line above the headline */
+.hero-kick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:clamp(18px,3vh,28px);
+  font:500 12.5px/1.2 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.hero-kick .live{width:8px;height:8px;border-radius:50%;background:#3ddc97;flex:none;
+  box-shadow:0 0 0 4px rgba(61,220,151,.14),0 0 14px #3ddc97;animation:live 2.6s var(--e-soft) infinite}
+@keyframes live{50%{box-shadow:0 0 0 7px rgba(61,220,151,.05),0 0 18px #3ddc97}}
+.hero-kick b{color:var(--text);font-weight:500}
+.hero-kick .sep{color:var(--text-3)}

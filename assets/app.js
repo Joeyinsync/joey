@@ -27,7 +27,10 @@
       (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(0);
     }
   }
+  /* a target may sit inside a closed "Read more" row: open it first */
+  var openRowsFor = function () {};
   function scrollToEl(el) {
+    openRowsFor(el);
     if (lenis) lenis.scrollTo(el, { offset: -70 });
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }
@@ -55,77 +58,17 @@
   }
 
   /* ─────────────────────────────────────────────
-     PRELOADER  →  hand-off into the field reveal
+     ARRIVAL  →  hand-off into the field reveal
      ───────────────────────────────────────────── */
-  (function preloader() {
-    var pre = $('#pre');
-    if (!pre) {
-      /* no boot screen: content is on screen at first paint, the field fades up behind it */
-      document.body.classList.add('ready');
-      if (window.__fieldReveal) window.__fieldReveal();
-      if (hasGSAP && !reduced && $('.hero-main')) {
-        gsap.from('.hero-main > *, .hero-side > *', {
-          duration: 1.1, y: 22, opacity: 0, stagger: 0.06, ease: 'expo.out', delay: 0.05, clearProps: 'all'
-        });
-      }
-      return;
+  (function arrive() {
+    /* content is on screen at first paint, the field fades up behind it */
+    document.body.classList.add('ready');
+    if (window.__fieldReveal) window.__fieldReveal();
+    if (hasGSAP && !reduced && $('.hero-main')) {
+      gsap.from('.hero-main > *, .hero-side > *', {
+        duration: 1.1, y: 22, opacity: 0, stagger: 0.06, ease: 'expo.out', delay: 0.05, clearProps: 'all'
+      });
     }
-    var log = $('#preLog'), bar = $('#preBar'), pct = $('#prePct');
-
-    function finish() {
-      document.body.classList.add('ready');
-      if (window.__fieldReveal) window.__fieldReveal();
-      if (hasGSAP) {
-        gsap.to(pre, {
-          duration: 0.9, ease: 'expo.inOut', clipPath: 'inset(0 0 100% 0)',
-          onComplete: function () { pre.remove(); ScrollTrigger.refresh(); }
-        });
-        gsap.from('.hero-in > *, .hero-tags', {
-          duration: 1.2, y: 34, opacity: 0, stagger: 0.07, ease: 'expo.out', delay: 0.42
-        });
-        gsap.from('.nm .ch', {
-          duration: 1.5, yPercent: 108, opacity: 0, stagger: 0.055, ease: 'expo.out', delay: 0.3
-        });
-      } else {
-        pre.remove();
-      }
-    }
-
-    if (reduced) { pre.remove(); document.body.classList.add('ready');
-                   if (window.__fieldReveal) window.__fieldReveal(); return; }
-
-    /* the boot sequence plays once per visit; returning in the same session goes straight in */
-    var seen = false;
-    try { seen = sessionStorage.getItem('joey-boot') === '1'; sessionStorage.setItem('joey-boot', '1'); } catch (e) {}
-    if (seen) { finish(); return; }
-
-    var lines = [
-      'BOOT / interface',
-      'LOAD / typefaces + field',
-      'INDEX / 7 communities · 7 years',
-      'LINK / case archive',
-      'JOEY ONLINE'
-    ];
-    var i = 0, p = 0;
-    var step = setInterval(function () {
-      if (i < lines.length) {
-        if (i) log.appendChild(document.createElement('br'));
-        if (i === lines.length - 1) {
-          log.appendChild(document.createTextNode('JOEY '));
-          var online = document.createElement('b');
-          online.textContent = 'ONLINE';
-          log.appendChild(online);
-        } else log.appendChild(document.createTextNode(lines[i]));
-        i++;
-      }
-      p = Math.min(100, p + 21 + Math.random() * 9);
-      if (bar) bar.style.transform = 'scaleX(' + (p / 100) + ')';
-      if (pct) pct.textContent = String(Math.round(p)).padStart(3, '0');
-      if (i >= lines.length && p >= 100) {
-        clearInterval(step);
-        setTimeout(finish, 200);
-      }
-    }, 120);
   })();
 
   /* ─────────────────────────────────────────────
@@ -248,7 +191,8 @@
      REVEALS + HERO SCROLL TRANSFORM
      ───────────────────────────────────────────── */
   (function motion() {
-    var items = $$('[data-rv]'), masks = $$('.ln-mask');
+    /* anything inside a "Read more" row is revealed when the row opens */
+    var items = $$('[data-rv]').filter(function (e) { return !e.closest('details.more'); }), masks = $$('.ln-mask');
     if (reduced || !hasGSAP) {
       items.concat(masks).forEach(function (e) { e.classList.add('in'); });
       return;
@@ -303,6 +247,97 @@
         scrollTrigger: { trigger: img.closest('.portal'), start: 'top bottom', end: 'bottom top', scrub: 0.8 }
       });
     });
+  })();
+
+  /* ─────────────────────────────────────────────
+     READ MORE — native <details>, opened with light.
+     Without scripts the rows still open and close on their own.
+     ───────────────────────────────────────────── */
+  (function readMore() {
+    var rows = $$('details.more');
+    if (!rows.length) return;
+
+    function settle() {
+      if (lenis && lenis.resize) lenis.resize();
+      if (hasGSAP && window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+    function reveal(d) {
+      $$('[data-rv],.ln-mask', d).forEach(function (el, i) {
+        if (reduced) { el.classList.add('in'); return; }
+        setTimeout(function () { el.classList.add('in'); }, 140 + Math.min(i, 9) * 75);
+      });
+    }
+    function label(d) { $('summary', d).setAttribute('aria-expanded', d.classList.contains('is-open') ? 'true' : 'false'); sync(); }
+
+    function open(d, instant) {
+      if (d.classList.contains('is-open')) return;
+      var b = $('.more-b', d);
+      if (d.__anim) { d.__anim.cancel(); d.__anim = null; }
+      d.open = true;
+      d.classList.add('is-open');
+      reveal(d); label(d);
+      if (instant || reduced || !b.animate) { settle(); return; }
+      var h = b.scrollHeight;
+      d.classList.add('is-moving');
+      d.__anim = b.animate([{ height: '0px' }, { height: h + 'px' }],
+        { duration: clamp(480 + h * 0.22, 560, 1100), easing: 'cubic-bezier(.16,1,.3,1)' });
+      d.__anim.onfinish = function () { d.__anim = null; settle(); };
+      setTimeout(function () { d.classList.remove('is-moving'); }, 950);
+    }
+    function close(d, instant) {
+      if (!d.classList.contains('is-open')) return;
+      var b = $('.more-b', d), h = b.offsetHeight;
+      if (d.__anim) { d.__anim.cancel(); d.__anim = null; }
+      d.classList.remove('is-open', 'is-moving');
+      label(d);
+      /* closing a tall row must not leave the reader stranded further down the page */
+      if (d.getBoundingClientRect().top < 0) {
+        var y = d.getBoundingClientRect().top + scrollY - 90;
+        if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y);
+      }
+      if (instant || reduced || !b.animate) { d.open = false; settle(); return; }
+      d.__anim = b.animate([{ height: Math.min(h, innerHeight) + 'px' }, { height: '0px' }], { duration: 480, easing: 'cubic-bezier(.76,0,.24,1)' });
+      d.__anim.onfinish = function () { d.__anim = null; d.open = false; settle(); };
+    }
+
+    rows.forEach(function (d) {
+      var s = $('summary', d);
+      if (d.open) { d.classList.add('is-open'); reveal(d); }
+      s.addEventListener('click', function (e) {
+        e.preventDefault();
+        d.classList.contains('is-open') ? close(d) : open(d);
+      });
+      /* find-in-page and printing open rows without a click */
+      d.addEventListener('toggle', function () {
+        if (d.open && !d.classList.contains('is-open') && !d.__anim) open(d, true);
+      });
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'more-x'; x.textContent = 'Close this part';
+      x.addEventListener('click', function () { close(d); s.focus({ preventScroll: true }); });
+      $('.more-in', d).appendChild(x);
+    });
+
+    var all = $('[data-deep-all]');
+    function sync() {
+      if (!all) return;
+      var every = rows.every(function (d) { return d.classList.contains('is-open'); });
+      all.setAttribute('aria-expanded', every ? 'true' : 'false');
+      $('span', all).textContent = every ? 'Close everything' : 'Open everything';
+    }
+    if (all) {
+      all.hidden = false;
+      all.addEventListener('click', function () {
+        var every = all.getAttribute('aria-expanded') === 'true';
+        rows.forEach(function (d, i) { every ? close(d, true) : setTimeout(function () { open(d); }, reduced ? 0 : i * 90); });
+      });
+    }
+    rows.forEach(label);
+
+    openRowsFor = function (el) {
+      for (var p = el; p; p = p.parentElement) if (p.matches && p.matches('details.more')) open(p, true);
+    };
+    addEventListener('hashchange', restoreHashTarget);
+    addEventListener('beforeprint', function () { rows.forEach(function (d) { open(d, true); }); });
   })();
 
   /* ─────────────────────────────────────────────
@@ -391,17 +426,17 @@
     var readT = $('#netTitle'), readC = $('#netCopy');
 
     var HUBS = [
-      { k: 'acquisition', l: 'ACQUISITION',  t: 'Acquisition & outreach',
+      { k: 'acquisition', l: 'Acquisition',  t: 'Acquisition & outreach',
         c: 'Bring in the right people through targeted communities, partnerships, creators and direct relationship-building — not empty vanity traffic.' },
-      { k: 'onboarding',  l: 'ONBOARDING',   t: 'Onboarding & first contact',
+      { k: 'onboarding',  l: 'Onboarding',   t: 'Onboarding & first contact',
         c: 'Move a new sign-up toward a real human interaction quickly, then give them a clear path into the culture, systems and people of the community.' },
-      { k: 'engagement',  l: 'ENGAGEMENT',   t: 'Engagement & events',
+      { k: 'engagement',  l: 'Engagement',   t: 'Engagement & events',
         c: 'Recurring events, campaigns, world activity and feedback loops create reasons to return tomorrow instead of letting launch energy evaporate.' },
-      { k: 'governance',  l: 'GOVERNANCE',   t: 'Governance & safety',
+      { k: 'governance',  l: 'Governance',   t: 'Governance & safety',
         c: 'Rules, enforcement tiers, appeals, moderation logs, verification and server security keep expectations clear when pressure arrives.' },
-      { k: 'staff',       l: 'STAFF',        t: 'Staff & ownership',
+      { k: 'staff',       l: 'Staff',        t: 'Staff & ownership',
         c: 'Defined roles, department heads, recruitment, training and handoff turn a founder-dependent server into a team-owned operation.' },
-      { k: 'retention',   l: 'RETENTION',    t: 'Retention & growth',
+      { k: 'retention',   l: 'Retention',    t: 'Retention & growth',
         c: 'Track what keeps people active, listen to member behaviour, adjust structure and turn partnerships into compounding long-term growth.' }
     ];
 
@@ -539,10 +574,10 @@
 
       ctx.beginPath(); ctx.arc(core.x, core.y, 7.5, 0, 6.2832);
       ctx.fillStyle = 'rgb(' + AC + ')'; ctx.fill();
-      ctx.font = '500 9px "Geist Mono", monospace';
+      ctx.font = '600 14px Geist, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(238,242,248,.86)';
-      ctx.fillText('COMMUNITY', core.x, core.y + 26);
+      ctx.fillText('Community', core.x, core.y + 28);
 
       // hubs + labels
       hubs.forEach(function (h, i) {
@@ -555,8 +590,8 @@
           ctx.strokeStyle = 'rgba(' + AC + ',' + g * 0.45 + ')';
           ctx.lineWidth = 1; ctx.stroke();
         }
-        ctx.font = '500 9.5px "Geist Mono", monospace';
-        ctx.fillStyle = g > 0.05 ? 'rgba(238,242,248,.95)' : 'rgba(102,120,141,.9)';
+        ctx.font = '500 ' + (W < 640 ? 13 : 15) + 'px Geist, sans-serif';
+        ctx.fillStyle = g > 0.05 ? 'rgba(238,242,248,1)' : 'rgba(168,182,200,.95)';
         var dxc = h.x - core.x, dyc = h.y - core.y;
         if (Math.abs(dxc) < 40) {
           // hubs sitting on the vertical axis get the label above or below,
@@ -583,7 +618,11 @@
     });
 
     build();
-    addEventListener('resize', function () { build(); }, { passive: true });
+    /* it may start inside a closed "Read more" row, with no size yet */
+    if ('ResizeObserver' in window) new ResizeObserver(function () {
+      if (Math.abs(cv.clientWidth - W) > 1 || Math.abs(cv.clientHeight - H) > 1) { build(); if (!raf) raf = requestAnimationFrame(draw); }
+    }).observe(cv);
+    else addEventListener('resize', function () { build(); }, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         visible = es[0].isIntersecting;
@@ -613,7 +652,7 @@
     $$('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
       if (!href || href.charAt(0) === '#' || a.target === '_blank') return;
-      if (/^(mailto:|tel:|https?:)/i.test(href)) return;
+      if (/^(mailto:|tel:|https?:)/i.test(href) || /\.(webp|png|jpe?g|mp4|pdf)$/i.test(href)) return;   // files are not pages
       if (pageOf(new URL(href, location.href).pathname) === samePage) return;
 
       a.addEventListener('click', function (e) {
@@ -956,6 +995,9 @@
       { t: 'For agencies', u: '/for/agencies', p: 'Path', x: 'Scoped, approved, built and handed over to your team.' },
       { t: 'Guildstew — client project', u: '/guildstew', p: 'Case D', x: 'A Discord built for a Kickstarter community.' },
       { t: 'Project Aurora — 9 → 2,508 messages/day', u: '/aurora', p: 'Case A', x: 'Cold launch to a living 18+ world.' },
+      { t: 'Crimson Network — peak ~1,400 members', u: '/crimson', p: 'Case B', x: 'A staff team that kept running after the handoff.' },
+      { t: 'Site-202 — 4,000+ messages on day one', u: '/site202', p: 'Case C', x: 'Fifty people were waiting before the doors opened.' },
+      { t: 'Sync Games', u: '/games/', p: 'Games', x: 'Small browser games. No accounts, no cookies, no tracking.' },
       { t: 'Book a call', u: 'https://calendly.com/joeyinsync', p: 'Contact', x: 'calendly.com/joeyinsync' },
       { t: 'Email Joey', u: 'mailto:joey@joeyinsync.com', p: 'Contact', x: 'joey@joeyinsync.com' }
     ];
@@ -972,7 +1014,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20261112';
+      sc.src = 'assets/search-index.js?v=20261227-v6';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
