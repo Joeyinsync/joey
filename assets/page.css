@@ -41,3 +41,8 @@
 /* nothing meant to be read is smaller than 14px */
 .proof-q :is(b,span,small,figcaption),.by :is(b,span,small),.voice-chips *,.voice-fig figcaption,.sample *{font-size:max(14.5px,1em)}
 .proof-q figcaption *,.by *{font-size:14.5px}
+/* reading pages: the sky is quieter, first words get a soft shadow */
+:is(.lp-hero-in,.ahero){isolation:isolate}
+.lp-hero-in>div:first-child,.ahero{position:relative}
+.lp-hero-in>div:first-child::before,.ahero::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-18% -20% -18% -34%;background:radial-gradient(closest-side,rgba(5,6,16,.7) 40%,transparent)}
+@media(max-width:900px){.lp-hero-in>div:first-child::before,.ahero::before{inset:-20px -24px;background:linear-gradient(180deg,transparent,rgba(5,6,16,.66) 12% 90%,transparent)}}
