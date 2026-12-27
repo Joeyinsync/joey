@@ -41,8 +41,8 @@
     ' vec3 V=mix(u_ac2,u_tint,u_ta),C=mix(u_ac,u_tint,u_ta*.8);',
     ' float neb=fbm(q*1.7+vec2(u_y*.22,u_t*.02)),neb2=fbm(q*2.6-vec2(u_y*.1,u_t*.03)+4.);',
     ' vec3 col=vec3(.010,.012,.030);col+=V*ss(.42,.95,neb)*.24+C*ss(.45,.95,neb2)*.17;',
-    ' col+=V*a*.55+C*b*.5;col+=vec3(.75,.85,1.)*a*b*2.2;',
-    ' col*=mix(1.,.6,u_soft);col*=1.-ss(.35,1.25,length(p*vec2(.72,1.)))*.55;gl_FragColor=vec4(col*u_in,1.);}'
+    ' col+=V*a*.42+C*b*.36;col+=mix(V,C,.5+.5*sin(p.x*3.))*a*b*.9;',
+    ' col*=mix(1.,.6,u_soft);col*=1.-ss(.35,1.25,length(p*vec2(.72,1.)))*.55;col=1.-exp(-col*1.25);gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
   /* ── arctic: curtains of light over an ice sea. The camera sinks under the ice as you read ── */
@@ -66,7 +66,7 @@
     '  float cr=ss(.055,.0,m2-m1)*(.35+.65*vnoise(g*4.));float deep=ss(.0,.45,d);col+=vec3(.05,.72,.62)*cr*deep*(.32+.30*vnoise(g*1.3+t*.1));col+=vec3(.02,.22,.25)*ss(.5,.0,m2-m1)*deep*.16;',
     '  float ray=fbm(vec2(p.x*3.+d*.8,t*.06));col+=vec3(.04,.40,.38)*ss(.45,.9,ray)*exp(-d*1.8)*deep*.7;}',
     ' vec2 sn=p*vec2(1.,1.);float sno=0.;for(int k=0;k<3;k++){float fk=float(k),sc=9.+fk*8.;vec2 q=sn*sc+vec2(t*(.5+fk*.25)+u_v*.4,t*(1.1+fk*.4)+u_y*sc*.35);vec2 i=floor(q),f=fract(q)-.5;float h=hash(i+fk*7.);sno+=ss(.085,.0,length(f-(vec2(h,fract(h*17.))-.5)*.6))*step(.72,h)*(.7-fk*.17);}',
-    ' col+=vec3(.65,.95,.95)*sno*.45;col*=mix(1.,.62,u_soft);gl_FragColor=vec4(col*u_in,1.);}'
+    ' col+=vec3(.65,.95,.95)*sno*.45;col=1.-exp(-col*1.15);col*=mix(1.,.62,u_soft);gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
   /* ── stew: the inside of a warm orange tavern pot. Steam, embers, broth ── */
@@ -77,8 +77,8 @@
     ' float h=uv.y;float m=w2*.95+w1*.45-.42+(.5-abs(h-.55))*.25;vec3 col=mix(deep,mid,ss(-.05,.62,m));col=mix(col,hot,ss(.45,.95,m)*.75);',
     ' float st=ss(.52,.86,fbm(vec2(p.x*2.2+w1*1.5,p.y*1.1-t*.16-u_y*.4)));col=mix(col,cream,st*.20);',
     ' float wave=-.40+.035*sin(p.x*4.+t*.9)+.02*sin(p.x*9.-t*1.3)+u_end*.05-ss(.0,1.,u_y)*.5+u_end*.46;float sf=p.y-wave;',
-    ' if(sf<0.){vec3 br=mix(vec3(1.,.55,.13),vec3(.62,.18,.02),ss(0.,-.5,sf));float cau=vnoise(vec2(p.x*7.,sf*13.-t*.4)+w1*3.);br+=vec3(1.,.72,.3)*ss(.62,.9,cau)*.45;br+=cream*ss(-.012,0.,sf)*.8;',
-    '  for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2((hash1(fi+3.)-.5)*1.9,wave-.06-fract(hash1(fi)+t*(.05+.05*hash1(fi+8.)))*.0-.05*hash1(fi+5.));float r=.018+.03*hash1(fi+2.);float d=length((p-c)*vec2(1.,1.4));br+=cream*ss(.006,.0,abs(d-r))*.5;}col=br;}',
+    ' float sk=ss(.003,-.003,sf);if(sk>0.){vec3 br=mix(vec3(1.,.55,.13),vec3(.62,.18,.02),ss(0.,-.5,sf));float cau=vnoise(vec2(p.x*7.,sf*13.-t*.4)+w1*3.);br+=vec3(1.,.72,.3)*ss(.62,.9,cau)*.45;br+=cream*ss(-.012,0.,sf)*.8;',
+    '  for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2((hash1(fi+3.)-.5)*1.9,wave-.06-fract(hash1(fi)+t*(.05+.05*hash1(fi+8.)))*.0-.05*hash1(fi+5.));float r=.018+.03*hash1(fi+2.);float d=length((p-c)*vec2(1.,1.4));br+=cream*ss(.006,.0,abs(d-r))*.5;}col=mix(col,br,sk);}',
     ' for(int k=0;k<3;k++){float fk=float(k),s=5.+fk*4.;vec2 g=p*s+vec2(sin(t*.3+fk)*.6,-t*(.45+fk*.2)-u_y*s*.45);vec2 i=floor(g),f=fract(g)-.5;float hh=hash(i+fk*11.);float d=length(f-(vec2(hh,fract(hh*19.))-.5)*.6);col+=vec3(1.,.86,.45)*step(.8,hh)*(ss(.05,.0,d)+.25*exp(-d*9.))*(.55+.45*sin(t*3.+hh*40.));}',
     ' col*=1.-ss(.5,1.2,length(p*vec2(.62,1.)))*.55;gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
@@ -86,7 +86,7 @@
   /* ── rain: the red terminal behind Crimson. Katakana falls, five layers deep ── */
   BG.rain = [
     'uniform sampler2D u_a;',
-    'float glyph(vec2 id,vec2 f,float s){float n=floor(hash(id+floor(u_t*(1.+3.*hash(id.yx))*.35+s))*64.);vec2 c=vec2(mod(n,8.),floor(n/8.));vec2 g=clamp(f,.04,.96);return texture2D(u_a,(c+g)/8.).r;}',
+    'float glyph(vec2 id,vec2 f,float s){float n=floor(hash(id+floor(u_t*(1.+3.*hash(id.yx))*.35+s))*64.);vec2 c=vec2(mod(n,8.),floor(n/8.));vec2 g=clamp(vec2(f.x,1.-f.y),.04,.96);return texture2D(u_a,(c+g)/8.).r;}',
     'void main(){vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;p.x+=(u_m.x-.5)*.03;vec3 col=vec3(.022,.002,.005);',
     ' col+=vec3(.36,.012,.035)*exp(-length(p-vec2(.42-.3*sin(u_cam*3.1),.12))*1.9)*.55+vec3(.22,.0,.02)*fbm(p*2.2+vec2(0.,u_y*.3))*.35;',
     ' for(int k=0;k<4;k++){float fk=float(k),sc=mix(13.,42.,fk/3.),dp=1.-fk*.2;vec2 q=vec2(p.x+(u_m.x-.5)*.05*dp,p.y+u_y*(.42-.09*fk))*sc;q.x+=fk*3.7;',
@@ -113,7 +113,7 @@
     ' float fr=(1.-side)*(1.-up)*(1.-corner);col+=fr*vec3(.95,.70,.10)*ss(.045,.03,abs(abs(wall)-.66))*step(.5,fract(tr*5.+wall*.8))*.20*(.3+pool*L);col+=fr*lc*L*ss(.2,.0,abs(wall))*pool*.24*vnoise(vec2(wall*26.,tr*2.6));',
     ' float rib=ss(.07,.03,abs(f-.02))+ss(.07,.03,abs(f-.98));col=mix(col,vec3(.018,.032,.038)+vec3(.30,.55,.62)*ss(.05,.0,abs(abs(f-.5)-.44))*.10*L,rib*.85);',
     ' float led=side*ss(.05,.0,length(vec2((f-.2)*2.,(wall+.15)*1.)))*step(.45,hash1(cell+41.));col+=vec3(1.,.30,.12)*led*(.4+.6*step(.5,fract(u_t*.7+hash1(cell))))*1.6;',
-    ' col*=exp(-max(z-.42,0.)*.30);vec3 far=vec3(.10,.30,.36)*(1.+.25*sin(u_t*.7));col+=far*ss(.13,.0,m)*(.7+u_end*2.2);col+=vec3(.30,.75,.85)*exp(-m*5.5)*(.25+u_end*.9);',
+    ' col*=exp(-max(z-.42,0.)*.30);col*=1.55;vec3 far=vec3(.10,.30,.36)*(1.+.25*sin(u_t*.7));col+=far*ss(.13,.0,m)*(.7+u_end*2.2);col+=vec3(.30,.75,.85)*exp(-m*5.5)*(.25+u_end*.9);',
     ' float haze=fbm(vec2(p.x*2.+u_t*.04,p.y*3.+u_t*.02));col+=vec3(.05,.13,.15)*haze*.35*ss(.0,.8,1.-m*.5);',
     ' col*=1.-ss(.55,1.25,length(p*vec2(.62,1.)))*.45;gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
@@ -225,7 +225,7 @@
       'vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);}vec3 rx(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);}',
       'void main(){float d=a_r.x*.45,k=clamp((u_k-d)/.55,0.,1.);k=k*k*(3.-2.*k);vec3 A=ry(a_a,u_spin),B=ry(a_b,u_sp2);A=A*u_sa+vec3(u_oa,0.);B=B*u_sb+vec3(u_ob,0.);vec3 p=mix(A,B,k);float mv=k*(1.-k)*4.;v_mv=mv;',
       ' p+=mv*.55*vec3(sin(a_r.y*40.+p.y*3.),cos(a_r.x*50.+p.x*3.),sin(a_r.x*30.));p.y+=sin(u_t*(1.4+a_r.x*2.6)+a_r.y*30.)*.012*(1.+u_flat*2.6);p.x+=cos(u_t*.7+a_r.x*44.)*.008;',
-      ' p=ry(p,(u_m.x-.5)*.22);p=rx(p,-(u_m.y-.5)*.14);float z=p.z+3.1;z=max(z,.25);gl_Position=vec4(p.x*1.62/z/u_asp*1.,p.y*1.62/z,0.,1.);v_z=clamp(1.7-z*.32,.12,1.3);v_r=a_r.y;gl_PointSize=clamp((2.1+a_r.x*2.4)*u_d*2.6/z,1.,11.*u_d);}'
+      ' p=ry(p,(u_m.x-.5)*.22);p=rx(p,-(u_m.y-.5)*.14);float z=p.z+3.1;z=max(z,.25);gl_Position=vec4(p.x*1.62/z/u_asp*1.,p.y*1.62/z,0.,1.);v_z=clamp(1.7-z*.32,.12,1.3);v_r=a_r.y;gl_PointSize=clamp((2.8+a_r.x*a_r.x*4.2)*u_d*2.6/z,1.5,14.*u_d);}'
     ].join('\n'), 'precision mediump float;varying float v_r,v_z,v_mv;uniform vec3 u_a,u_b,u_c;uniform float u_i,u_ta;void main(){vec2 q=gl_PointCoord-.5;float d=length(q);float c=smoothstep(.5,.0,d);vec3 col=mix(u_b,u_a,smoothstep(.2,.8,v_r));col=mix(col,u_c,u_ta*.8);col=mix(col,vec3(1.),smoothstep(.22,.0,d)*.6);gl_FragColor=vec4(col*c*c*v_z*u_i*(1.+v_mv*.6),1.);}');
     /* where each shape stands on a wide screen, and how big */
     var PLACE = { crowd: [0, 0, 1], orbit: [0, 0, 1], globe: [.0, .0, 1.05], ranks: [.95, 0, 1], rings: [0, 0, 1.25], cat: [.0, .0, 1.0] };
@@ -241,7 +241,7 @@
       function spin(f) { return f === 'globe' || f === 'rings' ? S.t * .16 + S.y * .5 : f === 'cat' ? Math.sin(S.t * .4) * .35 : f === 'ranks' ? Math.sin(S.t * .3) * .3 : 0; }
       f1(P, 'u_k', k); f1(P, 'u_t', S.t); f1(P, 'u_asp', W / H); f1(P, 'u_d', dpr); f1(P, 'u_flat', nxt === 'crowd' ? 1 : 0); f2(P, 'u_m', S.mx, S.my);
       f1(P, 'u_spin', spin(cur)); f1(P, 'u_sp2', spin(nxt)); f1(P, 'u_sa', from[2]); f1(P, 'u_sb', to[2]); f2(P, 'u_oa', from[0], from[1]); f2(P, 'u_ob', to[0], to[1]);
-      f3(P, 'u_a', ac); f3(P, 'u_b', ac2); f3(P, 'u_c', S.tint); f1(P, 'u_ta', S.ta); f1(P, 'u_i', S.in_ * (soft ? .5 : .9) * (.42 + .58 * S.dim)); gl.drawArrays(gl.POINTS, 0, n);
+      f3(P, 'u_a', ac); f3(P, 'u_b', ac2); f3(P, 'u_c', S.tint); f1(P, 'u_ta', S.ta); f1(P, 'u_i', S.in_ * (soft ? .6 : 1.25) * (.6 + .4 * S.dim)); gl.drawArrays(gl.POINTS, 0, n);
     };
   }
 
@@ -300,7 +300,7 @@
     var c = document.createElement('canvas'), s = 512; c.width = c.height = s; var x = c.getContext('2d'), k = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF<>_#';
     x.fillStyle = '#000'; x.fillRect(0, 0, s, s); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 50px "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans JP",monospace';
     /* no Japanese font on this machine: draw stroke marks of the same weight instead of empty boxes */
-    x.save(); var has = x.measureText('ア').width !== x.measureText('\uFFFF').width; x.restore(); var r = rnd(11);
+    x.save(); function ink(ch) { x.fillStyle = '#000'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#fff'; x.fillText(ch, 32, 34); return [].join.call(x.getImageData(0, 0, 64, 64).data, ''); } var has = ink('ア') !== ink('ネ'); x.fillStyle = '#000'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#fff'; x.restore(); var r = rnd(11);
     for (var i = 0; i < 64; i++) { var px = (i % 8) * 64 + 32, py = Math.floor(i / 8) * 64 + 34; if (has || i > 45) x.fillText(k[i], px, py); else { x.lineWidth = 6; x.strokeStyle = '#fff'; x.beginPath(); for (var j = 0; j < 3; j++) { var ax = px - 18 + Math.round(r() * 2) * 18, ay = py - 20 + Math.round(r() * 2) * 20, h = r() > .5; x.moveTo(ax, ay); x.lineTo(h ? px + 18 - (ax - px) * .2 : ax + 4, h ? ay + 3 : py + 20); } x.stroke(); } }
     var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return t;
