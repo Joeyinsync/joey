@@ -9,6 +9,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; }, ease = function (t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }, soft = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   if (!play) return;
+  if (calm) document.documentElement.classList.add('calm');
 
   /* a canvas that only draws while you can see it */
   function stage(cv, draw) {
@@ -91,7 +92,7 @@
       t.forEach(function (e, i) { e.classList.toggle('on', v >= at[i][0] && v < at[i][1]); }); li.forEach(function (e, i) { e.classList.toggle('on', v >= lit[i]); });
       var k = ease((v - .47) / .24); num.textContent = k >= 1 ? '4,000+' : Math.round(k * 4000).toLocaleString('en-US');
     }
-    if (calm) { upd(.75); return; } upd(0); play(box, upd);
+    if (calm) { upd(1); return; } upd(0); play(box, upd);
   })();
 
   /* ── Guildstew ── */

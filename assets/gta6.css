@@ -297,3 +297,5 @@ html.js .journey.in::after,html:not(.js) .journey::after{transform:scaleX(1)}
   .sun,.palm{animation:none}
   .journey::after{transform:none!important}
 }
+:is(.tag,.badge,.mo-tag,.pf-label,.g6-eyebrow,.g6-kick,.opt .in,.opt b){font-size:14px!important}
+.g6-date{font-size:14.5px!important}

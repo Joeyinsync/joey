@@ -223,3 +223,15 @@
   .close::before{content:"";position:absolute;z-index:0;inset:0 -20px auto;height:clamp(300px,60svh,520px);background:linear-gradient(180deg,transparent,rgba(5,6,16,.82) 30% 80%,transparent)}
 }
 .close-lede{color:#e6ecf8}
+
+/* desktop: words get a solid half of the card, the picture gets the other half */
+@media(min-width:901px) and (min-height:560px){
+  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(90deg,#e2540f 45%,rgba(226,84,15,.78) 52%,rgba(226,84,15,0) 66%)}
+  .dk[data-ac="guildstew"] .dk-pic img{width:70%;margin-left:30%;object-position:82% 50%}
+  .dk[data-ac="crimson"] .dk-pic{background:linear-gradient(90deg,#0c0003 30%,rgba(12,0,3,.55)),url(/assets/img/crimson-network.webp) 70% 50%/cover}
+  .dk[data-ac="crimson"] .dk-pic::after{background:linear-gradient(90deg,#0c0003 34%,rgba(12,0,3,0) 56%),repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px)}
+  .dk[data-ac="crimson"] .dk-pic img{position:absolute;right:4%;top:50%;width:52%;height:auto;margin:0;aspect-ratio:16/9;object-position:50% 50%;transform:translateY(-50%);border:1px solid rgba(255,70,90,.75);box-shadow:0 0 70px rgba(255,31,58,.45)}
+}
+html:not(.js) .deck{height:auto}html:not(.js) .deck-in{position:static;height:auto;overflow:visible}html:not(.js) .dk-tabs{display:none}
+html:not(.js) .dk-stage{display:grid;gap:22px}html:not(.js) .dk{position:relative;inset:auto;min-height:560px}
+html:not(.js) body{overflow-x:clip}

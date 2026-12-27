@@ -441,3 +441,29 @@ body[data-ac="guildstew"] .shot figcaption{background:#5a2106;color:#fff1dc}
   .nxt[data-ac="guildstew"] .nxt-in{background:#d44c0b}.nxt[data-ac="guildstew"] .nxt-in span{color:#fff}
 }
 .aeth{width:min(240px,60%);height:auto;border-radius:14px;margin-block:6px}
+.plan-n{font-size:14px!important}
+@media(max-width:900px){.days li.on *{font-size:13px}}
+
+/* ── the same story without JavaScript, and without motion ── */
+html:not(.js) .pin{height:auto}
+html:not(.js) .pin-in{position:relative;height:auto;min-height:0;overflow:clip}
+html:not(.js) .pin canvas{display:none}
+html:not(.js) .rl{flex-wrap:wrap;width:auto;justify-content:center}
+html:not(.js) body{overflow-x:clip}
+html:not(.js) .days li:nth-child(1){--h:4}html:not(.js) .days li:nth-child(2){--h:5}html:not(.js) .days li:nth-child(3){--h:144}html:not(.js) .days li:nth-child(4){--h:31}html:not(.js) .days li:nth-child(5){--h:86}html:not(.js) .days li:nth-child(6){--h:114}html:not(.js) .days li:nth-child(7){--h:76}html:not(.js) .days li:nth-child(8){--h:134}html:not(.js) .days li:nth-child(9){--h:135}html:not(.js) .days li:nth-child(10){--h:213}html:not(.js) .days li:nth-child(11){--h:104}html:not(.js) .days li:nth-child(12){--h:172}html:not(.js) .days li:nth-child(13){--h:211}html:not(.js) .days li:nth-child(14){--h:280}
+html:not(.js) .pin[data-days] .pin-in{min-height:760px}
+html:not(.js) .days li b{opacity:1}
+html:not(.js) .days li::before{content:"";position:absolute;left:50%;bottom:100%;width:26px;margin-left:-13px;height:calc(var(--h)*1px);background:linear-gradient(0deg,#16e0c0,#6a8bff);border-radius:4px 4px 0 0}
+html:not(.js) .net7{padding-block:calc(var(--nav-h) + 30px) 60px}
+html:not(.js) .term-s,html.calm .term-s{gap:26px;padding-bottom:22px}
+html:not(.js) .term-s>div,html.calm .term-s>div{grid-area:auto;opacity:1;transform:none}
+html:not(.js) .gate,html.calm .gate{position:relative;inset:auto;padding-block:calc(var(--nav-h) + 40px) 190px}
+html:not(.js) .leaf,html.calm .leaf{display:none}
+html:not(.js) .gate-t,html.calm .gate-t{gap:64px}
+html:not(.js) .gate-t>div,html.calm .gate-t>div{grid-area:auto;opacity:1;transform:none}
+html:not(.js) .camp7 li{color:#fff;border-color:#ffc440}
+html:not(.js) .hand7{position:relative;inset:auto;gap:40px;padding-bottom:60px}
+html:not(.js) .hand-c{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;height:auto;perspective:none}
+html:not(.js) .tc{position:relative;inset:auto;margin:0;left:auto;top:auto;transform:none}
+html:not(.js) .net7,html.calm .net7{position:relative;inset:auto;gap:30px;align-content:start;padding-block:calc(var(--nav-h) + 30px) 60px}
+html.calm .net7{min-height:100svh}
