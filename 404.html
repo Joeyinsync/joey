@@ -11,28 +11,37 @@
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/core.css?v=20261227-v6">
+<link rel="stylesheet" href="/assets/core.css?v=20261227-v7">
 <style>
-  .lost{min-height:100svh;display:grid;align-content:center;gap:var(--s3);padding-block:var(--s6)}
-  .lost .brand{display:flex;align-items:center;gap:12px;font:600 15px/1 var(--f-d)}
-  .lost .brand img{width:32px;height:32px}
-  .lost h1{font:600 clamp(64px,14vw,180px)/.86 var(--f-d);letter-spacing:-.055em;margin-top:var(--s4)}
-  .lost h1 em{font-family:var(--f-e);font-style:italic;font-weight:400;letter-spacing:-.02em;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lost p{color:var(--text-2);font-size:17px;max-width:44ch}
-  .lost .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s2)}
+  body{min-height:100svh;overflow-x:hidden;background:#05040f}
+  body::before,body::after{content:"";position:fixed;z-index:-1;inset:-30%;background:radial-gradient(40% 26% at 30% 60%,rgba(168,85,247,.55),transparent 70%),radial-gradient(38% 22% at 72% 38%,rgba(53,195,243,.45),transparent 70%);filter:blur(30px);animation:drift 16s ease-in-out infinite alternate}
+  body::after{inset:0;filter:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);animation:none}
+  @keyframes drift{to{transform:rotate(14deg) scale(1.16)}}
+  .lost{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;padding-block:60px}
+  .lost .brand{display:flex;align-items:center;gap:12px;font:600 16px/1 var(--f-d)}
+  .lost h1{font:var(--fw-h) clamp(54px,9.6vw,150px)/.9 var(--f-h);letter-spacing:-.035em;margin-top:40px}
+  .lost h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lost p{color:#dfe3f2;font-size:clamp(19px,1.5vw,23px);line-height:1.5;max-width:34ch;margin-top:26px}
+  .lost .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .lost .cat7{width:100%;height:auto;animation:sig 5s steps(1) infinite}
+  @keyframes sig{0%,88%,94%,100%{transform:none;opacity:1}90%{transform:translateX(-14px) skewX(-6deg);opacity:.5}92%{transform:translateX(9px);opacity:.8}}
+  @media(max-width:800px){.lost{grid-template-columns:1fr;gap:10px;align-content:center}.lost .cat7{width:60%;order:-1}.lost h1{margin-top:20px}}
+  @media(prefers-reduced-motion:reduce){body::before,.lost .cat7{animation:none}}
 </style>
 </head>
 <body>
 <main class="wrap lost">
-  <a class="brand" href="/"><img src="/assets/favicon.svg" width="32" height="32" alt="">JOEY</a>
-  <h1>Lost <em>signal.</em></h1>
-  <p>This page doesn't exist. The case studies and everything else are one click away.</p>
-  <div class="row">
-    <a class="btn pri" href="/"><span>Back to the portfolio</span></a>
-    <a class="btn" href="/archive"><span>Browse the archive</span></a>
-    <a class="btn" href="https://calendly.com/joeyinsync" rel="noopener noreferrer"><span>Book a call</span></a>
+  <div>
+    <a class="brand" href="/">Joey in Sync</a>
+    <h1>Lost <em>signal.</em></h1>
+    <p>This page doesn't exist. The case studies and everything else are one click away.</p>
+    <div class="row">
+      <a class="btn pri" href="/"><span>Back to the portfolio</span></a>
+      <a class="btn" href="/archive"><span>Browse the archive</span></a>
+      <a class="btn" href="https://calendly.com/joeyinsync" rel="noopener noreferrer"><span>Book a call</span></a>
+    </div>
   </div>
+  <img class="cat7" src="/assets/favicon.svg" width="400" height="400" alt="">
 </main>
 </body>
 </html>
