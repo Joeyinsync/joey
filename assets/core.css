@@ -248,19 +248,17 @@ section[id],div[id].chapter{scroll-margin-top:calc(var(--nav-h) + 24px)}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;position:relative;z-index:1}
 
 /* ═══ SHARED FOOTER ═════════════════════════════════════════ */
-footer{border-top:1px solid var(--line);position:relative;z-index:3;background:var(--void)}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
-  font:400 13px/1.6 var(--f-d);color:var(--text-3)}
-.foot>div{padding:20px var(--s2);border-right:1px solid var(--line)}
-.foot>div:last-child{border-right:0}
-.foot .k{display:block;font:500 11.5px/1.4 var(--f-m);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--text-3);margin-bottom:9px}
-.foot a{display:inline-flex;align-items:center;min-height:44px}
-.foot a:hover{color:var(--ac)}
-@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}
-  .foot>div{border-bottom:1px solid var(--line)}
-  .foot>div:nth-child(2n){border-right:0}}
-@media(max-width:480px){.foot{grid-template-columns:1fr}.foot>div{border-right:0}}
+footer{position:relative;z-index:3}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:34px clamp(20px,4vw,64px);padding-block:clamp(40px,6vh,64px);font-size:15.5px;line-height:1.5;color:var(--text-2)}
+.foot>div:not(.foot-me){display:grid;align-content:start}
+.foot .k{color:rgb(var(--l2));font-weight:600;margin-bottom:8px}
+.foot a{display:flex;align-items:center;min-height:38px;overflow-wrap:anywhere}
+.foot a:hover{color:var(--text)}
+.foot-b{gap:16px;font-family:var(--f-h);font-weight:var(--fw-h);letter-spacing:var(--ls-h);text-transform:var(--tt-h);font-size:calc(clamp(26px,2.9vw,44px)*var(--k-h));line-height:1;color:var(--text)}
+.foot-me p{margin:14px 0 16px;max-width:34ch}
+.foot-socials{display:flex;flex-wrap:wrap;gap:0 20px}.foot-socials a{font-weight:600;color:var(--text)}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}.foot-me{grid-column:1/-1}}
+@media(pointer:coarse){.foot a{min-height:44px}}
 
 /* ═══ REVEALS ═══ */
 html.js [data-rv]{opacity:0;transform:translateY(26px)}
@@ -687,8 +685,5 @@ body[data-ac="guildstew"] .skip{color:#2a0d03}
 
 /* footer stands in the same world */
 footer{background:linear-gradient(rgba(var(--glass),.35),rgba(var(--glass),.9));border-top:1px solid rgba(var(--l1),.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.foot{color:var(--text-2)}.foot .k{color:rgb(var(--l2));font-family:var(--f-d);letter-spacing:0;text-transform:none;font-size:14px;font-weight:600}
-.foot>div{border-color:var(--line)}
-@media(max-width:480px){.foot{grid-template-columns:1fr 1fr}.foot>div{padding:18px 12px 18px 0}.foot>div:first-child{grid-column:1/-1}}
 
 @media (prefers-reduced-motion:reduce){[data-tilt]{transform:none!important}html.js [data-rv]{translate:none!important}[data-lit] .w{opacity:1}}

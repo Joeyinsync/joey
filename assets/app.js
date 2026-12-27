@@ -275,7 +275,6 @@
       if (i === cur) return; cur = i;
       cards.forEach(function (c, k) { c.classList.toggle('on', k === i); });
       tabs.forEach(function (c, k) { c.classList.toggle('on', k === i); });
-      if (window.__world) { var c = cards[i] && cards[i].getAttribute('data-rgb'); window.__world.tint(c ? c.split(',').map(function (v) { return v / 255; }) : null, c ? .92 : 0); }
     }
     if (reduced) { d.classList.add('flat'); return; }
     play(d, function (p) {
@@ -284,14 +283,28 @@
       cards.forEach(function (c, i) {
         var q = x - i, t;
         if (q < 0) { var k = Math.min(1, -q); k = k * k * (3 - 2 * k); t = 'translate3d(0,' + (k * 108) + '%,' + (k * 120) + 'px) rotateX(' + (-k * 34) + 'deg) rotateZ(' + (k * (i % 2 ? 5 : -5)) + 'deg)'; }
-        else { var b = Math.max(0, q - .35); t = 'translate3d(0,' + (-b * 5.4) + '%,' + (-b * 130) + 'px) rotateX(' + (b * 1.2) + 'deg)'; }
+        else { var b = Math.max(0, q - .35); t = 'translate3d(0,' + (-b * 3) + '%,' + (-b * 130) + 'px)'; }
         c.style.transform = t; c.style.setProperty('--sh', clamp((q - .5) * .55, 0, .82)); c.style.visibility = q < -1.02 ? 'hidden' : 'visible';
         c.style.setProperty('--px', clamp(q, -1, 1).toFixed(3));
       });
       set(clamp(Math.floor(x + .42), 0, n - 1));
     });
-    plays[plays.length - 1].out = function () { cur = -1; if (window.__world) window.__world.tint(null, 0); };
     tabs.forEach(function (t, i) { t.addEventListener('click', function () { var r = d.getBoundingClientRect(), y = r.top + scrollY + (r.height - innerHeight) * ((i + .2) / (n - .55)); if (lenis) lenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' }); }); });
+  })();
+
+  /* the light behind the page takes the colour of whoever is being talked about */
+  (function tint() {
+    var list = $$('[data-tint]'), deck = $('[data-deck]'), now = '';
+    if (!list.length && !deck) return;
+    function look() {
+      if (!window.__world) return;
+      var mid = innerHeight * .5, c = '';
+      list.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) c = e.getAttribute('data-tint'); });
+      if (deck) { var r = deck.getBoundingClientRect(), on = $('.dk.on', deck); if (on && r.top < mid && r.bottom > mid) c = on.getAttribute('data-rgb'); }
+      if (c === now) return; now = c;
+      window.__world.tint(c ? c.split(',').map(function (v) { return v / 255; }) : null, c ? .92 : 0);
+    }
+    addEventListener('scroll', function () { requestAnimationFrame(look); }, { passive: true }); addEventListener('load', look);
   })();
 
   /* the contact message writes itself from three answers */
