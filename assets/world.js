@@ -270,7 +270,7 @@
       gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.useProgram(P.p); clearAttr(); attr(P, b, [['a_p', 3], ['a_n', 3], ['a_uv', 2], ['a_bc', 3]], 11); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx); f1(P, 'u_asp', W / H); f1(P, 'u_a', S.in_ * (.5 + .5 * S.dim));
       D.slice(1).sort(function (a, b) { return a.z - b.z; }).forEach(function (o) {
         var span = 4.4 + Math.abs(o.z) * 1.3, y = ((o.y * span + S.y * .85 * o.p) % span) - span / 2, asp = W / H;
-        gl.uniformMatrix3fv(P.u.u_r, false, mat(o.a + S.y * 1.7 * o.p + S.t * .12, o.a * 2 + S.y * 1.1 + S.t * .17, o.a)); f3(P, 'u_o', [o.x * asp * (1 + Math.abs(o.z) * .3) - (S.mx - .5) * .25 * o.p, y, o.z]); f1(P, 'u_s', o.s * (asp < 1 ? .7 : 1)); f3(P, 'u_c1', COL[o.c][0]); f3(P, 'u_c2', COL[o.c][1]); f3(P, 'u_ink', COL[o.c][2]); f1(P, 'u_f', Math.min(.7, Math.abs(o.z) * .2)); gl.drawArrays(gl.TRIANGLES, 0, 60);
+        gl.uniformMatrix3fv(P.u.u_r, false, mat(o.a + S.y * 1.7 * o.p + S.t * .12, o.a * 2 + S.y * 1.1 + S.t * .17, o.a)); f3(P, 'u_o', [o.x * asp * (1 + Math.abs(o.z) * .3) - (S.mx - .5) * .25 * o.p, y, o.z]); f1(P, 'u_s', o.s * (asp < 1 ? .7 : 1)); f3(P, 'u_c1', COL[o.c][0]); f3(P, 'u_c2', COL[o.c][1]); f3(P, 'u_ink', COL[o.c][2]); f1(P, 'u_f', Math.min(.78, Math.abs(o.z) * .2 + (o.x < 0 ? .42 : 0))); gl.drawArrays(gl.TRIANGLES, 0, 60);
       });
       gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND);
     };

@@ -24,21 +24,18 @@
 <meta name="twitter:title" content="Sync Games">
 <meta name="twitter:description" content="Small, strange games you play right in your browser. No accounts. No cookies. No tracking.">
 <meta name="twitter:image" content="https://joeyinsync.com/assets/img/og-games.jpg">
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/tektur-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/core.css?v=20261227-v6">
-<link rel="stylesheet" href="/assets/games.css?v=20261227-v6">
+<link rel="stylesheet" href="/assets/core.css?v=20261227-v7">
+<link rel="stylesheet" href="/assets/store.css?v=20261227-v7">
 <script src="/assets/js-on.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://joeyinsync.com/games/#page","url":"https://joeyinsync.com/games/","name":"Sync Games","description":"Browser games by Joey in Sync: The Internet Graveyard and Nobody Reads #rules are coming soon, three more are in development.","inLanguage":"en","dateModified":"2026-12-27T12:00:00+01:00","isPartOf":{"@type":"WebSite","@id":"https://joeyinsync.com/#website","url":"https://joeyinsync.com/","name":"Joey"},"author":{"@type":"Person","@id":"https://joeyinsync.com/#joey","name":"Joey","url":"https://joeyinsync.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Internet Graveyard","url":"https://joeyinsync.com/games/internet-graveyard/"},{"@type":"ListItem","position":2,"name":"Nobody Reads #rules","url":"https://joeyinsync.com/games/nobody-reads-rules/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Joey","item":"https://joeyinsync.com/"},{"@type":"ListItem","position":2,"name":"Sync Games","item":"https://joeyinsync.com/games/"}]}]}</script>
 </head>
 
-<body class="sg">
+<body class="store" data-world="wall">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="veil" id="veil" aria-hidden="true"><div class="veil-t" id="veilT"></div></div>
-<div class="cur" id="cur" aria-hidden="true"><span class="cur-lab" id="curLab"></span></div>
-<div class="cur-d" id="curD" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
@@ -55,7 +52,7 @@
   </nav>
   <div class="nav-act">
     <button class="nav-search" type="button" data-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>⌘K</kbd></button>
-    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer" data-cur="Book">Book a call</a>
+    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
 </header>
@@ -77,105 +74,205 @@
 
 <main id="main" class="st">
 
-<section class="wrap" id="top">
-  <div class="st-hd">
-    <h1 class="sync" data-rv>Sync Games</h1>
-    <p data-rv data-rv-d="1">The games I make after the community work is done. Small, a bit strange, and played right in your browser.</p>
+<!-- ══ THE FRONT OF THE STORE ════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-h">
+      <h1><span>Sync</span> <span>Games</span></h1>
+      <p>The games I make after the community work is done. Small, a bit strange, and played right in your browser.</p>
+    </div>
+    <div class="bar">
+      <nav aria-label="In this store"><a href="#soon">Coming soon <b>2</b></a><a href="#workshop">In the workshop <b>3</b></a><a href="#data">Trackers <b>0</b></a><a href="#ai">Made with AI</a></nav>
+      <div class="bar-q" data-find hidden><input id="find" type="search" placeholder="search the store" aria-label="Search the store" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><ul id="find-r" role="listbox" aria-label="Games found" hidden></ul></div>
+    </div>
   </div>
-  <nav class="st-bar" aria-label="In this store" data-rv data-rv-d="2"><a href="#soon">Coming soon <b>2</b></a><a href="#workshop">In the workshop <b>3</b></a><a href="#data">Trackers <b>0</b></a><a href="#ai">Made with AI</a></nav>
+
+  <div class="fe" data-fe role="group" aria-roledescription="carousel" aria-label="Featured games">
+    <ul class="fe-t">
+      <li class="fe-s g-ig" data-cap data-wall="/assets/games/ig/poster.webp" data-wall-dim="1" aria-roledescription="slide" aria-label="1 of 5">
+        <div class="cap">
+          <a class="cap-m" href="/games/internet-graveyard/" data-to="The Internet Graveyard" aria-label="Open the page of The Internet Graveyard"><video data-inview muted loop playsinline preload="none" poster="/assets/games/ig/poster.webp" width="960" height="540" aria-hidden="true" tabindex="-1"><source src="/assets/games/ig/loop.mp4" type="video/mp4"></video></a>
+          <div class="cap-s">
+            <h2><a href="/games/internet-graveyard/" data-to="The Internet Graveyard">The Internet Graveyard</a></h2>
+            <p>144 dead websites. One lantern. Come and say goodbye.</p>
+            <div class="th" role="group" aria-label="Pictures from The Internet Graveyard"><button type="button" data-src="/assets/games/ig/vine.webp" aria-label="Show picture: the grave of Vine, open"><img src="/assets/games/ig/vine-s.webp" width="320" height="180" alt=""></button><button type="button" data-src="/assets/games/ig/msn.webp" aria-label="Show picture: the grave of MSN Messenger waking up in the rain"><img src="/assets/games/ig/msn-s.webp" width="320" height="180" alt=""></button><button type="button" data-src="/assets/games/ig/arcade.webp" aria-label="Show picture: the arcade cabinet Save the Internet"><img src="/assets/games/ig/arcade-s.webp" width="320" height="180" alt=""></button><button type="button" data-src="/assets/games/ig/map.webp" aria-label="Show picture: the whole graveyard from above"><img src="/assets/games/ig/map-s.webp" width="320" height="180" alt=""></button></div>
+            <p class="cap-g"><b>Coming soon</b><span>Free</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="fe-s g-nrr" data-cap data-wall="/assets/games/nrr/gregs.webp" data-wall-dim=".9" data-wall-off aria-roledescription="slide" aria-label="2 of 5">
+        <div class="cap">
+          <a class="cap-m" href="/games/nobody-reads-rules/" data-to="Nobody Reads #rules" aria-label="Open the page of Nobody Reads #rules"><video data-inview muted loop playsinline preload="none" poster="/assets/games/nrr/title.webp" width="960" height="540" aria-hidden="true" tabindex="-1"><source src="/assets/games/nrr/loop.mp4" type="video/mp4"></video></a>
+          <div class="cap-s">
+            <h2><a href="/games/nobody-reads-rules/" data-to="Nobody Reads #rules">Nobody <em>reads</em> #rules</a></h2>
+            <p>Run a Discord server through launch week. You are the cat. Do not press the red button.</p>
+            <div class="th" role="group" aria-label="Pictures from Nobody Reads #rules"><button type="button" data-src="/assets/games/nrr/goblin.webp" aria-label="Show picture: a member asks if a goblin with two heads is a feature"><img src="/assets/games/nrr/goblin-s.webp" width="320" height="180" alt=""></button><button type="button" data-src="/assets/games/nrr/gregs.webp" aria-label="Show picture: a crowd of identical men called Greg"><img src="/assets/games/nrr/gregs-s.webp" width="320" height="180" alt=""></button><button type="button" data-src="/assets/games/nrr/door.webp" aria-label="Show picture: a walking gift card at the door on launch night"><img src="/assets/games/nrr/door-s.webp" width="320" height="180" alt=""></button><button type="button" data-src="/assets/games/nrr/everyone.webp" aria-label="Show picture: the word @everyone across the house"><img src="/assets/games/nrr/everyone-s.webp" width="320" height="180" alt=""></button></div>
+            <p class="cap-g"><b>Coming soon</b><span>Free</span></p>
+          </div>
+        </div>
+      </li>
+      <li class="fe-s g-nit" data-wall="/assets/games/soon/nit-board.webp" data-wall-dim="1" data-wall-off aria-roledescription="slide" aria-label="3 of 5">
+        <div class="cap">
+          <a class="cap-m" href="#workshop" data-panel="nit" aria-label="Look inside Nobody Is Typing"><img src="/assets/games/soon/nobody-is-typing.webp" width="1200" height="675" alt="Nobody Is Typing: a desk with an old monitor in a dark office" loading="lazy"></a>
+          <div class="cap-s"><h2><a href="#workshop" data-panel="nit">Nobody Is Typing</a></h2><p>Someone is typing. But is anyone there?</p><p>Six nights, a wall of lamps, and one question you will start asking about everyone.</p><div class="th" role="group" aria-label="Pictures from Nobody Is Typing"><button type="button" data-src="/assets/games/soon/nit-board.webp" aria-label="Show picture: sixteen lamps, one for every stranger"><img src="/assets/games/soon/nit-board.webp" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/soon/nit-office.webp" aria-label="Show picture: the office at night"><img src="/assets/games/soon/nit-office.webp" alt="" loading="lazy"></button></div><p class="cap-g"><b>In development</b></p></div>
+        </div>
+      </li>
+      <li class="fe-s g-tbm" data-wall="/assets/games/soon/tbm-city.webp" data-wall-dim="1" data-wall-off aria-roledescription="slide" aria-label="4 of 5">
+        <div class="cap">
+          <a class="cap-m" href="#workshop" data-panel="tbm" aria-label="Look inside The Big Mute"><img src="/assets/games/soon/the-big-mute.webp" width="1200" height="675" alt="The Big Mute: a man in a hat in front of a city built from switchboards" loading="lazy"></a>
+          <div class="cap-s"><h2><a href="#workshop" data-panel="tbm">The Big Mute</a></h2><p>Everyone has a story. Someone is lying.</p><p>The chat log is the crime scene.</p><div class="th" role="group" aria-label="Pictures from The Big Mute"><button type="button" data-src="/assets/games/soon/the-big-mute-velvet-rope.webp" aria-label="Show picture: a night club behind a velvet rope"><img src="/assets/games/soon/the-big-mute-velvet-rope.webp" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/soon/tbm-city.webp" aria-label="Show picture: the city that types"><img src="/assets/games/soon/tbm-city.webp" alt="" loading="lazy"></button></div><p class="cap-g"><b>In development</b></p></div>
+        </div>
+      </li>
+      <li class="fe-s g-hum" data-wall="/assets/games/soon/humanarium.webp" data-wall-dim="1" data-wall-off aria-roledescription="slide" aria-label="5 of 5">
+        <div class="cap">
+          <a class="cap-m" href="#workshop" data-panel="hum" aria-label="Look inside Humanarium"><img src="/assets/games/soon/humanarium-soil.webp" width="1200" height="675" alt="Humanarium: friendships and grudges glow as roots under a tiny garden" loading="lazy"></a>
+          <div class="cap-s"><h2><a href="#workshop" data-panel="hum">Humanarium</a></h2><p>Build a community. Watch humanity happen.</p><p>They are very small, they have opinions, and they have started to notice you.</p><div class="th" role="group" aria-label="Pictures from Humanarium"><button type="button" data-src="/assets/games/soon/humanarium.webp" aria-label="Show picture: the jar on the windowsill"><img src="/assets/games/soon/humanarium.webp" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/soon/humanarium-soil.webp" aria-label="Show picture: what grows under the soil"><img src="/assets/games/soon/humanarium-soil.webp" alt="" loading="lazy"></button></div><p class="cap-g"><b>In development</b></p></div>
+        </div>
+      </li>
+    </ul>
+    <div class="fe-c">
+      <button class="fe-b" type="button" data-prev aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <div class="fe-d"><button type="button" aria-label="Show The Internet Graveyard" aria-current="true"><img src="/assets/games/ig/key.webp" width="920" height="388" alt=""><i></i></button><button type="button" aria-label="Show Nobody Reads #rules"><img src="/assets/games/nrr/key.webp" width="920" height="388" alt=""><i></i></button><button type="button" aria-label="Show Nobody Is Typing"><img src="/assets/games/soon/nobody-is-typing.webp" width="1200" height="675" alt="" loading="lazy"><i></i></button><button type="button" aria-label="Show The Big Mute"><img src="/assets/games/soon/the-big-mute.webp" width="1200" height="675" alt="" loading="lazy" style="object-position:50% 8%"><i></i></button><button type="button" aria-label="Show Humanarium"><img src="/assets/games/soon/humanarium.webp" width="1100" height="1121" alt="" loading="lazy" style="object-position:50% 62%"><i></i></button></div>
+      <button class="fe-b" type="button" data-next aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+      <button class="fe-b" type="button" data-hold aria-label="Pause the slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+    </div>
+  </div>
 </section>
 
-<section class="wrap" id="soon" aria-label="Coming soon">
-  <article class="sg-cap g-ig" data-cap style="--bg:url(games/ig/bg.webp)" data-rv>
-    <div class="sg-cap-in">
-      <a class="sg-main" href="/games/internet-graveyard/" data-to="The Internet Graveyard" aria-label="Open the page of The Internet Graveyard"><video data-inview muted loop playsinline preload="none" poster="/assets/games/ig/title.webp" width="960" height="540" aria-hidden="true" tabindex="-1"><source src="/assets/games/ig/loop.mp4" type="video/mp4"></video></a>
-      <div class="sg-side">
-        <h2><a href="/games/internet-graveyard/" data-to="The Internet Graveyard">The Internet Graveyard</a></h2>
-        <p>144 dead websites. One lantern. Come and say goodbye.</p>
-        <div class="sg-th" role="group" aria-label="Pictures from The Internet Graveyard"><button type="button" data-src="/assets/games/ig/vine.webp" aria-label="Show picture: the grave of Vine, open"><img src="/assets/games/ig/vine-s.webp" width="320" height="180" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/ig/msn.webp" aria-label="Show picture: the grave of MSN Messenger waking up in the rain"><img src="/assets/games/ig/msn-s.webp" width="320" height="180" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/ig/arcade.webp" aria-label="Show picture: the arcade cabinet Save the Internet"><img src="/assets/games/ig/arcade-s.webp" width="320" height="180" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/ig/map.webp" aria-label="Show picture: the whole graveyard from above"><img src="/assets/games/ig/map-s.webp" width="320" height="180" alt="" loading="lazy"></button></div>
-        <div class="sg-go"><p class="sg-soon">Coming soon<small>Free, computer and phone</small></p><a class="sg-btn" href="/games/internet-graveyard/" data-to="The Internet Graveyard">Trailer and details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<!-- ══ COMING SOON: two boxes you can turn ═══════════════════ -->
+<div id="soon">
+<section class="gx g-ig" data-wall="/assets/games/ig/map-s.webp" data-wall-dim=".62" aria-labelledby="gx-ig">
+  <div class="wrap gx-in">
+    <div class="gx-3" data-box>
+      <div class="flo" aria-hidden="true">
+        <span class="tomb t1" data-z="1.5"><b>Vine</b>2013 – 2017</span><span class="tomb t2" data-z=".7"><b>Skype</b>2003 – 2025</span><span class="tomb t3" data-z="1.9"><b>Google+</b>2011 – 2019</span><span class="tomb t4" data-z="1.1"><b>Ask Jeeves</b>1997 – 2026</span>
       </div>
-    </div>
-  </article>
-
-  <article class="sg-cap g-nrr" data-cap style="--bg:url(games/nrr/bg.webp)" data-rv>
-    <div class="sg-cap-in">
-      <a class="sg-main" href="/games/nobody-reads-rules/" data-to="Nobody Reads #rules" aria-label="Open the page of Nobody Reads #rules"><video data-inview muted loop playsinline preload="none" poster="/assets/games/nrr/title.webp" width="960" height="540" aria-hidden="true" tabindex="-1"><source src="/assets/games/nrr/loop.mp4" type="video/mp4"></video></a>
-      <div class="sg-side">
-        <h2><a href="/games/nobody-reads-rules/" data-to="Nobody Reads #rules">Nobody <em>reads</em> #rules</a></h2>
-        <p>It is launch week for a small indie game, and the whole Discord server is your problem. Played as a very tired cat.</p>
-        <div class="sg-th" role="group" aria-label="Pictures from Nobody Reads #rules"><button type="button" data-src="/assets/games/nrr/goblin.webp" aria-label="Show picture: a member asks if a goblin with two heads is a feature"><img src="/assets/games/nrr/goblin-s.webp" width="320" height="180" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/nrr/gregs.webp" aria-label="Show picture: a crowd of identical men called Greg"><img src="/assets/games/nrr/gregs-s.webp" width="320" height="180" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/nrr/door.webp" aria-label="Show picture: a walking gift card at the door on launch night"><img src="/assets/games/nrr/door-s.webp" width="320" height="180" alt="" loading="lazy"></button><button type="button" data-src="/assets/games/nrr/everyone.webp" aria-label="Show picture: the word @everyone across the house"><img src="/assets/games/nrr/everyone-s.webp" width="320" height="180" alt="" loading="lazy"></button></div>
-        <div class="sg-go"><p class="sg-soon">Coming soon<small>Free, computer and phone</small></p><a class="sg-btn" href="/games/nobody-reads-rules/" data-to="Nobody Reads #rules">Trailer and details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="box" role="img" aria-label="Game box of The Internet Graveyard: a cat in a suit with a lantern stands at a grave lit by candles">
+        <div class="bf front"><img src="/assets/games/ig/cover.webp" width="800" height="1200" alt="" loading="lazy"><span class="strip">Sync Games</span><i class="shine"></i></div>
+        <div class="bf back"><span class="strip">Sync Games</span><p>144 dead websites. One lantern. Come and say goodbye.</p><div><img src="/assets/games/ig/club-penguin-s.webp" alt="" loading="lazy"><img src="/assets/games/ig/pop-ups-s.webp" alt="" loading="lazy"><img src="/assets/games/ig/time-machine-s.webp" alt="" loading="lazy"><img src="/assets/games/ig/map-s.webp" alt="" loading="lazy"></div><small>Free. No download, no account.<br>Made with AI by Joey in Sync.</small></div>
+        <div class="bf spine"><b>The Internet Graveyard</b></div><div class="bf side"></div><div class="bf top"></div><div class="bf bot"></div>
       </div>
+      <i class="pad" aria-hidden="true"></i>
+      <button class="turn" type="button" data-turn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>Turn the box</button>
     </div>
-  </article>
+    <div class="gx-t">
+      <p class="soon-t" data-rv>Coming soon</p>
+      <h2 id="gx-ig" data-rv>The Internet Graveyard</h2>
+      <p class="big" data-rv>You are the caretaker, a cat in a suit with a lantern. Read how each website ended, light a candle for the ones you used, and see what wakes up.</p>
+      <dl class="sys fx" data-rv><div><dt>Price</dt><dd>Free</dd></div><div><dt>Plays on</dt><dd>Browser, computer and phone</dd></div><div><dt>Length</dt><dd>5 minutes for a look, an hour or two for everything</dd></div></dl>
+      <ul class="tags" aria-label="Tags" data-rv><li>Exploration</li><li>Pixel art</li><li>Internet history</li><li>Relaxing</li><li>No losing</li></ul>
+      <a class="go" href="/games/internet-graveyard/" data-to="The Internet Graveyard" data-rv><span>Trailer and details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="reel" data-reel aria-hidden="true"><div><img src="/assets/games/ig/title-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/first-steps-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/club-penguin-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/msn-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/book-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/time-machine-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/arcade-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/pop-ups-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/ig/cellar-s.webp" width="320" height="180" alt="" loading="lazy"></div></div>
 </section>
 
-<section class="wrap sg-sec" id="workshop">
-  <h2 class="sg-h sync" data-rv>In the workshop</h2>
-  <p class="sg-lead" data-rv>A chat line where somebody might not be human. A city where everybody types and somebody lies. A community that lives in a jar.</p>
-  <div class="ws">
-    <article class="w-c w-nit" data-rv>
-      <div class="w-a"><img src="/assets/games/soon/nobody-is-typing.webp" width="1200" height="675" alt="Nobody Is Typing: a desk with an old monitor in a dark office" loading="lazy"><img src="/assets/games/soon/nobody-is-typing-board.webp" width="1200" height="675" alt="" loading="lazy"></div>
-      <div class="w-t">
-        <h3>Nobody Is Typing</h3>
-        <p class="tl">Someone is typing. But is anyone there?</p>
-        <p class="ol">Six nights, a wall of lamps, and one question you will start asking about everyone.</p>
-        <details><summary>What happens in it</summary><p>You work nights on a chat line for people who cannot sleep. Every stranger has a lamp, and somebody has reported a few of them. Talk to them. Watch how they type. Decide whether you are talking to a person, a machine, or someone who is only pretending. Then pull the switch, and their light goes out.</p></details>
-        <p class="st8">In development. Single player, for computers.</p>
+<section class="gx gx-r g-nrr" data-wall="/assets/games/nrr/launch-s.webp" data-wall-dim=".55" aria-labelledby="gx-nrr">
+  <div class="wrap gx-in">
+    <div class="gx-3" data-box>
+      <div class="flo" aria-hidden="true">
+        <span class="say s1" data-z="1.7"><b>SirPatchALot</b>my goblin has two heads. is that a feature</span><span class="say s2" data-z=".8">the goblin replied before i spoke. he KNOWS</span><span class="say s3" data-z="1.2">Why is everyone called Greg?</span>
+      </div>
+      <div class="box" role="img" aria-label="Game box of Nobody Reads #rules: a tired black cat in front of a house where every room is a Discord channel">
+        <div class="bf front"><img src="/assets/games/nrr/cover.webp" width="800" height="1200" alt="" loading="lazy"><span class="strip">Sync Games</span><i class="shine"></i></div>
+        <div class="bf back"><span class="strip">Sync Games</span><p>Seven days, eight endings, one red button that pings everyone.</p><div><img src="/assets/games/nrr/lantern-s.webp" alt="" loading="lazy"><img src="/assets/games/nrr/queue-s.webp" alt="" loading="lazy"><img src="/assets/games/nrr/door-s.webp" alt="" loading="lazy"><img src="/assets/games/nrr/launch-s.webp" alt="" loading="lazy"></div><small>Free. No download, no account.<br>Made with AI by Joey in Sync.</small></div>
+        <div class="bf spine"><b>Nobody reads #rules</b></div><div class="bf side"></div><div class="bf top"></div><div class="bf bot"></div>
+      </div>
+      <i class="pad" aria-hidden="true"></i>
+      <button class="turn" type="button" data-turn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>Turn the box</button>
+    </div>
+    <div class="gx-t">
+      <p class="soon-t" data-rv>Coming soon</p>
+      <h2 id="gx-nrr" data-rv>Nobody <em>reads</em> #rules</h2>
+      <p class="big" data-rv>It is launch week for a small indie game, and the whole Discord server is your problem. Played as a very tired cat.</p>
+      <dl class="sys fx" data-rv><div><dt>Price</dt><dd>Free</dd></div><div><dt>Plays on</dt><dd>Browser, computer and phone</dd></div><div><dt>Length</dt><dd>10 to 15 minutes for the whole week, 8 endings</dd></div></dl>
+      <ul class="tags" aria-label="Tags" data-rv><li>Management</li><li>Choices matter</li><li>Comedy</li><li>Paper art</li><li>Cats</li></ul>
+      <a class="go" href="/games/nobody-reads-rules/" data-to="Nobody Reads #rules" data-rv><span>Trailer and details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="reel rev" data-reel aria-hidden="true"><div><img src="/assets/games/nrr/title-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/goblin-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/bugs-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/gregs-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/lantern-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/queue-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/door-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/launch-s.webp" width="320" height="180" alt="" loading="lazy"><img src="/assets/games/nrr/chart-s.webp" width="320" height="180" alt="" loading="lazy"></div></div>
+</section>
+</div>
+
+<!-- ══ IN THE WORKSHOP: three doors ══════════════════════════ -->
+<section class="wrap wks" id="workshop" data-wall="/assets/games/soon/nit-office.webp" data-wall-dim=".34">
+  <h2 class="sec-title" data-rv>In the workshop</h2>
+  <p class="lede7" data-rv>A chat line where somebody might not be human. A city where everybody types and somebody lies. A community that lives in a jar.</p>
+  <div class="wps" data-panels>
+    <article class="wp g-nit on" id="p-nit">
+      <div class="wp-s" aria-hidden="true"><img src="/assets/games/soon/nit-board.webp" width="1600" height="900" alt="" loading="lazy"><span class="lamps"></span></div>
+      <h3><button type="button" aria-expanded="true" aria-controls="p-nit-t">Nobody Is Typing</button></h3>
+      <div class="wp-t" id="p-nit-t">
+        <p class="wp-h">Someone is typing. But is anyone there?</p>
+        <p>You work nights on a chat line for people who cannot sleep. Every stranger has a lamp, and somebody has reported a few of them. Talk to them. Watch how they type. Decide whether you are talking to a person, a machine, or someone who is only pretending. Then pull the switch, and their light goes out.</p>
+        <p class="wp-d">In development. Single player, for computers.</p>
       </div>
     </article>
-    <article class="w-c w-tbm" data-rv>
-      <div class="w-a"><img src="/assets/games/soon/the-big-mute.webp" width="1200" height="675" alt="The Big Mute: a man in a hat in front of a city built from switchboards" loading="lazy"><img src="/assets/games/soon/the-big-mute-velvet-rope.webp" width="1200" height="675" alt="" loading="lazy"></div>
-      <div class="w-t">
-        <h3>The Big Mute</h3>
-        <p class="tl">Everyone has a story. Someone is lying.</p>
-        <p class="ol">The chat log is the crime scene.</p>
-        <details><summary>What happens in it</summary><p>1946, in a city where everybody types. You are Lou Carbon, a hungover detective with a telephone and a bad reputation. A raffle is fixed, poison letters arrive at a bird club, a chess final is lost on a clock nobody trusts. Read what people wrote, find the line that does not fit, and put it in front of the one who lied.</p></details>
-        <p class="st8">In development. Single player, for computers.</p>
+    <article class="wp g-tbm" id="p-tbm">
+      <div class="wp-s" aria-hidden="true"><img src="/assets/games/soon/tbm-city.webp" width="1600" height="717" alt="" loading="lazy"><i class="rain"></i><i class="red"></i></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="p-tbm-t"><img src="/assets/games/soon/tbm-logo.webp" width="900" height="238" alt="The Big Mute" loading="lazy"></button></h3>
+      <div class="wp-t" id="p-tbm-t">
+        <p class="wp-h">Everyone has a story. Someone is lying.</p>
+        <p>1946, in a city where everybody types. You are Lou Carbon, a hungover detective with a telephone and a bad reputation. A raffle is fixed, poison letters arrive at a bird club, a chess final is lost on a clock nobody trusts. Read what people wrote, find the line that does not fit, and put it in front of the one who lied.</p>
+        <p class="wp-d">In development. Single player, for computers.</p>
       </div>
     </article>
-    <article class="w-c w-hum" data-rv>
-      <div class="w-a"><img src="/assets/games/soon/humanarium.webp" width="1200" height="675" alt="Humanarium: a glass jar with a tiny garden full of small villagers, and an eye behind it" loading="lazy"><img src="/assets/games/soon/humanarium-soil.webp" width="1200" height="675" alt="" loading="lazy"></div>
-      <div class="w-t">
-        <h3>Humanarium</h3>
-        <p class="tl">Build a community. Watch humanity happen.</p>
-        <p class="ol">They are very small, they have opinions, and they have started to notice you.</p>
-        <details><summary>What happens in it</summary><p>A whole online community lives in a jar on your windowsill. They chat, make friends, hold grudges and start wars over soup. You are the Keeper, the one with the rules and the tongs. Nothing here goes wrong by script. If two of them fall out, there is a reason, and it might be you.</p></details>
-        <p class="st8">In development. Single player, for computers.</p>
+    <article class="wp g-hum" id="p-hum">
+      <div class="wp-s" aria-hidden="true"><img src="/assets/games/soon/humanarium.webp" width="1100" height="1121" alt="" loading="lazy"><i class="ff"></i><i class="ff"></i><i class="ff"></i><i class="ff"></i><i class="ff"></i><i class="ff"></i></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="p-hum-t">Humanarium</button></h3>
+      <div class="wp-t" id="p-hum-t">
+        <p class="wp-h">Build a community. Watch humanity happen.</p>
+        <p>A whole online community lives in a jar on your windowsill. They chat, make friends, hold grudges and start wars over soup. You are the Keeper, the one with the rules and the tongs. Nothing here goes wrong by script. If two of them fall out, there is a reason, and it might be you.</p>
+        <p class="wp-d">In development. Single player, for computers.</p>
       </div>
     </article>
   </div>
 </section>
 
-<section class="wrap sg-sec" id="data">
-  <div class="kn">
-    <div>
-      <h2 class="sync" data-rv><span>No accounts.</span><span>No cookies.</span><span>No tracking.</span></h2>
-      <p class="sg-lead" data-rv>Most games want to know who you are. These two only want to be played.</p>
-    </div>
-    <div class="kn-f" data-rv>
-      <div class="kn-u"><i aria-hidden="true">?</i><div><b>Player</b><span>Everything Sync Games knows about you</span></div></div>
-      <dl>
-        <div><dt>Name</dt><dd>Never asked</dd></div>
-        <div><dt>Email</dt><dd>Never asked</dd></div>
-        <div><dt>Playtime</dt><dd>Not counted</dd></div>
-        <div><dt>Progress</dt><dd>The Internet Graveyard keeps it in your own browser, and one button forgets it. Nobody Reads #rules saves nothing at all.</dd></div>
-        <div><dt>IP address</dt><dd>GitHub hosts this site and logs it for security, as on every page here. <a href="/privacy" data-to="Privacy">Privacy policy</a></dd></div>
-      </dl>
+<!-- ══ WHAT WE KNOW ABOUT YOU, AS ACHIEVEMENTS ═══════════════ -->
+<section class="wrap ach" id="data" data-wall="/assets/games/nrr/lantern-s.webp" data-wall-dim=".3">
+  <div class="ach-l">
+    <h2 class="sec-title" data-rv><span>No accounts.</span> <span>No cookies.</span> <span>No tracking.</span></h2>
+    <p class="lede7" data-rv>Most games want to know who you are. These two only want to be played.</p>
+    <div class="pro fx" data-rv><i aria-hidden="true">?</i><div><b>Player</b><span>Everything Sync Games knows about you is on this list.</span></div></div>
+  </div>
+  <div class="ach-r">
+    <p class="ach-p" data-ach-p><b>5 of 6 achievements unlocked</b><i><i></i></i></p>
+    <ul data-ach>
+      <li><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28v20H10zM16 21h9M16 27h15"/><path class="x" d="M6 42 42 6"/></svg></i><div><b>Who are you?</b><span>Your name was never asked for.</span></div></li>
+      <li><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 13h34v23H7zM7 14l17 13 17-13"/><path class="x" d="M6 42 42 6"/></svg></i><div><b>No newsletter, ever</b><span>Your email was never asked for.</span></div></li>
+      <li><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/><path class="x" d="M6 42 42 6"/></svg></i><div><b>Off the clock</b><span>Your playtime is not counted.</span></div></li>
+      <li><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 25A16.500 16.500 0 1 1 23 8a7 7 0 0 0 8 8 7 7 0 0 0 9 9z"/><circle cx="19" cy="21" r="1.600"/><circle cx="17" cy="30" r="1.600"/><circle cx="27" cy="31" r="1.600"/><path class="x" d="M6 42 42 6"/></svg></i><div><b>Crumb free</b><span>There are no cookies.</span></div></li>
+      <li><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32v26H8zM8 19h32M13 15.500h.1M17 15.500h.1M24 24v8M20 29l4 4 4-4"/></svg></i><div><b>Yours to keep</b><span>The Internet Graveyard keeps your progress in your own browser, and one button forgets it. Nobody Reads #rules saves nothing at all.</span></div></li>
+      <li class="no"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 22h22v17H13zM17 22v-5a7 7 0 0 1 14 0v5M24 28v5"/></svg></i><div><b>Completely invisible</b><span>Locked, and it stays that way. GitHub hosts this site and logs IP addresses for security, as on every page here. <a href="/privacy" data-to="Privacy">Privacy policy</a></span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ MADE WITH AI: the picture comes out of the noise ══════ -->
+<section class="mai" id="ai" data-mai data-wall="/assets/games/nrr/gregs-s.webp" data-wall-dim=".3" aria-labelledby="mai-h">
+  <div class="mai-in">
+    <canvas aria-hidden="true" data-pic="/assets/games/nrr/gregs.webp"></canvas>
+    <div class="wrap mai-t">
+      <h2 class="sec-title" id="mai-h">Made with AI. All of it.</h2>
+      <p>These games are <b>made with AI, all the way through.</b> Claude built them, together with the trailers and the rest of the media. Some of the images come from ChatGPT.</p>
+      <p>They are my passion projects. I would rather say it here than let you guess.</p>
+      <dl class="cre" aria-hidden="true"><div><dt>Games</dt><dd>Claude</dd></div><div><dt>Trailers</dt><dd>Claude</dd></div><div><dt>Everything else that moves</dt><dd>Claude</dd></div><div><dt>Some of the images</dt><dd>ChatGPT</dd></div><div><dt>Passion projects of</dt><dd>Joey</dd></div></dl>
     </div>
   </div>
 </section>
 
-<section class="wrap sg-sec" id="ai">
-  <div class="ai">
-    <h2 class="sg-h sync" data-rv>Made with AI. All of it.</h2>
-    <div data-rv><p>These games are <b>made with AI, all the way through.</b> Claude built them, together with the trailers and the rest of the media. Some of the images come from ChatGPT.</p><p>They are my passion projects. I would rather say it here than let you guess.</p></div>
+<!-- ══ THE DAY JOB, AS A STORE SHELF ═════════════════════════ -->
+<section class="wrap dev" id="day-job" data-wall="/assets/img/aurora-watch.webp" data-wall-dim=".6" data-world-end>
+  <h2 class="sec-title" data-rv>More from this developer</h2>
+  <p class="lede7" data-rv>The day job is running Discord communities for studios and creators.</p>
+  <div class="devs">
+    <a class="dv" href="/guildstew" data-ac="guildstew" data-to="Guildstew" data-tilt="8" data-rv><img src="/assets/img/gs-key-r.webp" alt="" loading="lazy"><b>Guildstew</b><span>Built for backers. Handed over with the manual.</span></a>
+    <a class="dv" href="/aurora" data-ac="aurora" data-to="Project Aurora" data-tilt="8" data-rv data-rv-d="1"><img src="/assets/img/aurora-watch.webp" alt="" loading="lazy"><b>Project Aurora</b><span>From a cold start to 2,508 messages a day, two weeks after launch.</span></a>
+    <a class="dv" href="/crimson" data-ac="crimson" data-to="Crimson Network" data-tilt="8" data-rv data-rv-d="2"><img src="/assets/img/crimson-network.webp" alt="" loading="lazy"><b>Crimson Network</b><span>~1,400 members at its peak. The structure outlived me.</span></a>
+    <a class="dv" href="/site202" data-ac="site" data-to="Site-202" data-tilt="8" data-rv data-rv-d="3"><img src="/assets/img/s202-door.webp" alt="" loading="lazy"><b>Site-202</b><span>4,000+ messages on day one. Campaign first, launch second.</span></a>
   </div>
-</section>
-
-<section class="wrap sg-sec" aria-label="The day job">
-  <div class="dj" data-rv><p>The day job is running Discord communities for studios and creators.</p><a class="btn pri" href="/#work" data-to="Joey"><span>See that work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="dev-c" data-rv><a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer" data-mag><span>Book a call</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/#work" data-to="Joey"><span>See that work</span></a></div>
 </section>
 
 </main>
@@ -194,7 +291,8 @@
 <script src="/assets/lib/gsap.min.js" defer></script>
 <script src="/assets/lib/ScrollTrigger.min.js" defer></script>
 <script src="/assets/lib/lenis.min.js" defer></script>
-<script src="/assets/app.js?v=20261227-v6" defer></script>
-<script src="/assets/games.js?v=20261227-v6" defer></script>
+<script src="/assets/world.js?v=20261227-v7" defer></script>
+<script src="/assets/app.js?v=20261227-v7" defer></script>
+<script src="/assets/store.js?v=20261227-v7" defer></script>
 </body>
 </html>

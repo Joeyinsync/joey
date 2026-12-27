@@ -102,7 +102,7 @@
       var small = innerWidth < 900, area = $('.hand-c', box), W = area.clientWidth, H = area.clientHeight;
       c.forEach(function (e, i) {
         var k = soft(v * (n + 1.2) / 1.0 - i * .95), m = i - (n - 1) / 2, x, y, r;
-        if (small) { var row = i < 2 ? 0 : i < 4 ? 1 : 2; x = i === 4 ? 0 : (i % 2 ? .245 : -.245) * W; y = (row - 1) * H * .315; r = i === 4 ? 0 : i % 2 ? 4 : -4; } else { x = m * Math.min(W * .192, 292); y = m * m * 15 - 14; r = m * 5; }
+        if (small) { var row = i < 2 ? 0 : i < 4 ? 1 : 2; x = i === 4 ? 0 : (i % 2 ? .245 : -.245) * W; y = (row - 1) * H * .315; r = i === 4 ? 0 : i % 2 ? 4 : -4; } else { x = m * Math.min(W * .202, 292); y = m * m * 13 - 14; r = m * 4; }
         var sx = i * 3 - 6, sy = H * .5 + e.offsetHeight * .22;
         e.style.zIndex = k > .5 ? 10 + i : 9 - i;
         e.style.transform = 'translate3d(' + (sx + (x - sx) * k) + 'px,' + (sy + (y - sy) * k - Math.sin(k * 3.14) * H * .16) + 'px,' + Math.sin(k * 3.14) * 240 + 'px) rotateZ(' + (r * k) + 'deg) rotateY(' + (180 * (1 - k)) + 'deg)';
