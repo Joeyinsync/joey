@@ -104,8 +104,8 @@
   function skyStrip() {
     var c = mk(aw, ah + 40), x = c.getContext('2d'), cols = ['#060818', '#0a0d26', '#0f1436', '#161c4a', '#1f2560', '#2c2d72', '#40347f'], n = cols.length, r = rng(5), hh = c.height / (n - 1);
     for (var j = 0; j < c.height; j++) { var f = j / hh, a = Math.floor(f), t = f - a; R(x, 0, j, aw, 1, cols[a]); if (cols[a + 1]) for (var i = (j % 2); i < aw; i += (t > .75 ? 1 : t > .5 ? 2 : t > .25 ? 3 : 6)) R(x, i, j, 1, 1, cols[a + 1]); }
-    for (i = 0; i < aw * ah / 520; i++) R(x, r() * aw, r() * ah * .8, 1, 1, r() < .25 ? '#dfe6ff' : '#6a76b8');
-    var mr = Math.round(Math.min(34, aw * .13)), mx = Math.round(aw * (aw > 200 ? .56 : .78)), my = Math.round(ah * .24);
+    for (i = 0; i < aw * ah / 420; i++) { var px0 = r() * aw, py0 = r() * ah * .8; if (px0 > (aw > 200 ? aw * .5 : aw * .05) || py0 < ah * .1) R(x, px0, py0, 1, 1, r() < .25 ? '#dfe6ff' : '#6a76b8'); }
+    var mr = Math.round(Math.min(34, aw * .13)), mx = Math.round(aw * (aw > 200 ? .925 : .84)), my = Math.round(ah * (aw > 200 ? .25 : .63));
     for (j = -mr; j <= mr; j++) { var w = Math.floor(Math.sqrt(mr * mr - j * j)); R(x, mx - w, my + j, w * 2, 1, '#e9e3cf'); R(x, mx + w - Math.max(2, w * .3), my + j, Math.max(2, w * .3), 1, '#c9bfae'); }
     [[-.4, -.3, .2], [.15, .25, .26], [-.25, .45, .13], [.3, -.45, .12]].forEach(function (m) { var q = mr * m[2]; for (j = -q; j <= q; j++) { var w = Math.sqrt(q * q - j * j); R(x, mx + m[0] * mr - w, my + m[1] * mr + j, w * 2, 1, '#cfc5b0'); } });
     sky = c; sky.mx = mx; sky.my = my;
@@ -150,7 +150,7 @@
     function L(x, y, r) { if (y > -r && y < ah + r) TX.drawImage(LS, Math.round(x - r), Math.round(y - r), r * 2, r * 2); }
     if (mouse.tx > -900) L(mouse.x, mouse.y, 44); L(lamp.x + 6, lamp.fy - yi - 5, 40 + Math.sin(t * 5) * fl);
     var seen = [];
-    flames.forEach(function (f) { var y = f.y - yi; if (y < -60 || y > ah + 60) return; if (y < ah * .86) f.on = Math.min(1, f.on + (calm ? 1 : dt * 1.4)); if (f.on > .02) { seen.push(f); TX.globalAlpha = f.on * .8; L(f.x, y - 3, 15 + Math.sin(t * 7 + f.p) * fl); TX.globalAlpha = 1; } });
+    flames.forEach(function (f) { var y = f.y - yi; if (y < -60 || y > ah + 60) return; if (y < ah * .86 || f.y < yg + 9) f.on = Math.min(1, f.on + (calm ? 1 : dt * 1.4)); if (f.on > .02) { seen.push(f); TX.globalAlpha = f.on * .8; L(f.x, y - 3, 15 + Math.sin(t * 7 + f.p) * fl); TX.globalAlpha = 1; } });
     lamps.forEach(function (l) { L(l.x, l.y - yi + 14, 58); });
     if (yi + ah > yc) eyes.forEach(function (o) { L(o.x + 5, o.y - yi, 14); });
     TX.globalCompositeOperation = 'source-in'; TX.drawImage(lt, 0, yi, aw, ah, 0, 0, aw, ah); X.drawImage(tmp, 0, 0);
