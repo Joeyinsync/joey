@@ -26,10 +26,11 @@
 <meta name="twitter:image" content="https://joeyinsync.com/assets/img/og-server-check.jpg">
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/special-gothic-expanded-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261228-v15">
-<link rel="stylesheet" href="/assets/core.css?v=20261228-v15">
-<link rel="stylesheet" href="/assets/home.css?v=20261228-v15">
-<link rel="stylesheet" href="/assets/check.css?v=20261228-v15">
+<link rel="preload" href="/assets/fonts/jersey-15-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261228-v16">
+<link rel="stylesheet" href="/assets/core.css?v=20261228-v16">
+<link rel="stylesheet" href="/assets/home.css?v=20261228-v16">
+<link rel="stylesheet" href="/assets/check.css?v=20261228-v16">
 <script src="/assets/js-on.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://joeyinsync.com/server-check#page","url":"https://joeyinsync.com/server-check","name":"Is Your Discord Server Dying? Free 2-Minute Check — Joey","description":"Eight questions about your Discord server, about two minutes. See which part is going quiet and what to fix first. Nothing is saved or sent.","inLanguage":"en","dateModified":"2026-12-28","isPartOf":{"@id":"https://joeyinsync.com/#website"},"author":{"@id":"https://joeyinsync.com/#joey"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Joey in Sync","item":"https://joeyinsync.com/"},{"@type":"ListItem","position":2,"name":"Server check","item":"https://joeyinsync.com/server-check"}]}]}</script>
 </head>
@@ -98,34 +99,47 @@
   </div>
 </section>
 
-<section class="wrap sec ck-list" id="rooms">
-  <h2 class="sec-title">The eight rooms</h2>
-  <p class="ck-lede">What goes wrong in each one, and what you can do about it this week without paying anyone.</p>
-  <div class="faq">
-      <details class="qa ck-r" id="room-door" data-room="Front door"><summary><span><b>Front door</b> <em>Make the way in obvious</em></span><i aria-hidden="true"></i></summary>
-        <div class="ck-rx"><p>A newcomer who can’t see where to start leaves, and you never hear about it.</p><ol><li>Join with a second account and write down every moment you feel lost.</li><li>Name one channel where newcomers start, in the first line they read.</li><li>Let people pick what interests them, so nobody meets the whole channel list at once.</li></ol><a href="/guildstew">How I built the way in at Guildstew <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-hello" data-room="First hello"><summary><span><b>First hello</b> <em>Answer the first hello</em></span><i aria-hidden="true"></i></summary>
+<div class="ck-under" id="ckUnder">
+<div class="ck-soil" id="ckSoil" aria-hidden="true"></div>
+<section class="wrap ck-list" id="rooms">
+  <div class="ck-head" id="ckHead">
+    <h2 class="sec-title">Every light has a cable</h2>
+    <p class="ck-lede">This is what keeps the eight rooms lit. Open the one that went dark: why it happens, and three things you can do this week without paying anyone.</p>
+  </div>
+  <div class="ck-grid">
+    <div class="ck-col">
+      <details class="qa ck-r" id="room-door" data-room="Front door"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>Front door</b> <em>Stop losing people at the door</em></span><i aria-hidden="true"></i></summary>
+        <div class="ck-rx"><p>Nobody complains about a confusing server. They leave, and you never hear about it.</p><ol><li>Join with a second account and write down every moment you feel lost.</li><li>Name one channel where newcomers start, in the first line they read.</li><li>Let people pick what interests them, so nobody meets the whole channel list at once.</li></ol><a href="/guildstew">How I built the way in at Guildstew <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
+      <details class="qa ck-r" id="room-hello" data-room="First hello"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>First hello</b> <em>Answer the first hello</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>The first message is the hardest one to write. If nobody answers it, there won’t be a second one.</p><ol><li>For the next two weeks, make greeting somebody’s job, with names and days.</li><li>Ask newcomers one question they can answer in a line. “Introduce yourself” is not that question.</li><li>Let the bot hand out roles. Let people say hello.</li></ol><a href="/aurora">How Aurora went from 9 to 2,508 messages a day <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-chat" data-room="Main chat"><summary><span><b>Main chat</b> <em>Get past the same three people</em></span><i aria-hidden="true"></i></summary>
+      <details class="qa ck-r" id="room-chat" data-room="Main chat"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>Main chat</b> <em>Get past the same three people</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>When a few regulars carry the chat, everyone else only watches. A chat you only watch is easy to mute.</p><ol><li>Once a day, ask something a stranger could answer in one line.</li><li>Write to five quiet members personally and ask what would bring them back.</li><li>When regulars go deep into one topic, move it to a thread and leave the main chat open.</li></ol><a href="/aurora">How Aurora went from 9 to 2,508 messages a day <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-channels" data-room="Channels"><summary><span><b>Channels</b> <em>Close the empty channels</em></span><i aria-hidden="true"></i></summary>
+      <details class="qa ck-r" id="room-channels" data-room="Channels"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>Channels</b> <em>Bury the empty channels</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>Empty channels tell a visitor that nobody is home, and they split the few conversations you have.</p><ol><li>Archive every channel that had no message in the last two weeks.</li><li>Sort the rest by what a member needs first, not by when you made it.</li><li>Open a new channel only when one topic keeps crowding out the others.</li></ol><a href="/crimson">How I rebuilt the channels at Crimson <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-events" data-room="Events"><summary><span><b>Events</b> <em>Give people a day to come back</em></span><i aria-hidden="true"></i></summary>
+    </div>
+    <div class="ck-col">
+      <details class="qa ck-r" id="room-events" data-room="Events"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>Events</b> <em>Give people a night to come back for</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>“Drop by any time” is no time at all. A fixed evening gives people a reason to return and something to talk about after.</p><ol><li>Pick one small thing you can run every week, even if five people come.</li><li>Keep the same day and hour for a month before you judge it.</li><li>Post what happened afterwards, so the others see what they missed.</li></ol><a href="/aurora">How Aurora went from 9 to 2,508 messages a day <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-ideas" data-room="Ideas and problems"><summary><span><b>Ideas and problems</b> <em>Show people what happened to their idea</em></span><i aria-hidden="true"></i></summary>
+      <details class="qa ck-r" id="room-ideas" data-room="Ideas and problems"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>Ideas and problems</b> <em>Say what happened to the idea</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>People stop telling you things when nothing visibly happens. Silence looks like a no.</p><ol><li>Make one place for ideas and one for problems.</li><li>Use three tags: seen, planned, done.</li><li>When something ships, name the person who suggested it.</li></ol><a href="/guildstew">How feedback works at Guildstew <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-team" data-room="Team"><summary><span><b>Team</b> <em>Hand over one whole area</em></span><i aria-hidden="true"></i></summary>
+      <details class="qa ck-r" id="room-team" data-room="Team"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>Team</b> <em>Hand over a whole area, keys included</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>Helpers without an area of their own bring every decision back to you.</p><ol><li>Pick one area, events for example, and give one person all of it, decisions included.</li><li>Write one page: what is theirs, what they decide alone, when to call you.</li><li>Next month, hand over the second one.</li></ol><a href="/crimson">How I built a team that kept running at Crimson <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
-      <details class="qa ck-r" id="room-owner" data-room="You"><summary><span><b>You</b> <em>Make it run without you</em></span><i aria-hidden="true"></i></summary>
+      <details class="qa ck-r" id="room-owner" data-room="You"><summary><span class="ck-w" aria-hidden="true"></span><span class="ck-l"><b>You</b> <em>Make it survive without you</em></span><i aria-hidden="true"></i></summary>
         <div class="ck-rx"><p>If the server stops when you stop, it isn’t a community yet. It’s your second job.</p><ol><li>Write down everything only you can do this week: decisions, logins, greetings.</li><li>Put a second name next to every line.</li><li>Then take three days off and see what breaks. That is your next list.</li></ol><a href="/crimson">How I built a team that kept running at Crimson <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></details>
+    </div>
   </div>
 </section>
-
+<div class="ck-tun" id="ckTun" aria-hidden="true"></div>
 <section class="wrap ck-me" id="who">
-  <h2 class="sec-title">Who wrote this check</h2>
-  <p>I’m Joey. I took <a href="/aurora">Project Aurora</a> from 9 to 2,508 messages a day in two weeks, and I built a staff team at <a href="/crimson">Crimson Network</a> that kept running after I left. The answers above are rules of thumb, not a measurement of your server. For that, somebody has to look inside.</p>
-  <div class="ck-b"><a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span></a><a class="btn" href="/#work" data-to="Joey"><span>See the work</span></a></div>
+  <div class="ck-me-t" id="ckMe">
+    <h2 class="sec-title">I’m Joey. I keep the lights on.</h2>
+    <p>I took <a href="/aurora">Project Aurora</a> from 9 to 2,508 messages a day in two weeks. At <a href="/crimson">Crimson Network</a> I built a staff team that kept running after I left.</p>
+    <p>This check only knows what you told it, so treat it as a rule of thumb. To know for sure, somebody has to go down there with a lamp. I have one.</p>
+    <div class="ck-b"><a class="btn pri" id="ckCall" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span></a><a class="btn" id="ckWork" href="/#work" data-to="Joey"><span>See the work</span></a></div>
+  </div>
+  <div class="ck-den" id="ckDen" aria-hidden="true"></div>
 </section>
+</div>
 </main>
 
 <footer>
@@ -142,7 +156,7 @@
 <script src="/assets/lib/gsap.min.js" defer></script>
 <script src="/assets/lib/ScrollTrigger.min.js" defer></script>
 <script src="/assets/lib/lenis.min.js" defer></script>
-<script src="/assets/app.js?v=20261228-v15" defer></script>
-<script src="/assets/check.js?v=20261228-v15" defer></script>
+<script src="/assets/app.js?v=20261228-v16" defer></script>
+<script src="/assets/check.js?v=20261228-v16" defer></script>
 </body>
 </html>

@@ -11,7 +11,6 @@
 .ck-p{margin-top:22px;font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:#dfe3f5;max-width:46ch;text-wrap:pretty}
 .ck-n{margin-top:18px;font-size:16px;line-height:1.5;color:#b9c3e6;max-width:52ch}
 .ck-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ck-b .btn{min-height:54px;font-size:16.5px}.ck-b .btn:not(.pri){background:#0d0b26}
 html.js .ck-nojs{display:none}html:not(.js) #ckStart{display:none}
 
 .ck-where{font:600 18px/1.3 var(--f-d);letter-spacing:-.01em;color:#b9c3e6}
@@ -52,30 +51,100 @@ html.js .ck-nojs{display:none}html:not(.js) #ckStart{display:none}
 .ck-then b{font:600 17px/1.35 var(--f-d);color:#fff}.ck-then span{font-size:16px;line-height:1.35;color:#b9c3e6}
 .ck-then button:hover b{text-decoration:underline;text-underline-offset:4px}
 
-.ck-list .sec-title,.ck-me .sec-title{margin-bottom:0}
-.ck-lede{margin:18px 0 30px;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#d3daf2;max-width:56ch}
-.ck-r{background:#100d30;border:1px solid #2a2468}
-.ck-r summary b{display:block;font:600 16px/1.3 var(--f-d);color:#7ad9ff}.ck-r summary em{display:block;margin-top:3px;font-style:normal;color:#fff}
-.ck-r summary{padding-block:12px}
-.ck-rx{padding-bottom:14px}.ck-rx p{margin-top:0}.ck-rx a{border:0;color:#7ad9ff}
-.ck-me{padding-bottom:clamp(60px,10vh,120px)}
-.ck-me p{margin-top:18px;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#d3daf2;max-width:64ch}
-.ck-me p a{color:#fff;border-bottom:1px solid var(--bc)}
+/* ── signs: pixel letters for everything that is painted on the house, plain Geist for everything you read ── */
+.ck-page{--px:"Jersey 15","VT323",monospace}
+.ck-where,.ck-count,.ck-k{font:400 25px/1.1 var(--px);letter-spacing:.01em}
+.ck #ckQ{font:400 clamp(38px,3.5vw,58px)/1 var(--px);letter-spacing:0}
+.ck-then b{font:400 24px/1.1 var(--px)}.ck-fix h3{font:400 clamp(32px,2.6vw,42px)/1 var(--px);letter-spacing:0}
+.ck-fix li::before,.ck-rx li::before{font:400 26px/1 var(--px)}
+.ck-under .sec-title{font:400 clamp(56px,6.6vw,112px)/.86 var(--px);letter-spacing:-.005em;max-width:none;margin:0;color:#fff;
+  text-shadow:0 .035em 0 #b9a2ff,0 .07em 0 #7a4dff,0 .105em 0 #3f1fa8;text-wrap:balance}
+.ck-under .sec-title span{display:inline-block}
+/* the headline is a sign: its words switch on one after the other */
+@media(prefers-reduced-motion:no-preference){
+html.js:not(.calm) .ck-sign span{color:#2a2468;text-shadow:0 .035em 0 #1f1a55,0 .07em 0 #191447,0 .105em 0 #120e3a}
+html.js:not(.calm) .ck-sign.in span{color:#fff;text-shadow:inherit;animation:ckneon 620ms steps(1) backwards;animation-delay:calc(var(--n)*130ms)}
+}
+@keyframes ckneon{0%,18%,34%{color:#2a2468;text-shadow:0 .035em 0 #1f1a55,0 .07em 0 #191447,0 .105em 0 #120e3a}9%,26%,48%{color:#fff;text-shadow:0 .035em 0 #b9a2ff,0 .07em 0 #7a4dff,0 .105em 0 #3f1fa8}40%{color:#8f86e8}}
 
+/* ── buttons are keys: they rise when you come near and go down the moment you press ── */
+.ck-page:not([data-ac]) main .btn{--edge:#4a1fb8;position:relative;top:0;min-height:60px;padding:8px 28px 10px;border:0;border-radius:14px;font:400 27px/1 var(--px);letter-spacing:.01em;overflow:hidden;color:#05040f;
+  background:var(--grad);box-shadow:0 7px 0 var(--edge),0 16px 26px -10px rgba(90,60,255,.55);transition:transform 110ms cubic-bezier(.2,.9,.3,1.3),box-shadow 110ms,filter 110ms;animation:none}
+.ck-page:not([data-ac]) main .btn:not(.pri){--edge:#2b2478;color:#fff;background:#1c1760;box-shadow:0 7px 0 var(--edge),inset 0 0 0 2px #5a48d8}
+.ck-page:not([data-ac]) main .btn::before{inset:0 auto 0 -60%;width:42%;transform:none;transition:none;opacity:0;background:linear-gradient(100deg,transparent 0 20%,rgba(255,255,255,.55) 20% 55%,transparent 55% 68%,rgba(255,255,255,.4) 68% 82%,transparent 82%)}
+.ck-page:not([data-ac]) main .btn svg{width:22px;height:22px;transition:transform 160ms var(--e-out)}
+@media(hover:hover){
+  .ck-page:not([data-ac]) main .btn:hover{color:#05040f;transform:translateY(-3px);box-shadow:0 10px 0 var(--edge),0 24px 34px -12px rgba(90,60,255,.8);animation:none;filter:brightness(1.12)}
+  .ck-page:not([data-ac]) main .btn:not(.pri):hover{color:#fff;background:#2c2490;box-shadow:0 10px 0 var(--edge),inset 0 0 0 2px #7ad9ff;filter:none}
+  .ck-page:not([data-ac]) main .btn:hover::before{opacity:1;animation:cksweep 480ms steps(12) both}
+  .ck-page:not([data-ac]) main .btn:hover svg{transform:translateX(5px)}
+}
+@keyframes cksweep{to{left:120%}}
+.ck-page:not([data-ac]) main .btn:focus-visible{outline:3px solid #7ad9ff;outline-offset:4px}
+.ck-page:not([data-ac]) main .btn:active{transform:translateY(6px)!important;box-shadow:0 1px 0 var(--edge)!important;transition-duration:30ms;filter:brightness(.94)}
+.ck-page:not([data-ac]) main .btn:not(.pri):active{box-shadow:0 1px 0 var(--edge),inset 0 0 0 2px #7ad9ff!important}
+.ck-b{gap:16px 14px;margin-bottom:10px}
+.ck-o{box-shadow:0 5px 0 #241c74;transition:transform 110ms cubic-bezier(.2,.9,.3,1.3),box-shadow 110ms,background 110ms,opacity 250ms}
+@media(hover:hover){.ck-o:hover{transform:translateY(-2px);box-shadow:0 7px 0 #3d2bb0}}
+.ck-o:active,.ck-o.on{transform:translateY(4px);box-shadow:0 1px 0 #241c74;transition-duration:30ms}
+.ck-a{gap:14px}
+
+/* ── under the house ── */
+.ck-under{--u:4px;position:relative;isolation:isolate;overflow:hidden;background:#0a0820}
+.ck-soil{position:absolute;inset:0;z-index:-1;pointer-events:none}.ck-soil canvas{display:block;image-rendering:pixelated}
+.ck-list{padding-top:clamp(72px,10vh,130px);padding-bottom:clamp(52px,8vh,84px)}
+.ck-head{width:fit-content;max-width:min(100%,900px)}
+.ck-lede{margin:clamp(22px,2.4vw,34px) 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:#dfe3f5;max-width:54ch;text-wrap:pretty}
+.ck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:calc(var(--u)*17 + 26px)}
+.ck-col{display:grid;gap:18px}
+.ck-r{margin:0;padding:0 22px 0 14px;border-radius:18px;border:2px solid #3a2f9c;background:#120e38;box-shadow:0 6px 0 #1d1766;transition:border-color 140ms,box-shadow 140ms,transform 140ms cubic-bezier(.2,.9,.3,1.3),background 140ms}
+.ck-r summary{min-height:0;padding:14px 0;gap:20px;justify-content:flex-start}
+.ck-w{flex:none;display:block;width:124px;height:72px;border:2px solid #5a48d8;border-radius:6px;overflow:hidden;background:#0b0a28;transition:border-color 140ms,box-shadow 140ms}
+.ck-w canvas{display:block;width:120px;height:68px;image-rendering:pixelated}
+html:not(.js) .ck-w,html:not(.js) .ck-den,html:not(.js) .ck-tun{display:none}
+.ck-l{flex:1;min-width:0}
+.ck-r summary b{display:block;font:400 clamp(28px,2.2vw,34px)/.95 var(--px);color:#8fe6ff}
+.ck-r summary em{display:block;margin-top:5px;font:500 clamp(17px,1.25vw,19px)/1.3 var(--f-d);letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.ck-r summary i{border-radius:8px;width:36px;height:36px;background:#3a2f9c;transition:background 140ms,rotate 260ms var(--e-out)}
+.ck-r[open]{border-color:#7ad9ff;background:#130f3e}.ck-r[open] .ck-w{border-color:#8fecff;box-shadow:0 0 22px rgba(110,220,255,.4)}.ck-r[open] summary i{background:#6a3cf0}
+@media(hover:hover){.ck-r:not([open]):hover{transform:translateY(-3px);border-color:#7ad9ff;background:#17124a;box-shadow:0 9px 0 #2a2090}.ck-r:hover .ck-w{border-color:#8fecff;box-shadow:0 0 22px rgba(110,220,255,.4)}.ck-r:not([open]):hover summary i{background:#6a3cf0}}
+.ck-r:not([open]):active{transform:translateY(4px);box-shadow:0 2px 0 #1d1766;transition-duration:30ms}
+.ck-r summary:focus-visible{outline:3px solid #7ad9ff;outline-offset:6px;border-radius:10px}
+.ck-rx{padding:4px 6px 18px}.ck-rx p{margin-top:0;padding:0;font-size:18px;color:#e6eaf8}.ck-rx a{border:0;color:#8fe6ff}
+@media(prefers-reduced-motion:no-preference){html.js:not(.calm) .ck-r[open] .ck-rx>*{animation:ckin 360ms var(--e-out) both}}.ck-r[open] .ck-rx ol{animation-delay:60ms!important}.ck-r[open] .ck-rx a{animation-delay:120ms!important}
+.ck-tun{height:calc(var(--u)*32)}
+.ck-me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,72px);align-items:center;padding-top:calc(var(--u)*10);padding-bottom:clamp(130px,20vh,200px)}
+.ck-den{height:calc(var(--u)*96)}
+.ck-me .sec-title{font-size:clamp(54px,5.6vw,96px)}
+.ck-me p{margin-top:20px;font-size:clamp(18px,1.4vw,21px);line-height:1.55;color:#dfe3f5;max-width:46ch;text-wrap:pretty}
+.ck-me .sec-title + p{margin-top:32px}
+.ck-me p a{color:#fff;border-bottom:2px solid #7ad9ff;transition:background 120ms}.ck-me p a:hover{background:#2c2490}
+.ck-me .ck-b{margin-top:32px}
+
+@media(max-width:999px){
+  .ck-me{grid-template-columns:minmax(0,1fr);gap:34px}.ck-me .ck-den{order:-1;max-width:600px;width:100%;margin-inline:auto}
+}
+@media(max-width:860px){.ck-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}.ck-col{gap:16px}}
+@media(max-width:599px){
+  .ck-r{padding:0 14px 0 10px}.ck-r summary{gap:12px;padding:11px 0}.ck-w{width:94px;height:55px}.ck-w canvas{width:90px;height:51px}
+  .ck-r summary i{width:32px;height:32px}.ck-r summary b{font-size:27px}.ck-r summary em{font-size:17px;margin-top:3px}
+  .ck-list{padding-bottom:44px}
+}
+@media(prefers-reduced-motion:reduce){.ck-page:not([data-ac]) main .btn,.ck-r,.ck-o{transition:none}.ck-page:not([data-ac]) main .btn:hover::before{animation:none;opacity:0}}
 @media(max-width:999px){
   .ck{min-height:0}
   .ck-hold{position:static}
   .ck-art{position:relative;height:clamp(330px,52svh,460px)}
-  .ck[data-at=ask] .ck-art{height:clamp(210px,31svh,300px)}
+  .ck[data-at=ask] .ck-art{height:clamp(186px,30svh,300px)}
   .ck-g{grid-template-columns:minmax(0,1fr);min-height:0}
   .ck-s{display:none}
   .ck-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#05040f 0,rgba(5,4,15,.82) 52px,transparent 96px,transparent calc(100% - 26px),#0a0820)}
   .ck-t{padding:20px 0 48px;max-width:640px;margin-inline:auto}
   .ck h1{font-size:clamp(42px,12.4vw,84px)}
   .ck h2.ck-v{font-size:clamp(36px,10vw,60px)}
-  .ck #ckQ{margin-top:18px;font-size:clamp(25px,6.9vw,36px);min-height:3.42em}
+  .ck #ckQ{margin-top:16px;font-size:clamp(32px,8.8vw,48px);min-height:2em}
   .ck-p{margin-top:16px}.ck-b{margin-top:22px}.ck-b .btn{justify-content:center}
-  .ck-a{margin-top:14px}.ck-o{min-height:62px;padding:12px 18px}
+  .ck-a{margin-top:14px;gap:11px}.ck-o{min-height:62px;padding:12px 18px}
   .ck-fix,.ck-then{padding-inline:20px}
 }
 @media(max-width:599px){.ck-b .btn{flex:1 1 100%}}

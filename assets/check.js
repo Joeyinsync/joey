@@ -106,7 +106,7 @@
   var P = 4, W = 0, H = 0, hx = 0, gy = 0, wide = true, sky, halo, shell, rooms = [], cam = 0, camTo = 0, hero = -1, heroT = 0, raf = 0, last = 0, seen = true, stars = [];
   var R0 = KEYS.map(function () { return { s: 0, from: 0, t: -9e9, shut: 0, to: 0 }; });
   function now() { return performance.now(); }
-  function put(i, s) { var r = R0[i]; if (s == null) { r.to = 1; if (r.s !== null) { r.t = now(); } r.s = null; } else { r.to = 0; if (r.s !== s) { r.from = r.s; r.s = s; r.t = now(); } } kick(); }
+  function put(i, s) { var r = R0[i]; if (s == null) { r.to = 1; if (r.s !== null) { r.t = now(); } r.s = null; } else { r.to = 0; if (r.s !== s) { r.from = r.s; r.s = s; r.t = now(); } } kick(); if (calm && g) upaint(now()); }
   function open(i) { R0[i].to = 0; if (calm) R0[i].shut = 0; kick(); }
 
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
@@ -218,7 +218,7 @@
     stars = []; for (i = 0; i < W * H / 420; i++) { var sx = r() * W | 0, sy = r() * H * .7 | 0; if (sy * P < 76 || (wide && sx * P < innerWidth * .56) || (sx > hx + 2 && sx < hx + HW + OX * 2)) continue; stars.push([sx, sy, r() * 7, r() < .22]); }
     halo = dots(Math.round(Math.min(150, HW * 1.05)), 'rgba(120,100,255,.2)', 1.3);
     shell = shell || house(); if (!rooms.length) for (i = 0; i < 8; i++) rooms.push([0, 1, 2, 3].map(still.bind(null, i)));
-    camTo = camera(); if (calm || Math.abs(cam - camTo) > 90 || whole) cam = camTo; paint(now());
+    camTo = camera(); if (calm || Math.abs(cam - camTo) > 90 || whole) cam = camTo; paint(now()); if (g) dig();
   }
   /* on a phone the picture follows the cat from floor to floor */
   function camera() { if (wide || box.getAttribute('data-at') !== 'ask' || hero < 0) return 0; var y = pos(hero)[1] + RH / 2 - HH + gy; return Math.max(0, (H + 62 / P) / 2 - y); }
@@ -259,7 +259,7 @@
     stars.forEach(function (s) { var f = Math.sin(k * 1.3 + s[2] * 5); if (f > -.6) R(X, s[0], s[1], 1, 1, s[3] ? '#9fe6ff' : '#7d74d8'); });
     var y0 = gy + Math.round(cam), hy = y0 - HH;
     R0.forEach(function (r) { lit += r.s === 0 ? 1 : r.s === 1 ? .4 : 0; }); X.globalAlpha = .25 + lit / 8 * .75; X.drawImage(halo, Math.round(hx + OX + HW / 2 - halo.width / 2), Math.round(hy + HH / 2 - halo.height / 2)); X.globalAlpha = 1;
-    ground(X, y0); X.drawImage(shell, hx, hy);
+    ground(X, y0); if (wide) for (i = 0; i < 8; i++) { var cq = i & 3, cx0 = hx + OX + (HW >> 1) + (i < 4 ? -2 - cq * 3 : 1 + cq * 3); R(X, cx0 - 1, y0 + 2, 3, H - y0, '#07061a'); R(X, cx0, y0 + 2, 1, H - y0, tone(i)); } X.drawImage(shell, hx, hy);
     for (i = 0; i < 8; i++) {
       var r = R0[i], p = pos(i), age = (t - r.t) / 1000, a = calm ? 1 : Math.min(1, age / .5), x = hx + p[0], y = hy + p[1];
       r.shut += (r.to - r.shut) * (calm ? 1 : .22); if (Math.abs(r.to - r.shut) < .02) r.shut = r.to;
@@ -295,5 +295,202 @@
     new IntersectionObserver(function (en) { seen = en[0].isIntersecting; kick(); }).observe(art);
     var rz = 0; new ResizeObserver(function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(size); }).observe(art);
   }
+  /* ── under the house: eight cables, a tunnel, and the den where the small Joey minds the fuse box ── */
+  var land = $('#ckUnder'), pit = $('#ckSoil'), doors = KEYS.map(function (k) { return $('#room-' + k); }), glass = [], uv, U, g = null, keyA = '', keyB = '', soilA, soilB, gems = [], uraf = 0, ulast = 0, useen = false, hot = -1, mood = '', moodT = 0, look = 0, lookTo = 0, small, torch = null, beam = 0, ray = dots(46, 'rgba(92,84,220,.26)', 1.15);
+  var T0 = X;
+  /* things people left in the ground: a dead channel, a hello nobody answered, a ping, a fish */
+  var FOSSIL = [
+    ['..#...#..', '..#...#..', '#########', '..#...#..', '..#...#..', '#########', '..#...#..', '..#...#..'],
+    ['.###########.', '#...........#', '#..#.....#..#', '#..#........#', '#..###...#..#', '#..#.#...#..#', '#..#.#...#..#', '#...........#', '.###########.', '...##........', '...#.........'],
+    ['..######..', '.#......#.', '#..###...#', '#.#..#...#', '#.#..#...#', '#..######.', '.#........', '..######..'],
+    ['#.....#..#..#..###..', '##....#..#..#.#####.', '.##..##.##.##.##.###', '..##################', '.##..##.##.##.######', '##....#..#..#.#####.', '#.....#..#..#..###..']
+  ];
+  var JOEY = ['....rr...........', '...rKKr..........', '...rKKKr.........', '...rKiKKr........', '...rKiiKKr.......', '...rKiiiKKrrrrrrr', '...rKiiiiKKKKKKKK', '...rKKiiiKKKKKKKK', '..rKKKKKKKKKKKKKK', '..rKKKKKKKKKKKKKK',
+    '.rKKKKKKKKKKKKKKK', '.rKKKKKKKKKKKKKKK', '.rKKKKKKKKKKKKKKK', '.rKKKKKKKKKKKKKKK', '.rKKKKKKKKKKKKKKK', '.rKKKKKKKKKKKKKKK', '.rKKKKKKKKKKKKKKK', '..rKKKKKKKKKKKKKK', '..rKKKKKKKKKKKKKK', '...rKKKKKKKKKKKKK', '....rrKKKKKKKKKKK', '......rrKKKKKKKKK',
+    '........rNNNNNNNN', '........rNnNnNnNn', '......rrJNnNnNnNn', '....rrJJJLNNNNNNN', '..rrJJJJJLLNNNNNN', '.rJJJJJJJLLNNNNNN', '.rJJJJJJJJLLNNNNN', 'rJJJJJJJJJLLLNNNN', 'rJJJJJJJJJJLLLNNN', 'rJJJrJJJJJJJLLLNN', 'rJJJrJJJJJJJJLLLN', 'rJJJrJJJJJJJJJLLL', 'rJJJrJJJJJJJJJJLL', 'rJJJrJJJJJJJJJJLL'];
+
+  function soil(w, h, seed, quiet) {
+    var c = mk(w, h), x = c.getContext('2d'), im = x.createImageData(c.width, c.height), d = im.data, C = ['#0a0820', '#0d0a2a', '#110d35', '#0c0928', '#100c32', '#0b0924'].map(hex), L = hex('#241d66'), i, a, b;
+    for (b = 0; b < c.height; b++) for (a = 0; a < c.width; a++) {
+      var q = b + (seed ? 60 : 0) + 6 * Math.sin(a * .021 + 2) + 3 * Math.sin(a * .057), n = Math.max(0, Math.floor(q / 52)), f = q - n * 52, k = n % 6, p = C[k];
+      if (n && f < 9 && f * 1.8 < B[(b & 3) * 4 + (a & 3)]) p = C[(n - 1) % 6];
+      if (n && f < 1 && !inside(quiet, a, b)) p = L;
+      i = (b * c.width + a) * 4; d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; d[i + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); return c;
+  }
+  function inside(list, x, y) { return list.some(function (q) { return x >= q.x && x < q.r && y >= q.y && y < q.b; }); }
+  function bury(c, w, y0, y1, seed, keep, off) {
+    var x = c.getContext('2d'), r = rng(seed), used = keep.slice(), n;
+    function put(iw, ih, tries, draw) {
+      for (var t = 0; t < tries; t++) { var a = 2 + r() * (w - iw - 4) | 0, b = y0 + r() * (y1 - y0 - ih) | 0, q = { x: a - 4, y: b - 4, r: a + iw + 4, b: b + ih + 4 };
+        if (b < y0 || used.some(function (u) { return q.x < u.r && q.r > u.x && q.y < u.b && q.b > u.y; })) continue; used.push(q); draw(a, b); return; }
+    }
+    var area = w * (y1 - y0), many = Math.min(1.6, area / 26000);
+    for (n = 0; n < Math.round(4 * many); n++) (function (s) { put(s[0].length + 6, s.length + 6, 40, function (a, b) { var W1 = s[0].length + 6, H1 = s.length + 6; for (var j = 0; j < H1; j++) { var k = j < 2 || j > H1 - 3 ? 3 - Math.min(j, H1 - 1 - j) : 0; R(x, a + k, b + j, W1 - k * 2, 1, j ? '#1a1552' : '#3b32a0'); } s.forEach(function (l, j) { for (var i = 0; i < l.length; i++) if (l[i] === '#') { R(x, a + 3 + i, b + 4 + j, 1, 1, '#0c0a2c'); R(x, a + 3 + i, b + 3 + j, 1, 1, '#7d72e0'); } }); }); })(FOSSIL[(n + (seed & 3)) % 4]);
+    for (n = 0; n < Math.round(5 * many); n++) (function (cy) { put(12, 13, 30, function (a, b) { [[1, 7, 4], [4, 0, 11], [8, 4, 7]].forEach(function (s, j) { for (var i = 0; i < s[2]; i++) { var ww = i < 2 ? i + 1 : 3; R(x, a + s[0], b + s[1] + i, ww, 1, cy ? '#2a78d8' : '#6a35d0'); R(x, a + s[0], b + s[1] + i, 1, 1, cy ? '#8fe6ff' : '#cfa6ff'); } gems.push([a + s[0], b + s[1] + off, j + a]); }); R(x, a - 1, b + 10, 14, 2, '#1f195e'); R(x, a - 1, b + 10, 14, 1, '#352c92'); R(x, a + 1, b + 12, 10, 1, '#15103f'); }); })(n & 1);
+    for (n = 0; n < Math.round(34 * many); n++) { var sw = 5 + r() * 11 | 0, sh = 3 + r() * 5 | 0; (function (sw, sh) { put(sw, sh, 12, function (a, b) { for (var j = 0; j < sh; j++) { var k = j === 0 || j === sh - 1 ? 2 : sh > 4 && (j === 1 || j === sh - 2) ? 1 : 0; R(x, a + k, b + j, sw - k * 2, 1, j ? j === sh - 1 ? '#100c36' : '#1a1550' : '#352c92'); } }); })(sw, sh); }
+    for (n = 0; n < area / 260; n++) { var sx = r() * w | 0, sy = y0 + r() * (y1 - y0) | 0; if (!inside(keep, sx, sy)) R(x, sx, sy, 1 + r() * 3, 1, r() < .5 ? '#1d1758' : '#15103f'); }
+  }
+  function lit(w, h, cols, f) { var c = mk(w, h); dither(c.getContext('2d'), 0, 0, c.width, c.height, cols, f); return c; }
+
+  /* the tunnel: th high, a lamp at every second post */
+  function posts() { var step = g.w > 200 ? 54 : 44, a = [], x; for (x = step / 2; x < g.w + step; x += step) a.push(Math.round(x)); return a; }
+  function tunnel(x, th) {
+    var P0 = posts(), a, fill = lit(g.w, th, ['#0b0926', '#171250', '#271e84', '#3c30b4'], function (i, j) { var v = 0; P0.forEach(function (p, n) { if (n & 1) return; v = Math.max(v, 1 - Math.hypot((i - p) / 46, (j - 9) / 26)); }); return v; });
+    for (a = 0; a < g.w; a++) { var up = 4 + Math.round(Math.sin(a * .13) * 1.2 + Math.sin(a * .41)), lo = th - 5; x.drawImage(fill, a, up, 1, lo - up, a, up, 1, lo - up); R(x, a, up, 1, 1, '#3b32a0'); }
+    R(x, 0, th - 5, g.w, 1, '#8b7bff'); R(x, 0, th - 4, g.w, 3, '#1a1550'); for (a = 2; a < g.w; a += 7) R(x, a, th - 3, 4, 1, '#3b32a0');
+    P0.forEach(function (p, n) { R(x, p - 13, 5, 28, 3, '#3a2f96'); R(x, p - 13, 5, 28, 1, '#6a5cf0'); [p - 11, p + 10].forEach(function (q) { R(x, q, 8, 3, th - 13, '#2d2478'); R(x, q, 8, 1, th - 13, '#6a5cf0'); }); if (!(n & 1)) { R(x, p, 8, 1, 3, '#8b7bff'); R(x, p - 1, 11, 3, 3, '#eafaff'); } });
+  }
+  /* the den. Everything hangs on: fuse box left, Joey behind the desk, screen right */
+  function denSpots(w, h) { return { fuse: 15, jx: Math.round(w > 130 ? w * .55 : w * .5), desk: h - 26, floor: h - 9 }; }
+  function den(c, w, h) {
+    var x = c, s = denSpots(w, h), j, i, r = rng(21), fill = lit(w, h, ['#0e0b34', '#1b1566', '#2b2aa6', '#3f55e0', '#5b8cf8'], function (a, b) { return 1.02 - Math.hypot((a - s.jx) / 74, (b - 34) / 56); });
+    for (j = 0; j < h; j++) { var q = Math.min(j, h - 1 - j), k = (q < 12 ? 12 - Math.sqrt(144 - (12 - q) * (12 - q)) : 0) + (j < h - 9 ? 1.5 + Math.sin(j * .4) * 1.1 + Math.sin(j * .9) * .7 : 0); k = Math.round(k); x.drawImage(fill, k, j, w - k * 2, 1, k, j, w - k * 2, 1); R(x, k, j, 1, 1, '#4b3fc0'); R(x, w - k - 1, j, 1, 1, '#2f63d8'); if (!j) R(x, k, 0, w - k * 2, 1, '#4b3fc0'); }
+    /* floor, beams */
+    R(x, 6, s.floor, w - 12, 9, '#17124a'); R(x, 4, s.floor, w - 8, 1, '#8b7bff'); for (i = 10; i < w - 10; i += 17) R(x, i, s.floor + 1, 1, 7, '#0e0b34'); R(x, 6, s.floor + 4, w - 12, 1, '#0e0b34');
+    [6, w - 10].forEach(function (a) { R(x, a, 6, 4, s.floor - 6, '#2d2478'); R(x, a, 6, 1, s.floor - 6, '#6a5cf0'); }); R(x, 3, 6, w - 6, 4, '#3a2f96'); R(x, 3, 6, w - 6, 1, '#8b7bff');
+    /* fuse box */
+    R(x, s.fuse, 21, 26, 31, '#8b7bff'); R(x, s.fuse + 1, 22, 24, 29, '#120e3e'); R(x, s.fuse + 1, 22, 24, 4, '#2a2280'); R(x, s.fuse + 4, 23, 12, 1, '#dfe6ff'); R(x, s.fuse + 19, 23, 3, 2, '#7ae9ff'); R(x, s.fuse + 2, 52, 22, 1, '#0e0b34');
+    /* shelf with books */
+    if (w > 128) { var bx = w - 44; R(x, bx, 29, 30, 2, '#8b7bff'); R(x, bx, 31, 30, 1, '#1b1566'); for (i = 0; i < 9; i++) { var bh = 6 + r() * 4 | 0; R(x, bx + 2 + i * 3, 29 - bh, 2, bh, ['#c58bff', '#7ad9ff', '#f1f4ff', '#4c7cfb', '#a066ff'][i % 5]); } }
+    /* plant */
+    if (w > 128) { var px = s.fuse + 31; R(x, px, s.floor - 9, 10, 9, '#0c0a2c'); R(x, px, s.floor - 9, 10, 1, '#8b7bff'); [[0, 13, -3], [3, 20, -1], [5, 26, 0], [7, 17, 1], [9, 11, 3]].forEach(function (l) { for (j = 0; j < l[1]; j++) { var bend = Math.round(l[2] * Math.pow(j / l[1], 2)), ww = j > l[1] - 3 ? 1 : 2; R(x, px + l[0] + bend, s.floor - 10 - j, ww, 1, j % 5 === 2 ? '#1a6fa8' : '#1f97c4'); R(x, px + l[0] + bend, s.floor - 10 - j, 1, 1, '#6fe3ff'); } }); }
+    /* lamp over the desk */
+    R(x, s.jx, 10, 1, 6, '#0c0a2c'); R(x, s.jx - 4, 16, 9, 2, '#0c0a2c'); R(x, s.jx - 6, 18, 13, 1, '#0c0a2c'); R(x, s.jx - 4, 19, 9, 1, '#f4fbff');
+  }
+  function deskOf(s, w) { /* in front of him */
+    var a = s.jx - 31, b = Math.min(w - 11, s.jx + 46), y = s.desk, mx = Math.min(w - 40, s.jx + 17);
+    R(X, a, y, b - a, 2, '#cfd6ff'); R(X, a, y + 2, b - a, 2, '#4b3fc0'); R(X, a + 2, y + 4, b - a - 4, s.floor - y - 4, '#1b1560'); R(X, a + 2, y + 4, b - a - 4, 1, '#0e0b34'); for (var i = a + 14; i < b - 6; i += 18) R(X, i, y + 5, 1, s.floor - y - 5, '#120e3e');
+    return { mug: a + 1, mon: mx };
+  }
+  function drawJoey(x, y, k, s, t) {
+    X.drawImage(small, x, y); var blink = !calm && k % 5.2 > 5.04, dx = Math.round(look * 1.3), e = '#5fdcff';
+    [6, 21].forEach(function (a, n) {
+      if (blink) { R(X, x + a, y + 13, 7, 1, '#2f86c8'); return; }
+      R(X, x + a + (n ? 2 : 0), y + 10, 5, 1, '#2a7fd0'); R(X, x + a, y + 11, 7, 3, e); R(X, x + a + 1, y + 14, 5, 1, '#2a7fd0'); R(X, x + a, y + 13, 1, 1, '#2a7fd0'); R(X, x + a + 6, y + 13, 1, 1, '#2a7fd0');
+      R(X, x + a + 3 + dx, y + 11, 2, 3, '#05040f'); R(X, x + a + 2 + dx, y + 11, 1, 1, '#fff');
+    });
+    R(X, x + 25, y + 7, 1, 3, '#e07a68'); R(X, x + 26, y + 5, 1, 2, '#e07a68'); R(X, x + 25, y + 15, 1, 2, '#e07a68');
+    if (!calm && k % 7 > 6.7) { R(X, x + 4, y, 3, 1, '#2b2aa6'); }
+    var wave = mood === 'call'; if (!wave) R(X, x + 6, y + 34, 7, 3, '#090817'), R(X, x + 6, y + 34, 7, 1, '#6a4bd0');
+    R(X, x + 21, y + 34, 7, 3, '#090817'); R(X, x + 21, y + 34, 7, 1, '#2f86c8');
+    if (wave) { var w = calm ? 0 : Math.round(Math.sin((t - moodT) / 110) * 1.6); R(X, x - 6, y + 21, 6, 13, '#a066ff'); R(X, x - 5, y + 22, 6, 13, '#161433'); R(X, x - 6 + w, y + 13, 7, 8, '#a066ff'); R(X, x - 5 + w, y + 14, 6, 8, '#090817'); [0, 2, 4].forEach(function (q) { R(X, x - 5 + w + q, y + 14, 1, 2, '#c58bff'); }); R(X, x - 4 + w, y + 18, 3, 2, '#c58bff'); }
+  }
+  function talk(x, y) { R(X, x + 1, y, 17, 13, '#fff'); R(X, x, y + 1, 19, 11, '#fff'); R(X, x + 3, y + 13, 3, 1, '#fff'); R(X, x + 2, y + 14, 2, 1, '#fff'); [[4, 3, 1, 7], [5, 6, 2, 1], [7, 6, 1, 4], [10, 3, 1, 1], [10, 5, 1, 5], [14, 3, 1, 4], [14, 9, 1, 1]].forEach(function (q) { R(X, x + q[0], y + q[1], q[2], q[3], '#2a1f86'); }); }
+
+  /* measure the page, then dig only what changed: opening a card moves the lower ground, it does not redraw it */
+  function dig() {
+    if (!U) return; var b = land.getBoundingClientRect(), p = wide ? P : 3; if (!b.width) return;
+    if (land.style.getPropertyValue('--u') !== p + 'px') { land.style.setProperty('--u', p + 'px'); b = land.getBoundingClientRect(); }
+    function at0(e, m) { var r = e.getBoundingClientRect(); return { x: Math.round((r.left - b.left) / p) - m, y: Math.round((r.top - b.top) / p) - m, r: Math.round((r.right - b.left) / p) + m, b: Math.round((r.bottom - b.top) / p) + m }; }
+    g = { p: p, w: Math.ceil(b.width / p), h: Math.ceil(b.height / p), one: innerWidth <= 860, tx: wide ? hx + OX + (HW >> 1) : 0, tun: at0($('#ckTun'), 0), den: at0($('#ckDen'), 0), head: at0($('#ckHead'), 5), text: at0($('#ckMe'), 5) };
+    g.cards = doors.map(function (d) { var q = at0(d, 0), s = at0(d.querySelector('summary'), 0); q.cy = (s.y + s.b) >> 1; return q; });
+    if (uv.width !== g.w || uv.height !== g.h) { uv.width = g.w; uv.height = g.h; uv.style.width = g.w * p + 'px'; uv.style.height = g.h * p + 'px'; }
+    var top0 = g.cards[0].y, ka = [g.w, p, top0, g.head.r].join(), th = g.tun.b - g.tun.y, dy = g.den.y - g.tun.y, dw = g.den.r - g.den.x, dh = g.den.b - g.den.y, kb = [g.w, p, th, dy, g.den.x, dw, dh, g.text.y - g.tun.y, g.text.b - g.text.y, g.h - g.tun.y].join();
+    if (ka !== keyA || soilA.height < g.tun.y) {
+      gems = gems.filter(function (q) { return q[3]; }); var old = gems; gems = []; keyA = ka; soilA = soil(g.w, g.tun.y + 160, 0, [g.head]);
+      bury(soilA, g.w, 6, top0 - 18, 41, [g.head].concat(g.one ? [] : [{ x: g.tx - 18, y: 0, r: g.tx + 18, b: top0 }]), 0); gems = gems.concat(old);
+    }
+    if (kb !== keyB) {
+      keyB = kb; var up = gems.filter(function (q) { return !q[3]; }); gems = []; soilB = soil(g.w, g.h - g.tun.y + 2, 5, [{ x: g.text.x, y: g.text.y - g.tun.y, r: g.text.r, b: g.text.b - g.tun.y }]);
+      bury(soilB, g.w, th + 3, g.h - g.tun.y - 22, 58, [{ x: g.text.x, y: g.text.y - g.tun.y, r: g.text.r, b: g.text.b - g.tun.y }, { x: g.den.x - 3, y: 0, r: g.den.r + 3, b: dy + dh + 3 }], 0);
+      gems.forEach(function (q) { q[3] = 1; }); gems = up.concat(gems);
+      var x = soilB.getContext('2d'), lx = g.den.r - 27, n; tunnel(x, th);
+      x.save(); x.translate(g.den.x, dy); den(x, dw, dh); x.restore();
+      R(x, lx - 1, th - 5, 13, dy - th + 12, '#17124a'); R(x, lx - 1, th - 5, 1, dy - th + 11, '#4b3fc0'); R(x, lx + 11, th - 5, 1, dy - th + 11, '#2f63d8'); R(x, lx + 2, th - 9, 1, dy - th + 26, '#b9b0ff'); R(x, lx + 8, th - 9, 1, dy - th + 26, '#b9b0ff'); for (n = th - 7; n < dy + 16; n += 3) R(x, lx + 3, n, 5, 1, '#8b7bff');
+    }
+    wires(); upaint(now());
+  }
+  function wires() {
+    var c = g.cards, t0 = Math.min(c[0].y, c[4].y), b0 = Math.max(c[3].b, c[7].b), fx = g.den.x + 15 + 13, fy = g.den.y + 21, m = c[0].x, gap = Math.max(1, Math.min(3, Math.floor((m - 5) / 4)));
+    g.run = c.map(function (q, i) {
+      var k = i & 3, d = i < 4 ? -1 : 1, bx = d < 0 ? fx - 2 - k * 3 : fx + 1 + k * 3, ux = d < 0 ? g.tx - 2 - k * 3 : g.tx + 1 + k * 3, lane, pts, len = 0;
+      if (g.one) { lane = Math.max(1, m - 5); pts = [[fx, fy], [fx, b0 + 9], [lane, b0 + 9], [lane, 0]]; }
+      else { lane = d < 0 ? m - 4 - k * gap : c[4].r + 3 + k * gap; pts = [[bx, fy], [bx, b0 + 6 + k * 2], [lane, b0 + 6 + k * 2], [lane, t0 - 6 - k * 2], [ux, t0 - 6 - k * 2], [ux, 0]]; }
+      for (var n = 1; n < pts.length; n++) len += Math.abs(pts[n][0] - pts[n - 1][0]) + Math.abs(pts[n][1] - pts[n - 1][1]);
+      return { pts: pts, len: len, lane: lane, d: g.one ? -1 : d, edge: d < 0 || g.one ? q.x : q.r, cy: q.cy };
+    });
+  }
+  function seg(a, b, f, fat) { R(X, Math.min(a[0], b[0]) - fat, Math.min(a[1], b[1]) - fat, Math.abs(a[0] - b[0]) + 1 + fat * 2, Math.abs(a[1] - b[1]) + 1 + fat * 2, f); }
+  function spot(r, d) { for (var n = 1; n < r.pts.length; n++) { var a = r.pts[n - 1], b = r.pts[n], l = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); if (d <= l) return [a[0] + Math.sign(b[0] - a[0]) * d, a[1] + Math.sign(b[1] - a[1]) * d]; d -= l; } return r.pts[r.pts.length - 1]; }
+  function tone(i) { var s = R0[i].s; return i === hot ? '#8fecff' : s === 0 ? '#2f8fe0' : s === 1 ? '#5a49c8' : s === 2 ? '#37327a' : '#3b3590'; }
+
+  function cables(k) {
+    var i, n, r, s;
+    for (i = 0; i < 8; i++) { r = g.run[i]; if (g.one && i) break; for (n = 1; n < r.pts.length; n++) seg(r.pts[n - 1], r.pts[n], '#07061a', 1); }
+    for (i = 0; i < 8; i++) { r = g.run[i]; if (g.one && i) break; for (n = 1; n < r.pts.length; n++) seg(r.pts[n - 1], r.pts[n], g.one ? '#5a49c8' : tone(i), 0); }
+    for (i = 0; i < 8; i++) {
+      r = g.run[i]; s = R0[i].s; var out = s === 2 && i !== hot, x = r.d < 0 ? r.lane : r.edge, w = Math.abs(r.edge - r.lane);
+      R(X, x + (r.d < 0 ? 1 : 0), r.cy - 1, w, 3, '#07061a'); R(X, x, r.cy, w + (r.d < 0 ? 0 : 1), 1, tone(i));
+      R(X, r.d < 0 ? r.edge - 2 : r.edge, r.cy - 2, 2, 5, out ? '#37327a' : '#dfe6ff'); R(X, r.lane - 1, r.cy - 1, 3, 3, out ? '#37327a' : tone(i)); if (!out) R(X, r.lane, r.cy, 1, 1, '#fff');
+      if (out && !calm) { var z = (k * 1.1 + i * .37) % 1.9; if (z < .22) { R(X, r.lane - 1, r.cy - 3, 1, 1, '#fff'); R(X, r.lane + 2, r.cy - 2, 1, 1, '#7ae9ff'); R(X, r.lane, r.cy + 3, 1, 1, '#c58bff'); if (z < .1) R(X, r.lane - 1, r.cy - 1, 3, 3, '#fff'); } }
+    }
+    if (calm) return;
+    for (i = 0; i < 8; i++) {
+      r = g.run[i]; s = R0[i].s; if (s === null || (s === 2 && i !== hot)) continue; var fast = i === hot ? 90 : s === 0 ? 42 : 16, gapp = i === hot ? 46 : g.one ? 260 : s === 0 ? 96 : 150, d0 = (k * fast + i * 37) % gapp;
+      for (var d = d0; d < r.len; d += gapp) { for (n = 3; n >= 0; n--) { if (d - n < 0) continue; var o = spot(r, d - n); R(X, o[0], o[1], 1, 1, n === 0 ? '#fff' : s === 1 && i !== hot ? '#a99bff' : '#8fecff'); } }
+    }
+  }
+  function below(k, t) { /* the tunnel and the den, the parts that move */
+    var ty = g.tun.y, th = g.tun.b - ty, i, f = ty + th - 5, x;
+    X.save(); X.beginPath(); X.rect(0, ty + 5, g.w, th - 10); X.clip(); posts().forEach(function (p, n) { if (!(n & 1)) X.drawImage(lampGlow, p - 20, ty + 12 - 20); }); X.restore();
+    function cat(x, n, up, bulb, still) { var h = calm || still ? 0 : Math.round(Math.max(0, Math.sin(k * 7 + n)) * 1.4); X.drawImage(people[0][n % 8][!calm && (k + n * 1.3) % 4.3 > 4.15 ? 1 : 0], Math.round(x), f - 10 - h - (up || 0)); if (bulb) { R(X, Math.round(x) + 2, f - 14 - h, 3, 3, '#eafaff'); R(X, Math.round(x) + 3, f - 11 - h, 1, 1, '#8b7bff'); } }
+    var span = g.w + 80; x = calm ? g.w * .3 : (k * 9) % span - 50;
+    cat(x, 1); cat(x - 9, 5); R(X, x + 9, f - 9, 17, 6, '#8b7bff'); R(X, x + 10, f - 8, 15, 5, '#1b1566'); for (i = 0; i < 5; i++) R(X, x + 10 + i * 3, f - 11 - (i & 1), 2, 3, i & 1 ? '#eafaff' : '#8fecff'); [11, 20].forEach(function (q) { R(X, x + q, f - 3, 3, 3, '#dfe6ff'); });
+    for (i = 0; i < Math.max(1, Math.round(g.w / 120)); i++) { x = calm ? g.w * (.55 + i * .16) : span - 40 - (k * 13 + i * 118) % span; cat(x, i + 2, 0, true); }
+    var w = g.den.r - g.den.x, h = g.den.b - g.den.y, s = denSpots(w, h); X.save(); X.translate(g.den.x, g.den.y);
+    for (i = 0; i < 8; i++) { var q = R0[i].s, lx = s.fuse + 3 + (i & 3) * 5.4, ly = 28 + (i >> 2) * 12, on = q === 0 || i === hot || (q === 1 && (calm || Math.sin(k * 5 + i * 2) > -.5)); R(X, lx, ly, 4, 4, i === hot ? '#fff' : on ? q === 1 ? '#8a7cf0' : '#7ae9ff' : '#2a2570'); R(X, lx + 1, ly + 5, 2, 5, '#07061a'); R(X, lx + 1, ly + (q === 2 && i !== hot ? 8 : 5), 2, 2, '#dfe6ff'); }
+    drawJoey(s.jx - 17, s.desk - 35, k, s, t); var o = deskOf(s, w), my = s.desk;
+    R(X, s.jx - 11, my - 1, 7, 2, mood === 'call' ? '#cfd6ff' : '#090817'); if (mood === 'call') R(X, s.jx - 11, my - 1, 7, 1, '#090817'); R(X, s.jx + 4, my - 1, 7, 2, '#090817');
+    /* mug */
+    R(X, o.mug - 2, my - 6, 3, 4, '#8b7bff'); R(X, o.mug - 1, my - 5, 1, 2, '#1b1566'); R(X, o.mug, my - 7, 7, 7, '#0c0a2c'); R(X, o.mug, my - 7, 7, 1, '#cfd6ff'); R(X, o.mug, my - 7, 1, 7, '#8b7bff'); R(X, o.mug + 2, my - 5, 1, 1, '#c58bff'); R(X, o.mug + 4, my - 5, 1, 1, '#7ad9ff'); R(X, o.mug + 2, my - 4, 3, 2, '#7ad9ff');
+    for (i = 0; i < 3; i++) { var st = calm ? i * 3 : (k * 3 + i * 3) % 9; R(X, o.mug + 3 + Math.round(Math.sin(st * .9 + i) * 1.2), my - 9 - st, 1, 1, st > 6 ? '#4a55c8' : '#c9dcff'); }
+    /* screen: the server he is looking after. On "See the work" the line goes up */
+    var a = o.mon, top1 = my - 23; R(X, a, top1, 29, 20, '#0a0820'); R(X, a, top1, 29, 1, '#8b7bff'); R(X, a, top1, 1, 20, '#8b7bff'); R(X, a + 28, top1, 1, 20, '#7ad9ff'); R(X, a, top1 + 19, 29, 1, '#7ad9ff'); R(X, a + 12, my - 3, 5, 3, '#8b7bff');
+    if (mood === 'work') { var g1 = calm ? 24 : Math.min(24, (t - moodT) / 28); for (i = 0; i < g1; i++) { var v = Math.pow(i / 24, 1.8) * 13 + Math.sin(i * 1.3) * .8 + 1.5; R(X, a + 2 + i, top1 + 17 - v, 1, v, '#2a2f9a'); R(X, a + 2 + i, top1 + 17 - v, 1, 2, i > g1 - 3 ? '#fff' : '#7ae9ff'); } }
+    else { [[4, 4, 1, 2], [5, 5, 1, 1], [11, 4, 1, 2], [10, 5, 1, 1], [4, 6, 8, 5], [5, 11, 6, 1], [6, 12, 3, 1]].forEach(function (q, n) { R(X, a + q[0], top1 + q[1], q[2], q[3], '#5a35d0'); }); R(X, a + 5, top1 + 8, 2, 1, '#7ae9ff'); R(X, a + 9, top1 + 8, 2, 1, '#7ae9ff'); for (i = 0; i < 5; i++) { var nw = !calm && Math.floor(k * .8) % 5 === i; R(X, a + 16, top1 + 3 + i * 3, 1, 1, nw ? '#fff' : '#c58bff'); R(X, a + 18, top1 + 3 + i * 3, 4 + (i * 5 + 3) % 5, 1, nw ? '#fff' : '#4c55b8'); } }
+    if (mood === 'call') talk(s.jx - 40, s.desk - 38);
+    X.restore();
+  }
+  function windows(t) { /* the picture on each card is its own room, in the state you gave it */
+    var k = calm ? 3 : t / 1000, i, s; if (!rooms.length) return;
+    for (i = 0; i < 8; i++) { X = glass[i]; s = R0[i].s; X.globalAlpha = 1; if (i === hot && s === 2) { X.drawImage(rooms[i][2], 0, 0); X.globalAlpha = calm ? .5 : Math.sin(k * 9) > -.3 ? .55 : .1; X.drawImage(rooms[i][1], 0, 0); X.globalAlpha = 1; } else X.drawImage(rooms[i][s === null ? 3 : s], 0, 0); if (s !== null) { home(i, s, k, 9, 0); if (s === 0) X.drawImage(soft, 29 - 13, 4 - 13); } }
+    X = T0;
+  }
+  function upaint(t) {
+    if (!g || !soilA || !soilB) return; var k = calm ? 3 : t / 1000, v = land.getBoundingClientRect(), y0 = Math.max(0, Math.floor(-v.top / g.p) - 2), y1 = Math.min(g.h, Math.ceil((innerHeight - v.top) / g.p) + 2); if (calm) { y0 = 0; y1 = g.h; } if (y1 <= y0) return;
+    look += (lookTo - look) * .3; X = U; X.save(); X.beginPath(); X.rect(0, y0, g.w, y1 - y0); X.clip(); X.drawImage(soilA, 0, 0); X.drawImage(soilB, 0, g.tun.y);
+    if (torch && !calm) { /* the pointer is a torch: it lights the ground, never the words */
+      var mx = (torch[0] - v.left) / g.p, my = (torch[1] - v.top) / g.p, dark = [g.head, g.text]; beam += ((inside(dark, mx, my) ? 0 : 1) - beam) * .25; torch[2] += (mx - torch[2]) * .45; torch[3] += (my - torch[3]) * .45;
+      if (beam > .03) { X.save(); X.beginPath(); X.rect(0, 0, g.w, g.h); dark.forEach(function (q) { X.rect(q.x, q.y, q.r - q.x, q.b - q.y); }); X.clip('evenodd'); X.globalCompositeOperation = 'lighter'; X.globalAlpha = beam; X.drawImage(ray, Math.round(torch[2]) - 46, Math.round(torch[3]) - 46); X.restore(); }
+    }
+    gems.forEach(function (q) { if (Math.sin(k * 1.7 + q[2] * 2.1) > .72) R(X, q[0], q[1] + (q[3] ? g.tun.y : 0), 1, 1, '#fff'); });
+    below(k, t); cables(k); X.restore(); X = T0; windows(t);
+  }
+  function utick(t) { uraf = 0; if (!useen || document.hidden) return; if (t - ulast > 60) { ulast = t; upaint(t); } uraf = requestAnimationFrame(utick); }
+  function ukick() { if (!U) return; if (calm) upaint(now()); else if (!uraf) uraf = requestAnimationFrame(utick); }
+  /* headlines switch on word by word when they come into view */
+  document.querySelectorAll('.ck-under .sec-title').forEach(function (h) {
+    var w = h.textContent.split(' '); h.replaceChildren(); w.forEach(function (t, n) { var e = el('span', '', t); e.style.setProperty('--n', n); if (n) h.appendChild(document.createTextNode(' ')); h.appendChild(e); }); h.classList.add('ck-sign');
+    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { h.classList.add('in'); o.disconnect(); } }, { threshold: .4 }).observe(h);
+  });
+  if (X && land) {
+    uv = document.createElement('canvas'); U = uv.getContext('2d'); pit.appendChild(uv);
+    small = (function () { var c = spr(JOEY.map(function (l) { return l + l.split('').reverse().join('').replace(/r/g, 'c'); }), { r: '#a066ff', c: '#35c3f3', K: '#0a0918', i: '#6a3a72', N: '#0e0d24', n: '#201d48', J: '#171536', L: '#2c2860' }), x = c.getContext('2d');
+      R(x, 1, 5, 3, 6, '#3a3f78'); R(x, 2, 6, 1, 4, '#7ae9ff'); R(x, 15, 16, 4, 1, '#5a3a78'); R(x, 16, 17, 2, 1, '#5a3a78'); R(x, 13, 19, 3, 1, '#26224e'); R(x, 18, 19, 3, 1, '#26224e'); R(x, 16, 18, 2, 1, '#26224e');
+      [[3, 16], [2, 18]].forEach(function (q) { R(x, q[0], q[1], 7, 1, '#5b56a0'); R(x, 34 - q[0] - 7, q[1], 7, 1, '#5b7fc0'); }); return c; })();
+    doors.forEach(function (d, i) {
+      var c = mk(RW, RH); glass.push(c.getContext('2d')); d.querySelector('.ck-w').appendChild(c); var s = d.querySelector('summary');
+      function on() { hot = i; ukick(); } function off() { if (hot === i) hot = doors.findIndex(function (q) { return q.open; }); ukick(); }
+      d.addEventListener('pointerenter', on); d.addEventListener('pointerleave', off); s.addEventListener('focus', on); s.addEventListener('blur', off); d.addEventListener('toggle', function () { if (d.open) on(); else off(); });
+    });
+    [['#ckCall', 'call'], ['#ckWork', 'work']].forEach(function (q) { var e = $(q[0]); function on() { mood = q[1]; moodT = now(); ukick(); } function off() { if (mood === q[1]) mood = ''; ukick(); } ['pointerenter', 'focus', 'pointerdown'].forEach(function (n) { e.addEventListener(n, on); }); ['pointerleave', 'blur'].forEach(function (n) { e.addEventListener(n, off); }); });
+    if (!calm) addEventListener('pointermove', function (e) { if (!useen || !g) return; if (e.pointerType === 'mouse') { if (!torch) torch = [0, 0, e.clientX / g.p, 0]; torch[0] = e.clientX; torch[1] = e.clientY; } var s = denSpots(g.den.r - g.den.x, 0); lookTo = Math.max(-1, Math.min(1, (e.clientX - (g.den.x + s.jx) * g.p) / 260)); }, { passive: true });
+    new IntersectionObserver(function (en) { useen = en[0].isIntersecting; if (useen) ukick(); }).observe(land); document.addEventListener('visibilitychange', ukick);
+    var dz = 0, ro = new ResizeObserver(function () { cancelAnimationFrame(dz); dz = requestAnimationFrame(dig); }); [land].concat([].slice.call(document.querySelectorAll('.ck-col'))).forEach(function (e) { ro.observe(e); });
+  }
+  /* Safari shows a button as pressed only when the page listens for touches */
+  document.addEventListener('touchstart', function () {}, { passive: true });
   size(); kick(); fromLink();
 })();
