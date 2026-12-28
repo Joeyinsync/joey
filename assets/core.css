@@ -204,18 +204,7 @@ nav.menu a .x{font:500 14px/1 var(--f-m);color:var(--text-3)}
 @media(max-height:560px){nav.menu{justify-content:flex-start}nav.menu a{padding:13px 0;font-size:clamp(24px,6vw,34px)}}
 
 /* ═══ CHAPTER MARKER ═══ */
-.chap{
-  position:fixed;right:var(--gut);bottom:26px;z-index:var(--z-chap);
-  display:flex;align-items:center;gap:12px;pointer-events:none;
-  font:500 11.5px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);
-  opacity:0;transition:opacity var(--t-comp);
-}
-.chap.on{opacity:1}
-.chap b{color:var(--ac);font-weight:500}
-.chap .rail{width:64px;height:1px;background:var(--line-2);position:relative;overflow:hidden}
-.chap .rail i{position:absolute;inset:0;background:var(--ac);transform-origin:left;transform:scaleX(0)}
-/* only where the page margin is wide enough to hold it */
-@media(max-width:1640px){.chap{display:none}}
+
 
 .prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ac);z-index:calc(var(--z-nav) + 1);
   box-shadow:0 0 12px var(--ac)}
@@ -296,7 +285,7 @@ body:not([data-ac]) .btn.pri:hover{border-color:var(--text)}
    the violet → cyan treatment. Project-coloured blocks (anything
    inside a [data-ac] element) are left alone.                  */
 body:not([data-ac]) :is(.voice-big em,.socials-head .ed,.big .ed,.disc.on h3,.voice-chips b,
-  .rec-row .yr,.ctl-count b,.mstep .n,.nav-stat b,.chap b,
+  .rec-row .yr,.ctl-count b,.mstep .n,.nav-stat b,
   [style*="color:var(--ac)"]):not([data-ac] *){
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
   color:transparent;-webkit-text-fill-color:transparent}

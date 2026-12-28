@@ -76,7 +76,7 @@
      ───────────────────────────────────────────── */
   (function chrome() {
     var nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
-    var prog = $('#prog'), chap = $('#chap'), chapN = $('#chapN'), chapT = $('#chapT'), chapR = $('#chapR');
+    var prog = $('#prog');
 
     if (burger && menu) {
       menu.setAttribute('aria-hidden', 'true');
@@ -113,20 +113,6 @@
       if (prog) prog.style.width = (p * 100) + '%';
       if (nav) nav.classList.toggle('solid', sy > innerHeight * 0.55);
 
-      if (chap && secs.length) {
-        var cur = null, probe = innerHeight * 0.42;
-        for (var i = 0; i < secs.length; i++) {
-          if (secs[i].getBoundingClientRect().top <= probe) cur = secs[i];
-        }
-        if (cur && sy > innerHeight * 0.6) {
-          chap.classList.add('on');
-          var n = cur.getAttribute('data-chapter'), t = cur.getAttribute('data-chapter-name');
-          if (chapN.textContent !== n) { chapN.textContent = n; chapT.textContent = t; }
-          var r = cur.getBoundingClientRect();
-          var local = clamp((probe - r.top) / Math.max(1, r.height), 0, 1);
-          if (chapR) chapR.style.transform = 'scaleX(' + local + ')';
-        } else chap.classList.remove('on');
-      }
       ticking = false;
     }
     addEventListener('scroll', function () {
