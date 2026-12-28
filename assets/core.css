@@ -125,6 +125,8 @@ main{position:relative;z-index:3}
 /* page-transition veil */
 .veil{position:fixed;inset:0;z-index:var(--z-veil);background:var(--void);
   pointer-events:none;opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){html.from-in .veil{animation:veil-up 520ms cubic-bezier(.7,0,.2,1) 40ms backwards}}
+@keyframes veil-up{0%{opacity:1;visibility:visible;clip-path:inset(0 0 0 0)}100%{opacity:1;visibility:visible;clip-path:inset(0 0 100% 0)}}
 .veil-t{position:absolute;inset:0;display:grid;place-items:center;
   font:500 11.5px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--ac);opacity:0}
 

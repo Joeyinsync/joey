@@ -713,20 +713,19 @@
     var veil = $('#veil'), vt = $('#veilT');
     if (!veil || reduced || !hasGSAP) return;
 
-    gsap.set(veil, { visibility: 'visible', opacity: 1, clipPath: 'inset(0 0 0 0)' });
-    gsap.to(veil, {
-      duration: 0.85, ease: 'expo.inOut', clipPath: 'inset(0 0 100% 0)', delay: 0.05,
-      onComplete: function () { gsap.set(veil, { visibility: 'hidden', opacity: 0 }); }
-    });
-
+    /* opening the curtain is plain CSS (html.from-in in core.css): it must not wait for a script */
     /* "/guildstew", "/guildstew.html", "/" and "/index.html" are the same page either way */
     function pageOf(path) { return path.replace(/\.html$/, '').replace(/\/index$/, '/'); }
-    var samePage = pageOf(location.pathname);
+    var samePage = pageOf(location.pathname), ahead = {};
     $$('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
       if (!href || href.charAt(0) === '#' || a.target === '_blank') return;
       if (/^(mailto:|tel:|https?:)/i.test(href) || /\.(webp|png|jpe?g|mp4|pdf)$/i.test(href)) return;   // files are not pages
-      if (pageOf(new URL(href, location.href).pathname) === samePage) return;
+      var to = new URL(href, location.href); if (pageOf(to.pathname) === samePage) return;
+
+      /* the next page starts coming while the pointer is still on its way to the click */
+      function fetchAhead() { if (ahead[to.pathname]) return; ahead[to.pathname] = 1; var l = document.createElement('link'); l.rel = 'prefetch'; l.href = to.pathname; document.head.appendChild(l); }
+      a.addEventListener('pointerenter', fetchAhead, { once: true, passive: true }); a.addEventListener('focus', fetchAhead, { once: true });
 
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -734,9 +733,9 @@
         var label = a.getAttribute('data-to') || 'Loading';
         vt.textContent = label;
         gsap.set(veil, { visibility: 'visible', opacity: 1, clipPath: 'inset(100% 0 0 0)' });
-        gsap.to(veil, { duration: 0.72, ease: 'expo.inOut', clipPath: 'inset(0 0 0 0)' });
-        gsap.fromTo(vt, { opacity: 0 }, { opacity: 1, duration: 0.42, delay: 0.24 });
-        setTimeout(function () { location.href = href; }, 760);
+        gsap.to(veil, { duration: 0.38, ease: 'power3.inOut', clipPath: 'inset(0 0 0 0)' });
+        gsap.fromTo(vt, { opacity: 0 }, { opacity: 1, duration: 0.2, delay: 0.16 });
+        setTimeout(function () { location.href = href; }, 380);
       });
     });
 
