@@ -65,10 +65,6 @@
     ' vec3 deep=vec3(.36,.085,.012),mid=vec3(.93,.33,.055),hot=vec3(1.,.64,.20),cream=vec3(1.,.90,.70);',
     ' float h=uv.y;float m=w2*.95+w1*.45-.42+(.5-abs(h-.55))*.25;vec3 col=mix(deep,mid,ss(-.05,.62,m));col=mix(col,hot,ss(.45,.95,m)*.75);',
     ' float st=ss(.52,.86,fbm(vec2(p.x*2.2+w1*1.5,p.y*1.1-t*.16-u_y*.4)));col=mix(col,cream,st*.20);',
-    ' float wave=-.40+.035*sin(p.x*4.+t*.9)+.02*sin(p.x*9.-t*1.3)+u_end*.05-ss(.0,1.,u_y)*.5+u_end*.46;float sf=p.y-wave;',
-    ' float sk=ss(.003,-.003,sf);if(sk>0.){vec3 br=mix(vec3(1.,.55,.13),vec3(.62,.18,.02),ss(0.,-.5,sf));float cau=vnoise(vec2(p.x*7.,sf*13.-t*.4)+w1*3.);br+=vec3(1.,.72,.3)*ss(.62,.9,cau)*.45;br+=cream*ss(-.012,0.,sf)*.8;',
-    '  for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2((hash1(fi+3.)-.5)*1.9,wave-.06-fract(hash1(fi)+t*(.05+.05*hash1(fi+8.)))*.0-.05*hash1(fi+5.));float r=.018+.03*hash1(fi+2.);float d=length((p-c)*vec2(1.,1.4));br+=cream*ss(.006,.0,abs(d-r))*.5;}col=mix(col,br,sk);}',
-    ' for(int k=0;k<3;k++){float fk=float(k),s=5.+fk*4.;vec2 g=p*s+vec2(sin(t*.3+fk)*.6,-t*(.45+fk*.2)-u_y*s*.45);vec2 i=floor(g),f=fract(g)-.5;float hh=hash(i+fk*11.);float d=length(f-(vec2(hh,fract(hh*19.))-.5)*.6);col+=vec3(1.,.86,.45)*step(.8,hh)*(ss(.05,.0,d)+.25*exp(-d*9.))*(.55+.45*sin(t*3.+hh*40.));}',
     ' col*=1.-ss(.5,1.2,length(p*vec2(.62,1.)))*.55;gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
@@ -108,15 +104,15 @@
     ' col*=1.-ss(.55,1.25,length(p*vec2(.62,1.)))*.45;gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
-  /* ── Sync Games: the room is lit by whatever game is on screen, soft and slow ── */
+  /* ── Sync Games: the art of the game on screen, sharp, dark enough to read on, standing almost still ── */
   BG.wall = [
-    'uniform sampler2D u_a,u_b;uniform float u_mix,u_dim;',
-    'void main(){',
-    ' vec2 uv=gl_FragCoord.xy/u_res;float asp=u_res.x/u_res.y;vec2 s=(uv-.5)*.78+.5;s+=vec2(sin(u_t*.06+uv.y*2.),cos(u_t*.05+uv.x*2.))*.035+(u_m-.5)*.02;',
-    ' vec3 A=vec3(0.),B=vec3(0.);for(int i=0;i<18;i++){float f=float(i),r=sqrt((f+.5)/18.)*.19,a=f*2.39996;vec2 q=clamp(s+vec2(cos(a)/asp,sin(a))*r,.01,.99);A+=texture2D(u_a,q).rgb;B+=texture2D(u_b,q).rgb;}',
-    ' vec3 c=mix(A,B,ss(0.,1.,u_mix))/18.;float l=dot(c,vec3(.3,.59,.11));c=max(mix(vec3(l),c,1.45),0.);c=c/(1.+c*1.3)*.62*u_dim;',
-    ' c*=.3+.7*ss(1.05,.15,length((uv-vec2(.5,.6))*vec2(1.05,1.1)));',
-    ' gl_FragColor=vec4((c+vec3(.014,.014,.034))*u_in,1.);}'
+    'uniform sampler2D u_a,u_b;uniform float u_mix,u_dim;uniform vec4 u_ka,u_kb;',
+    'vec3 art(sampler2D t,vec2 uv,vec4 k){float asp=u_res.x/u_res.y;vec2 z=asp>k.w?vec2(1.,k.w/asp):vec2(asp/k.w,1.);z*=.965;vec2 o=(1.-z)*vec2(.5,.62)+(u_m-.5)*.012;vec3 c=texture2D(t,uv*z+o).rgb;float l=dot(c,vec3(.3,.59,.11));',
+    ' c=mix(vec3(l),c,.92);c=c/(1.+l*1.15);return c*mix(vec3(1.),k.rgb*1.6+.25,.30);}',
+    'void main(){vec2 uv=gl_FragCoord.xy/u_res;vec3 c=mix(art(u_a,uv,u_ka),art(u_b,uv,u_kb),ss(0.,1.,u_mix));vec3 k=mix(u_ka.rgb,u_kb.rgb,u_mix);',
+    ' float edge=ss(.10,.62,abs(uv.x-.5)*step(1.,u_res.x/u_res.y)),top=ss(.30,1.,uv.y);',
+    ' float hero=1.-ss(.3,1.3,u_y);c*=u_dim*(.20+.40*edge+(.26*top+.12)*hero);vec3 deep=vec3(.012,.013,.034)+k*.055;c=c+deep*(1.-c);',
+    ' gl_FragColor=vec4(c*u_in,1.);}'
   ].join('\n');
 
   var BLIT = 'precision highp float;uniform sampler2D u_x;uniform vec2 u_res;uniform float u_t,u_glow;' +
@@ -229,6 +225,35 @@
     };
   }
 
+  /* ── stew: the honey at the bottom of the pot and the sparks above it, in full resolution ── */
+  function honey() {
+    var P = shader('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', LIB + '\n' + [
+      'uniform float u_dm;float wv(float x){return .034*sin(x*3.6+u_t*.8)+.016*sin(x*8.2-u_t*1.15)+.006*sin(x*17.+u_t*1.7);}',
+      'float bed(vec2 q){return fbm(q*vec2(2.6,4.2)+vec2(u_t*.05,-u_t*.16));}',
+      'void main(){vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;p.x+=(u_m.x-.5)*.05;float px=1.4/u_res.y;float base=-.40+u_end*.05-ss(.0,1.,u_y)*.5+u_end*.46;float w=wv(p.x),sf=p.y-base-w;if(sf>px*2.)discard;float d=max(-sf,0.);',
+      ' float sl=(wv(p.x+.004)-w)/.004;vec2 q=vec2(p.x,-d);float b=bed(q),bx=bed(q+vec2(.012,0.))-b,by=bed(q+vec2(0.,.012))-b;vec3 n=normalize(vec3(-bx*9.-sl*exp(-d*22.)*1.2,-by*9.+exp(-d*26.)*1.6,1.));',
+      ' vec3 col=mix(vec3(1.,.60,.13),vec3(.86,.31,.03),ss(0.,.20,d));col=mix(col,vec3(.42,.11,.012),ss(.12,.62,d));',
+      ' float lit=max(dot(n,normalize(vec3(-.5,.75,.55))),0.);col*=.66+.62*lit;col+=vec3(1.,.70,.26)*ss(.50,.80,b)*.34*exp(-d*2.2);',
+      ' float sp=pow(max(dot(n,normalize(vec3(-.30,.62,.95))),0.),46.);col+=vec3(1.,.93,.74)*sp*.55*exp(-d*3.);',
+      /* a wet lip of light along the surface, thicker where the wave turns to the light */
+      ' float lip=.010+.007*sin(p.x*5.-u_t*.6);col=mix(col,vec3(1.,.90,.62),ss(lip+px,lip-px*2.,d)*.85);col+=vec3(1.,.66,.22)*exp(-abs(d-lip)*70.)*.45;',
+      /* bubbles rise, slow down under the skin and pop */
+      ' for(int i=0;i<16;i++){float f=float(i),r0=.007+.020*pow(hash1(f+2.),2.),sp0=.035+.05*hash1(f+8.),ph=fract(hash1(f)+u_t*sp0*.55);float cx=(hash1(f+3.)-.5)*2.3+sin(u_t*.7+f*2.)*.012,dp=mix(.42,.004,ph*(2.-ph));float r=r0*(.55+.45*ph)*ss(1.,.975,ph);vec2 e=vec2(p.x-cx,(base+wv(cx)-dp)-p.y);float l=length(e);',
+      '  if(l<r*2.2){float in_=ss(r+px,r-px,l),rim=ss(r*.62,r,l)*in_;col=mix(col,col*1.16+vec3(.10,.05,.01),in_*.8);col+=vec3(1.,.86,.52)*rim*.55;float g=length(e-vec2(-.36,-.38)*r);col+=vec3(1.,.97,.86)*ss(r*.24+px,r*.24-px,g)*.95;col-=vec3(.16,.09,.03)*ss(r*1.7,r,l)*(1.-in_)*.6;}}',
+      ' col*=1.-ss(.5,1.2,length(p*vec2(.62,1.)))*.45;float a=ss(px,-px,sf);gl_FragColor=vec4(clamp(col,0.,1.)*u_in*u_dm*a,a);}'
+    ].join('\n'));
+    var n = small ? 46 : 110, r = rnd(29), d = [], i; for (i = 0; i < n; i++) d.push(r(), r(), r(), r()); var eb = buf(new Float32Array(d));
+    var E = shader('attribute vec4 a_s;uniform float u_t,u_y,u_d,u_h;uniform vec2 u_m;varying float v,v_h;void main(){float z=.35+a_s.z*a_s.z*.95;float y=fract(a_s.y+u_t*(.022+.05*a_s.w)*z+u_y*.30*z);float x=a_s.x*2.2-1.1+sin(u_t*(.5+a_s.w)+a_s.w*40.)*.018*z-(u_m.x-.5)*.07*z;gl_Position=vec4(x,y*2.2-1.1,0.,1.);v=(.55+.45*sin(u_t*(1.6+a_s.w*3.)+a_s.w*60.))*smoothstep(0.,.08,y)*smoothstep(1.,.72,y);v_h=a_s.w;gl_PointSize=(5.+z*z*17.)*u_d*u_h;}',
+      'precision mediump float;varying float v,v_h;uniform float u_k;void main(){float d=length(gl_PointCoord-.5)*2.;float g=max(1.-d,0.);float core=smoothstep(.30,.16,d);vec3 c=mix(vec3(1.,.56,.14),vec3(1.,.80,.38),v_h);gl_FragColor=vec4((c*g*g*g*.55+vec3(1.,.93,.72)*core*.9)*v*u_k,1.);}');
+    return function () {
+      gl.useProgram(E.p); clearAttr(); attr(E, eb, [['a_s', 4]], 4); f1(E, 'u_t', S.t); f1(E, 'u_y', S.y); f1(E, 'u_d', dpr); f1(E, 'u_h', small ? .8 : 1); f2(E, 'u_m', S.mx, S.my); f1(E, 'u_k', S.in_ * (.35 + .65 * S.dim)); gl.drawArrays(gl.POINTS, 0, n);
+      var top = .5 - .40 + S.end * .51 - Math.min(1, Math.max(0, S.y)) * Math.min(1, Math.max(0, S.y)) * (3 - 2 * Math.min(1, Math.max(0, S.y))) * .5 + .07; if (top <= 0) return;
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, W, Math.min(H, Math.ceil(top * H))); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(P.p); clearAttr(); attr(P, prog.quad, [['a', 2]], 2); f2(P, 'u_res', W, H); f2(P, 'u_m', S.mx, S.my); f1(P, 'u_t', S.t); f1(P, 'u_y', S.y); f1(P, 'u_in', S.in_); f1(P, 'u_end', S.end); f1(P, 'u_dm', S.dim); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disable(gl.SCISSOR_TEST); gl.blendFunc(gl.ONE, gl.ONE);
+    };
+  }
+
   /* ── stew: twenty-sided dice, real numbers on real faces ── */
   function dice() {
     var g = (1 + Math.sqrt(5)) / 2, V = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]].map(function (v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; });
@@ -294,27 +319,27 @@
   var wall = { list: [], a: 0, b: 0, mix: 1, dim: 1 };
   function wallInit() {
     wall.list = [].map.call(document.querySelectorAll('[data-wall]'), function (el) {
-      var im = new Image(), o = { el: el, tex: gl.createTexture(), im: im, vid: el.querySelector('video[data-inview]') };
+      var o = { el: el, src: el.getAttribute('data-wall'), tex: gl.createTexture(), k: [.05, .05, .12, 1.78], ok: 0 };
       gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([6, 6, 14, 255]));
       [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      im.onload = function () { if (gl.isContextLost()) return; upload(o, im); if (calm) kick(); }; im.src = el.getAttribute('data-wall'); return o;
+      return o;
     });
-    if (calm) wall.mix = 1;
+    if (wall.list.length) wallLoad(wall.list[0]);
   }
-  /* a picture becomes 48 by 27 pixels of colour; a playing video only leans into it, so nothing flickers */
-  function upload(o, src, lean) {
-    if (!o.cx) { var c = document.createElement('canvas'); c.width = 48; c.height = 27; o.cx = c.getContext('2d'); }
-    try { o.cx.globalAlpha = lean ? .06 : 1; o.cx.drawImage(src, 0, 0, 48, 27); gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, o.cx.canvas); } catch (e) {}
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  /* a picture is fetched only when its part of the page comes near */
+  function wallLoad(o) {
+    if (!o || o.im) return; var g = gl, im = o.im = new Image();
+    im.onload = function () { if (g !== gl || gl.isContextLost()) return;
+      try { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+        var c = document.createElement('canvas'); c.width = c.height = 1; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 1, 1); var d = x.getImageData(0, 0, 1, 1).data, m = Math.max(d[0], d[1], d[2], 1); o.k = [d[0] / m, d[1] / m, d[2] / m, im.naturalWidth / im.naturalHeight]; } catch (e) {}
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); o.ok = 1; if (calm) kick(); }; im.src = o.src;
   }
   function wallStep(dt) {
     var best = wall.b, bd = 1e9, mid = innerHeight * .5;
-    wall.list.forEach(function (o, i) { if (o.el.hasAttribute('data-wall-off')) return; var r = o.el.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd - 1) { bd = d; best = i; } });
-    if (best !== wall.b && wall.mix > .55) { wall.a = wall.b; wall.b = best; wall.mix = 0; }
-    wall.mix = calm ? 1 : Math.min(1, wall.mix + dt * .55);
-    var o = wall.list[wall.b], v = o && o.vid;
-    if (v && !v.paused && v.readyState > 1 && frames % 3 === 0) upload(o, v, true);
-    var dim = o ? +(o.el.getAttribute('data-wall-dim') || .8) : .8; wall.dim += (dim - wall.dim) * .06;
+    wall.list.forEach(function (o, i) { if (o.el.hasAttribute('data-wall-off')) return; var r = o.el.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < innerHeight) wallLoad(o); if (d < bd - 1) { bd = d; best = i; } });
+    var to = wall.list[best]; if (best !== wall.b && to.ok && (wall.mix >= 1 || calm)) { wall.a = wall.b; wall.b = best; wall.mix = 0; }
+    wall.mix = calm ? 1 : Math.min(1, wall.mix + dt * .9);
+    var o = wall.list[wall.b], dim = o ? +(o.el.getAttribute('data-wall-dim') || .8) : .8; wall.dim += (dim - wall.dim) * (calm ? 1 : .06);
   }
 
   /* ── set up / tear down ── */
@@ -332,7 +357,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 1.5) * res;
     var cw = cv.clientWidth || innerWidth, ch = cv.clientHeight || innerHeight; W = cv.width = Math.round(cw * dpr); H = cv.height = Math.round(ch * dpr);
     fw = Math.max(2, Math.round(W * q)); fh = Math.max(2, Math.round(H * q));
-    if (kind === 'wall') { fw = Math.max(2, W >> 2); fh = Math.max(2, H >> 2); }
+    if (kind === 'wall') { fw = W; fh = H; }
     gl.bindTexture(gl.TEXTURE_2D, ftex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     measure();
   }
@@ -356,7 +381,7 @@
     if (kind === 'home') extra.push(stars(small ? 160 : 420, 0, soft ? .6 : .9), crowd(soft ? (small ? 900 : 2200) : small ? 2200 : 6000));
     if (SC) { var mk = SC.make({ gl: gl, S: S, LIB: LIB, shader: shader, attr: attr, clearAttr: clearAttr, buf: buf, f1: f1, f2: f2, f3: f3, quad: prog.quad, small: small, calm: calm }); if (mk) extra.push(mk); }
     else if (kind === 'arctic') extra.push(stars(small ? 120 : 340, 1, .7));
-    if (kind === 'stew') extra.push(dice());
+    if (kind === 'stew') extra.push(honey(), dice());
     if (kind === 'rain') { atlas = glyphs(); extra.push(globe()); }
     if (kind === 'wall') wallInit();
     alive = true; drawn = 0; root.classList.add('has-world'); kick();
@@ -393,7 +418,7 @@
     if (kind === 'wall' && wall.list.length) {
       var A = wall.list[wall.a], B = wall.list[wall.b];
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex); gl.uniform1i(prog.u.u_a, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tex); gl.uniform1i(prog.u.u_b, 1); gl.activeTexture(gl.TEXTURE0);
-      f1(prog, 'u_mix', wall.mix); f1(prog, 'u_dim', wall.dim);
+      f1(prog, 'u_mix', wall.mix); f1(prog, 'u_dim', wall.dim); gl.uniform4fv(prog.u.u_ka, A.k); gl.uniform4fv(prog.u.u_kb, B.k);
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);

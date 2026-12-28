@@ -518,3 +518,5 @@ html.calm .net7{min-height:100svh}
 .foot a.cr{display:inline;color:#fff;text-decoration:underline;text-underline-offset:3px}
 /* read as a list (no scripts, or motion off): nothing may sit on anything else */
 html:not(.js) .gate-t>div:nth-child(n),html.calm .gate-t>div:nth-child(n){margin-top:0}
+/* on a phone the end of the Aurora page leaves room for the lake under the words */
+@media(max-width:900px){body[data-ac="aurora"] .cta7.full{padding-block:60px 46svh}}

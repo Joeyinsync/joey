@@ -81,3 +81,7 @@
 .nx7 .gb{align-self:stretch;height:auto;min-width:clamp(210px,19vw,320px);clip-path:none;font-size:32px;gap:16px}.nx7 .gb:hover{translate:none}
 .nx7 .gb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3}
 @media(max-width:700px){.nx7 .nx-g{min-height:230px}.nx7 .nx-g::before{background:linear-gradient(transparent,rgba(4,16,12,.96) 62%)}.nx7 .gb{min-height:76px}.nx7 .nx-g img{object-position:50% 0;height:70%}}
+/* the caretaker on the big map: the same cat, its own circle of light */
+.lan .lan-c{position:absolute;left:0;top:0;height:auto;image-rendering:pixelated;pointer-events:none;will-change:transform}
+.lan .lan-k{-webkit-mask-image:radial-gradient(circle at var(--cx,-900px) var(--cy,0),#000 0,rgba(0,0,0,.8) 90px,transparent clamp(140px,16vw,240px));mask-image:radial-gradient(circle at var(--cx,-900px) var(--cy,0),#000 0,rgba(0,0,0,.8) 90px,transparent clamp(140px,16vw,240px))}
+.lan .lan-g{background:radial-gradient(circle at var(--x) var(--y),rgba(255,190,105,.42),rgba(255,150,70,.12) 110px,transparent clamp(160px,18vw,270px)),radial-gradient(circle at var(--cx,-900px) var(--cy,0),rgba(255,190,105,.46),rgba(255,150,70,.12) 100px,transparent clamp(150px,17vw,250px))}

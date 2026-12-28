@@ -167,8 +167,19 @@
     /* fog and fireflies above the ground only */
     if (yi < ys) { X.fillStyle = 'rgba(150,170,255,.05)'; for (var k = 0; k < ledges.length; k++) { var ly = ledges[k] - yi; if (ledges[k] > ys || ly < -20 || ly > ah + 20) continue; for (var q = 0; q < 4; q++) { var fw = aw * (.3 + q * .1), fx = ((t * (3 + q) * fl + q * 137 + k * 61) % (aw + fw)) - fw; X.fillRect(Math.round(fx), Math.round(ly - 5 - q * 3), Math.round(fw), 3); } }
       flies.forEach(function (f) { var y = ((f[1] * ah * 1.4 - yi * .3 * f[3]) % ah + ah) % ah, x = f[0] * aw + Math.sin(t * .5 * f[3] * fl + f[2]) * 16; if (y + yi < yg || y + yi > ys) return; if (Math.sin(t * 2 * fl + f[2] * 3) > 0) R(X, x, y + Math.sin(t * f[3] * fl + f[2]) * 6, 1, 1, '#d8ff8a'); }); }
-    var bob = calm ? 0 : Math.sin(t * 2.4) > 0 ? 0 : 1; X.drawImage(catC, Math.round(lamp.x - 9), Math.round(lamp.fy - yi - 20 + bob));
-    if (!calm && (t % 4.3) < .13) { R(X, lamp.x - 7, lamp.fy - yi - 14 + bob, 3, 3, '#12101f'); R(X, lamp.x + 1, lamp.fy - yi - 14 + bob, 3, 3, '#12101f'); }
+    var bob = calm ? 0 : Math.sin(t * 2.4) > 0 ? 0 : 1, wink = !calm && (t % 4.3) < .13; cat(X, Math.round(lamp.x - 9), Math.round(lamp.fy - yi - 20 + bob), wink);
+    onMap(sy, bob, wink);
+  }
+  function cat(c, x, y, wink) { c.drawImage(catC, x, y); if (wink) { R(c, x + 2, y + 6, 3, 3, '#12101f'); R(c, x + 10, y + 6, 3, 3, '#12101f'); } }
+  /* the big map covers the hill, so there the cat walks on the map itself and its lantern lights it */
+  var lan = $('[data-lantern]'), mc, MX, mk0 = '';
+  function onMap(sy, bob, wink) {
+    if (!lan) return; var r = lan.getBoundingClientRect(); if (r.bottom < -40 || r.top > H + 40) return;
+    if (!mc) { mc = mk(17, 22); mc.className = 'lan-c'; mc.setAttribute('aria-hidden', 'true'); MX = mc.getContext('2d'); lan.insertBefore(mc, $('.lan-t', lan)); }
+    mc.style.width = 17 * px + 'px'; var x = Math.round(lamp.x - 9) * px, y = lamp.fy * px - sy - 20 * px - r.top;
+    var k = bob + '|' + wink; if (k !== mk0) { mk0 = k; MX.clearRect(0, 0, 17, 22); cat(MX, 0, bob, wink); }
+    mc.style.transform = 'translate3d(' + x + 'px,' + Math.round(y) + 'px,0)';
+    lan.style.setProperty('--cx', Math.round(x + 15 * px) + 'px'); lan.style.setProperty('--cy', Math.round(y + 15 * px) + 'px');
   }
   if (fine) addEventListener('pointermove', function (e) { if (mouse.tx < -900) { mouse.x = e.clientX / px; mouse.y = e.clientY / px; } mouse.tx = e.clientX / px; mouse.ty = e.clientY / px; }, { passive: true });
   function start() { build(); if (calm) { draw(1000, scrollY); addEventListener('scroll', function () { draw(1000, scrollY); }, { passive: true }); } else requestAnimationFrame(frame);
