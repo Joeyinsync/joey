@@ -1086,7 +1086,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20261228-v12';
+      sc.src = '/assets/search-index.js?v=20261228-v13';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
