@@ -512,3 +512,5 @@ html:not(.js) .tc{position:relative;inset:auto;margin:0;left:auto;top:auto;trans
 html:not(.js) .net7,html.calm .net7{position:relative;inset:auto;gap:30px;align-content:start;padding-block:calc(var(--nav-h) + 30px) 60px}
 html.calm .net7{min-height:100svh}
 .foot a.cr{display:inline;color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* read as a list (no scripts, or motion off): nothing may sit on anything else */
+html:not(.js) .gate-t>div:nth-child(n),html.calm .gate-t>div:nth-child(n){margin-top:0}

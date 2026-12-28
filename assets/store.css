@@ -365,3 +365,5 @@ body.store{--max:1520px}
 .go.alt>*{z-index:1}.go.alt:hover{color:#080a1c}.go.alt:hover::after{opacity:0}
 .dv[data-ac="crimson"] img{height:196%}
 .g-hum .wp-s .jar{transition:opacity 700ms}.g-hum .wp-s .shot{aspect-ratio:16/9;width:max(100cqw,calc(100cqh*16/9));top:0;translate:-50% 0;opacity:0;scale:1.06;transform-origin:50% 0;-webkit-mask-image:none;mask-image:none;transition:opacity 700ms,scale 1.4s var(--e-out)}
+@media(max-width:1000px){.g-hum .wp-s .shot{opacity:1;scale:1}}
+html:not(.js) .g-hum .wp-s .shot{opacity:1;scale:1}html:not(.js) .g-hum .jar{display:none}
