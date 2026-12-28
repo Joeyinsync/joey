@@ -521,3 +521,5 @@ html.calm .net7{min-height:100svh}
 html:not(.js) .gate-t>div:nth-child(n),html.calm .gate-t>div:nth-child(n){margin-top:0}
 /* on a phone the end of the Aurora page leaves room for the lake under the words */
 @media(max-width:900px){body[data-ac="aurora"] .cta7.full{padding-block:60px 46svh}}
+/* phones: the next case melts into its own colour, and the footer never fades over its name */
+@media(max-width:900px){.nxt img{-webkit-mask:linear-gradient(transparent,#000 34%,#000 66%,transparent 98%);mask:linear-gradient(transparent,#000 34%,#000 66%,transparent 98%)}.nxt .nxt-in{background:none;padding-block:14px clamp(96px,15svh,140px)}.nxt[data-ac="guildstew"]{background:linear-gradient(transparent,#d44c0b 30%)}.nxt[data-ac="guildstew"] .nxt-in{background:none}}
