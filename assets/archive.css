@@ -3,9 +3,7 @@
    JOEY — ARCHIVE
    ═══════════════════════════════════════════════════════════════ */
 
-.ahero{position:relative;padding-block:calc(var(--nav-h) + clamp(80px,14vh,150px)) var(--s6);overflow:hidden}
-.ahero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:110%;z-index:-1;
-  background:radial-gradient(ellipse at 50% 0%,rgba(var(--ac-rgb),.13),transparent 62%)}
+.ahero{position:relative;padding-block:calc(var(--nav-h) + clamp(40px,8vh,96px)) clamp(10px,2vh,26px)}
 .ahero h1{font-family:var(--f-d);font-weight:600;letter-spacing:-.055em;line-height:.86;
   font-size:clamp(52px,12vw,180px)}
 .ahero .sub{margin-top:var(--s3);font-family:var(--f-e);font-size:clamp(19px,2.4vw,30px);

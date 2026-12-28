@@ -108,25 +108,16 @@
     ' col*=1.-ss(.55,1.25,length(p*vec2(.62,1.)))*.45;gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
-  /* ── Sync Games: a wall of lamps that plays whatever game is on screen ── */
+  /* ── Sync Games: the room is lit by whatever game is on screen, soft and slow ── */
   BG.wall = [
-    'uniform sampler2D u_a,u_b;uniform float u_mix,u_cell;uniform vec4 u_ping;uniform vec2 u_aa,u_ba;',
-    'vec2 cover(vec2 uv,vec2 as,float asp){float ia=as.x/as.y;return ia>asp?vec2((uv.x-.5)*asp/ia+.5,uv.y):vec2(uv.x,(uv.y-.5)*ia/asp+.5);}',
+    'uniform sampler2D u_a,u_b;uniform float u_mix,u_dim;',
     'void main(){',
-    ' float asp=u_res.x/u_res.y,t=u_t;vec2 px=gl_FragCoord.xy/u_cell,id=floor(px),f=fract(px)-.5;vec2 g=u_res/u_cell,c=(id+.5)/g;',
-    ' float h=hash(id);vec2 pc=vec2(c.x*asp,c.y),pm=vec2(u_m.x*asp,u_m.y);float dm=length(pc-pm);',
-    ' vec2 s=c;s.y+=sin(c.x*9.+t*.6)*.004;s+=(u_m-.5)*.02;s=(s-.5)*.92+.5;',
-    ' vec3 A=texture2D(u_a,cover(s,u_aa,asp)).rgb,B=texture2D(u_b,cover(s,u_ba,asp)).rgb;',
-    ' float w=u_mix*1.9-(c.x*.45+(1.-c.y)*.3+h*.25),k=clamp(w*3.,0.,1.);vec3 col=mix(A,B,k);float flip=k*(1.-k)*4.;',
-    ' col=pow(col,vec3(1.25));col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,1.35);',
-    ' col+=mix(u_ac2,u_ac,h)*flip*.9;',
-    ' float r=u_ping.z,dp=length(pc-vec2(u_ping.x*asp,u_ping.y)),ring=exp(-pow((dp-r*1.5)*9.,2.))*u_ping.w;col+=mix(u_ac,vec3(1.),.3)*ring*.7;',
-    ' float near=exp(-dm*5.);col*=1.+near*1.5;col+=mix(u_ac2,u_ac,c.x)*near*.05;',
-    ' float tw=.82+.18*sin(t*(1.+h*2.5)+h*40.);float lum=dot(col,vec3(.33)),rad=mix(.17,.46,clamp(lum*1.5+near*.25+flip*.2+ring*.2,0.,1.));',
-    ' float dot_=ss(rad+.09,rad-.05,length(f));vec3 off=vec3(.012,.013,.026)*ss(.42,.3,length(f));',
-    ' vec3 outc=off+col*dot_*tw*u_dim+col*.10*u_dim;',
-    ' outc*=1.-ss(.35,1.15,length((c-.5)*vec2(1.15,1.)))*.5;gl_FragColor=vec4(outc*u_in,1.);}'
-  ].join('\n').replace('uniform float u_mix,u_cell;', 'uniform float u_mix,u_cell,u_dim;');
+    ' vec2 uv=gl_FragCoord.xy/u_res;float asp=u_res.x/u_res.y;vec2 s=(uv-.5)*.78+.5;s+=vec2(sin(u_t*.06+uv.y*2.),cos(u_t*.05+uv.x*2.))*.035+(u_m-.5)*.02;',
+    ' vec3 A=vec3(0.),B=vec3(0.);for(int i=0;i<18;i++){float f=float(i),r=sqrt((f+.5)/18.)*.19,a=f*2.39996;vec2 q=clamp(s+vec2(cos(a)/asp,sin(a))*r,.01,.99);A+=texture2D(u_a,q).rgb;B+=texture2D(u_b,q).rgb;}',
+    ' vec3 c=mix(A,B,ss(0.,1.,u_mix))/18.;float l=dot(c,vec3(.3,.59,.11));c=max(mix(vec3(l),c,1.45),0.);c=c/(1.+c*1.3)*.62*u_dim;',
+    ' c*=.3+.7*ss(1.05,.15,length((uv-vec2(.5,.6))*vec2(1.05,1.1)));',
+    ' gl_FragColor=vec4((c+vec3(.014,.014,.034))*u_in,1.);}'
+  ].join('\n');
 
   var BLIT = 'precision highp float;uniform sampler2D u_x;uniform vec2 u_res;uniform float u_t,u_glow;' +
     'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' +
@@ -298,25 +289,29 @@
   }
 
   /* ── the wall reads its pictures from [data-wall] on the page (img or playing video) ── */
-  var wall = { list: [], a: 0, b: 0, mix: 1, ping: [.5, .5, 9, 0], dim: 1 };
+  var wall = { list: [], a: 0, b: 0, mix: 1, dim: 1 };
   function wallInit() {
     wall.list = [].map.call(document.querySelectorAll('[data-wall]'), function (el) {
-      var im = new Image(), o = { el: el, tex: gl.createTexture(), im: im, vid: el.querySelector('video[data-inview]'), ok: false, ar: [16, 9] };
+      var im = new Image(), o = { el: el, tex: gl.createTexture(), im: im, vid: el.querySelector('video[data-inview]') };
       gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([6, 6, 14, 255]));
       [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       im.onload = function () { if (gl.isContextLost()) return; upload(o, im); if (calm) kick(); }; im.src = el.getAttribute('data-wall'); return o;
     });
     if (calm) wall.mix = 1;
   }
-  function upload(o, src) { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); o.ar = [src.videoWidth || src.naturalWidth, src.videoHeight || src.naturalHeight]; } catch (e) {} gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); }
+  /* a picture becomes 48 by 27 pixels of colour; a playing video only leans into it, so nothing flickers */
+  function upload(o, src, lean) {
+    if (!o.cx) { var c = document.createElement('canvas'); c.width = 48; c.height = 27; o.cx = c.getContext('2d'); }
+    try { o.cx.globalAlpha = lean ? .06 : 1; o.cx.drawImage(src, 0, 0, 48, 27); gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, o.cx.canvas); } catch (e) {}
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  }
   function wallStep(dt) {
     var best = wall.b, bd = 1e9, mid = innerHeight * .5;
     wall.list.forEach(function (o, i) { if (o.el.hasAttribute('data-wall-off')) return; var r = o.el.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd - 1) { bd = d; best = i; } });
     if (best !== wall.b && wall.mix > .55) { wall.a = wall.b; wall.b = best; wall.mix = 0; }
-    wall.mix = calm ? 1 : Math.min(1, wall.mix + dt * .85);
+    wall.mix = calm ? 1 : Math.min(1, wall.mix + dt * .55);
     var o = wall.list[wall.b], v = o && o.vid;
-    if (v && !v.paused && v.readyState > 1 && frames % 2 === 0) upload(o, v);
-    wall.ping[2] += dt; wall.ping[3] *= .985;
+    if (v && !v.paused && v.readyState > 1 && frames % 3 === 0) upload(o, v, true);
     var dim = o ? +(o.el.getAttribute('data-wall-dim') || .8) : .8; wall.dim += (dim - wall.dim) * .06;
   }
 
@@ -334,7 +329,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var cw = cv.clientWidth || innerWidth, ch = cv.clientHeight || innerHeight; W = cv.width = Math.round(cw * dpr); H = cv.height = Math.round(ch * dpr);
     fw = Math.max(2, Math.round(W * q)); fh = Math.max(2, Math.round(H * q));
-    if (kind === 'wall') { fw = W; fh = H; }
+    if (kind === 'wall') { fw = Math.max(2, W >> 2); fh = Math.max(2, H >> 2); }
     gl.bindTexture(gl.TEXTURE_2D, ftex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     measure();
   }
@@ -391,7 +386,7 @@
     if (kind === 'wall' && wall.list.length) {
       var A = wall.list[wall.a], B = wall.list[wall.b];
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex); gl.uniform1i(prog.u.u_a, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tex); gl.uniform1i(prog.u.u_b, 1); gl.activeTexture(gl.TEXTURE0);
-      f1(prog, 'u_mix', wall.mix); f1(prog, 'u_cell', Math.round((small ? 7 : 9) * dpr)); f1(prog, 'u_dim', wall.dim); f2(prog, 'u_aa', A.ar[0], A.ar[1]); f2(prog, 'u_ba', B.ar[0], B.ar[1]); if (prog.u.u_ping) gl.uniform4fv(prog.u.u_ping, wall.ping);
+      f1(prog, 'u_mix', wall.mix); f1(prog, 'u_dim', wall.dim);
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
@@ -408,7 +403,6 @@
   function onScroll() { want.y = scrollY / innerHeight; if (calm) kick(); }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; want.mx = e.clientX / innerWidth; want.my = 1 - e.clientY / innerHeight; }, { passive: true });
-  addEventListener('pointerdown', function (e) { wall.ping = [e.clientX / innerWidth, 1 - e.clientY / innerHeight, 0, 1]; }, { passive: true });
   var rw = innerWidth; addEventListener('resize', function () { if (!alive) return; if (small && innerWidth === rw) return measure(); rw = innerWidth; size(); onScroll(); }, { passive: true });
   document.addEventListener('visibilitychange', kick); addEventListener('pageshow', function () { if (gl && gl.isContextLost && gl.isContextLost()) { alive = false; init(); } else kick(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { if (alive) measure(); }).observe(body);

@@ -47,7 +47,7 @@
   ];
 
   var cv = document.createElement('canvas'), X = cv.getContext('2d'); cv.className = 'gv'; cv.setAttribute('aria-hidden', 'true'); document.body.insertBefore(cv, document.body.firstChild);
-  var W, H, px, aw, ah, wh, dk, lt, tmp, TX, sky, flames, lamps, ledges, eyes, yg, ys, yc, mar, lamp, glowW, glowG, PH = 0;
+  var W, H, px, aw, ah, wh, dk, lt, tmp, TX, sky, flames, lamps, ledges, eyes, yg, ys, yc, mar, lamp, glowW, glowG, PH = 0, yf = 0;
 
   function lightSprite() { var s = 96, c = mk(s, s), x = c.getContext('2d'), im = x.createImageData(s, s), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; for (var j = 0; j < s; j++) for (var i = 0; i < s; i++) { var d = Math.hypot(i - s / 2 + .5, j - s / 2 + .5) / (s / 2), v = Math.max(0, 1 - d); v = Math.min(1, v * 1.7); v = Math.floor(v * 5 + B[(j & 3) * 4 + (i & 3)] / 16) / 5; im.data[(j * s + i) * 4 + 3] = Math.min(255, v * 255); im.data[(j * s + i) * 4] = im.data[(j * s + i) * 4 + 1] = im.data[(j * s + i) * 4 + 2] = 255; } x.putImageData(im, 0, 0); return c; }
   function glow(rgb) { var c = mk(64, 64), x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(' + rgb + ',.75)'); g.addColorStop(.35, 'rgba(' + rgb + ',.24)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; }
@@ -95,8 +95,10 @@
       for (y = yc + 5, k = 0; y < wh; y += 8, k++) for (i = -((k % 2) * 8); i < aw; i += 16) R(x, i, y, 15, 7, r() < .12 ? P.b3 : r() < .1 ? P.b2 : P.b1);
       R(x, 0, yc, aw, 5, P.wood); for (i = 6; i < aw; i += 58) R(x, i, yc, 7, 12, P.wood);
       var nl = Math.max(2, Math.round(aw / 120)); for (i = 0; i < nl; i++) { var lx2 = Math.round((i + .5) * aw / nl), ly2 = yc + 26 + (i % 2) * 8; R(x, lx2, yc + 5, 1, ly2 - yc - 5, P.iron); R(x, lx2 - 6, ly2, 13, 2, P.b3); R(x, lx2 - 4, ly2 - 2, 9, 2, P.b3); if (first) lamps.push({ x: lx2, y: ly2 + 5, p: r() * 9 }); }
-      if (first) { for (y = yc + 60; y < wh - 20; y += 74) { eyes.push({ x: 8 + r() * Math.max(6, mar - 22), y: y, p: r() * 9 }, { x: aw - Math.max(16, mar) + r() * Math.max(2, mar - 20), y: y + 30, p: r() * 9 }); } ledges.push(wh - 6); }
-      R(x, 0, wh - 6, aw, 6, P.b2);
+      if (first) { for (y = yc + 60; y < wh - 20; y += 74) { eyes.push({ x: 8 + r() * Math.max(6, mar - 22), y: y, p: r() * 9 }, { x: aw - Math.max(16, mar) + r() * Math.max(2, mar - 20), y: y + 30, p: r() * 9 }); } ledges.push(yf - 9); }
+      /* a stone floor to stand on, with the last candles */
+      R(x, 0, yf - 10, aw, wh - yf + 10, P.b2); R(x, 0, yf - 10, aw, 1, P.hi); for (i = -6; i < aw; i += 26) { R(x, i, yf - 9, 25, 5, P.b3); R(x, i - 12, yf - 3, 25, 9, P.b1); }
+      for (i = 0; i < Math.max(4, aw / 46); i++) { var fcx = Math.round(10 + r() * (aw - 20)), fch = 3 + Math.floor(r() * 5); if (Math.abs(fcx - lamp.x) < 20) continue; R(x, fcx, yf - 10 - fch, 2, fch, P.wax); if (first) flames.push({ x: fcx + 1, y: yf - 11 - fch, p: r() * 9, on: 0 }); }
     }
     return c;
   }
@@ -120,7 +122,7 @@
   function build() {
     W = innerWidth; H = innerHeight; px = W < 700 ? 3 : W > 2200 ? 6 : 4; aw = Math.ceil(W / px); ah = Math.ceil(H / px) + 1;
     var y0 = scrollY, top = function (s, b) { var e = $(s); if (!e) return 1e9; var q = e.getBoundingClientRect(); return (b ? q.bottom : q.top) + y0; };
-    PH = document.documentElement.scrollHeight; wh = Math.ceil(Math.min(PH, top('footer') + 40) / px);
+    PH = document.documentElement.scrollHeight; yf = Math.round(top('footer') / px); wh = Math.ceil(Math.min(PH, top('footer') + 40) / px);
     yg = Math.round(top('[data-gate]', 1) / px) - 14; ys = Math.min(wh, Math.round(top('[data-soil]') / px) + 8); yc = Math.min(wh, Math.round(top('[data-cellar]') / px) + 4);
     var inner = $('[data-col]').getBoundingClientRect(); mar = Math.max(0, Math.round(inner.left / px) - 3);
     flames = []; lamps = []; ledges = []; eyes = []; lamp = { x: mar > 30 ? aw - Math.round(mar / 2) : aw - 16, y: 0 };

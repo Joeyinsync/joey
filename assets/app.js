@@ -296,16 +296,25 @@
   /* the contact message writes itself from three answers */
   (function message() {
     var box = $('[data-msg]'); if (!box) return;
-    var out = $('[data-msg-out]', box), mail = $('[data-msg-mail]', box), copy = $('[data-msg-copy]', box), pick = {};
-    function text() { return 'Hi Joey, ' + ['who', 'state', 'when'].map(function (k) { return pick[k]; }).filter(Boolean).join(' '); }
-    function draw() {
-      var t = text(); out.textContent = t; if (!reduced && out.animate) out.animate([{ opacity: .3, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+    var out = $('[data-msg-out]', box), mail = $('[data-msg-mail]', box), copy = $('[data-msg-copy]', box), more = $('[data-own-more]', box), pick = {}, own = {};
+    function text() { return 'Hi Joey, ' + ['who', 'state', 'when'].map(function (k) { return own[k] || pick[k]; }).filter(Boolean).join(' ') + (more && more.value.trim() ? '\n\n' + more.value.trim() : ''); }
+    function draw(still) {
+      var t = text(); out.textContent = t; if (still !== true && !reduced && out.animate) out.animate([{ opacity: .3, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
       mail.href = 'mailto:joey@joeyinsync.com?subject=' + encodeURIComponent('Our community') + '&body=' + encodeURIComponent(t + '\n\n');
     }
     $$('[data-say]', box).forEach(function (b) {
       var g = b.closest('[data-q]').getAttribute('data-q'); if (b.getAttribute('aria-pressed') === 'true') pick[g] = b.getAttribute('data-say');
-      b.addEventListener('click', function () { $$('[data-say]', b.closest('[data-q]')).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); pick[g] = b.getAttribute('data-say'); draw(); });
+      b.addEventListener('click', function () { $$('[data-say]', b.closest('[data-q]')).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); pick[g] = b.getAttribute('data-say'); var f = $('[data-own]', b.closest('[data-q]')); if (f) { f.value = ''; own[g] = ''; } draw(); });
     });
+    /* or say it in your own words: typing replaces the ready-made answer, clearing it brings it back */
+    $$('[data-own]', box).forEach(function (f) {
+      var q = f.closest('[data-q]'), g = q.getAttribute('data-q');
+      f.addEventListener('input', function () {
+        var v = f.value.trim().replace(/[.\s]+$/, ''); own[g] = v ? f.getAttribute('data-own').replace('{}', function () { return v; }) : '';
+        $$('[data-say]', q).forEach(function (o) { o.setAttribute('aria-pressed', !v && o.getAttribute('data-say') === pick[g] ? 'true' : 'false'); }); draw(true);
+      });
+    });
+    if (more) more.addEventListener('input', function () { draw(true); });
     if (copy) copy.addEventListener('click', function () {
       var l = $('span', copy), was = 'Copy it for Discord'; function done(t) { l.textContent = t; setTimeout(function () { l.textContent = was; }, 2200); }
       if (navigator.clipboard) navigator.clipboard.writeText(text()).then(function () { done('Copied. Paste it to joeyinsync'); }, function () { done('Select the text and copy it'); }); else done('Select the text and copy it');

@@ -227,10 +227,9 @@ html:not(.js) .turn{display:none}
   html.js .g-nit.wp:not(.on) h3{font-size:clamp(40px,3.6vw,54px)}
   .g-nit .wp-s{inset:0 0 25%}.g-tbm .wp-s{inset:0 0 24%}
   .g-nit .wp-s::after,.g-tbm .wp-s::after{background:linear-gradient(transparent 58%,rgb(var(--gm)) 99%)}
-  html.js .g-hum.wp.on .wp-s img{left:auto;right:-7cqw;translate:0 -50%;width:100cqh}
-  html.js .g-hum.wp.on .wp-t{width:min(34vw,410px)}
+  html.js .g-hum.wp.on .jar{opacity:0}html.js .g-hum.wp.on .shot{opacity:1;scale:1}
   html.js .g-tbm.wp.on h3{margin-bottom:auto}
-  html.js .g-hum.wp.on .wp-s::after{background:linear-gradient(90deg,rgba(var(--gm),.98) 30%,rgba(var(--gm),.72) 50%,transparent 70%)}
+  .g-hum .wp-s{inset:0 0 25%}html.js .g-hum.wp:not(.on) .wp-s{inset:0}.g-hum.on .wp-s::after{background:linear-gradient(transparent 62%,rgb(var(--gm)) 99%)}.g-hum.on .ff{display:none}
 }
 
 /* ═══ WHAT WE KNOW: ACHIEVEMENTS ═════════════════════════════ */
@@ -289,7 +288,7 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
 .dv b{font:var(--fw-h) calc(clamp(27px,2.5vw,38px)*var(--k-h))/var(--lh-h) var(--f-h);letter-spacing:var(--ls-h);text-transform:var(--tt-h)}
 .dv span{margin-top:10px;font-size:16.5px;line-height:1.38}
 .dev-c{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.dev-c .btn{min-height:60px;padding-inline:28px;font-size:17px;border-radius:0}
+.dev-c .go{min-height:72px;padding:0 38px;font-size:22px}
 
 /* ═══ SMALLER SCREENS ════════════════════════════════════════ */
 @media(max-width:1180px){.cap{grid-template-columns:minmax(0,1fr) 290px}.fe{--fw:min(calc(var(--fh)*16/9 + 290px),calc(100vw - 2*var(--gut) - 40px))}.sys{grid-template-columns:1fr 1fr}.sys div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
@@ -312,8 +311,7 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
   .wp h3{position:relative;z-index:2;margin-top:-34px;padding:0 20px}
   .wp h3 button::after{content:none}
   .wp-t{padding:0 20px 24px}
-  .g-hum .wp-s{aspect-ratio:1/1}
-  .g-hum .wp-s img{width:100cqw;left:50%;top:50%;-webkit-mask-image:none;mask-image:none}
+  .g-hum .jar,.g-hum .ff{display:none}.g-hum .shot{opacity:1}
   .ach{grid-template-columns:minmax(0,1fr)}
   .mai{height:230vh}
   .mai-t{grid-template-columns:minmax(0,1fr)}
@@ -343,7 +341,7 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
   .pro>i{width:66px;height:66px;font-size:38px}
   .devs{grid-template-columns:minmax(0,1fr)}
   .dv{min-height:260px}
-  .dev-c .btn{flex:1 1 100%}
+  .dev-c .go{flex:1 1 100%}
 }
 @media(max-height:760px) and (min-width:1001px){.hero-h p{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -353,11 +351,17 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
 }
 
 /* readability: words never sit straight on the light wall */
-.hero-h p{background:rgba(5,6,16,.86);padding:14px 18px;font-size:19px;line-height:1.45;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.hero-h p{font-size:clamp(18px,1.25vw,21px);line-height:1.45}
 .wks,.dev,.ach{position:relative;isolation:isolate}
 .wks::before,.dev::before,.ach::before{content:"";position:absolute;z-index:-1;inset:-40px calc(50% - 50vw);pointer-events:none;background:linear-gradient(90deg,rgba(4,5,14,.93) 0,rgba(4,5,14,.86) 46%,rgba(4,5,14,.3) 78%,rgba(4,5,14,.2));-webkit-mask-image:linear-gradient(transparent,#000 60px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(transparent,#000 60px,#000 calc(100% - 60px),transparent)}
 .mai-t p{color:#eef0fa}
-.dev-c .btn:not(.pri){background:rgba(8,9,24,.9)}
 .ach-r li span{font-size:16px}
 
 .gx .big,.st .big{text-transform:none}
+
+/* calm room: wider store, second button with a lit edge, whole pictures */
+body.store{--max:1520px}
+.go.alt{color:#fff}.go.alt::after{content:"";position:absolute;inset:2.5px;z-index:0;background:#0a0b1e;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px);transition:opacity 300ms}
+.go.alt>*{z-index:1}.go.alt:hover{color:#080a1c}.go.alt:hover::after{opacity:0}
+.dv[data-ac="crimson"] img{height:196%}
+.g-hum .wp-s .jar{transition:opacity 700ms}.g-hum .wp-s .shot{aspect-ratio:16/9;width:max(100cqw,calc(100cqh*16/9));top:0;translate:-50% 0;opacity:0;scale:1.06;transform-origin:50% 0;-webkit-mask-image:none;mask-image:none;transition:opacity 700ms,scale 1.4s var(--e-out)}

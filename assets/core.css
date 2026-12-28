@@ -375,15 +375,6 @@ html body .mikey .k{background:linear-gradient(90deg,var(--cr),var(--cy));-webki
 html body .mikey .av{border-color:rgba(var(--cr-rgb),.5);box-shadow:0 0 0 1px rgba(var(--cy-rgb),.25)}
 
 /* end-of-page link in brand colours */
-.cnext.brand .cnext-bg{left:auto;width:min(48%,820px);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
-.cnext.brand .cnext-bg img{object-position:50% 30%;filter:saturate(1.05) brightness(.7);opacity:.7}
-.cnext.brand:hover .cnext-bg img{filter:saturate(1.15) brightness(.82);opacity:.85}
-.cnext.brand .cnext-bg::after{background:linear-gradient(to top,var(--void),transparent 45%)}
-@media(max-width:700px){.cnext.brand .cnext-bg{width:100%}.cnext.brand .cnext-bg img{opacity:.4}}
-.cnext.brand h2{text-shadow:0 0 40px rgba(var(--pu-rgb),.35)}
-.cnext.brand .go{background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent}
 
 /* ═══ CLIENT ENDORSEMENT ═════════════════════════════════════ */
 .lref.endorse{margin-top:var(--s4)}
@@ -671,6 +662,7 @@ body[data-ac="guildstew"] .fx .btn:not(.pri){border-color:rgba(120,50,15,.4);col
 body[data-ac="guildstew"] .nav-cta{background:#fff3df;color:#5a2106}
 body[data-ac="guildstew"] .skip{color:#2a0d03}
 .btn.pri{box-shadow:0 14px 40px -14px rgba(var(--l1),.8)}
+.btn.xl{min-height:66px;padding-inline:38px;font-size:19px;font-weight:650;justify-content:center}
 /* Aurora: a sliver of lit ice */
 body[data-ac="aurora"] :is(.btn,.nav-cta,.nav-search){border-radius:10px 20px 10px 20px}
 body[data-ac="aurora"] .btn{min-height:56px;padding-inline:28px;border-color:rgba(200,255,248,.5);background:linear-gradient(170deg,rgba(210,255,250,.16),rgba(160,235,240,.04) 60%),rgba(4,26,34,.6);color:#f0fffd}
@@ -682,10 +674,10 @@ body[data-ac="site"] :is(.btn.pri,.nav-cta){background:#ffc440;border-color:#ffc
 body[data-ac="site"] .btn.pri{padding-left:46px}
 body[data-ac="site"] .btn.pri::after{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:20px;background:repeating-linear-gradient(-45deg,#15110a 0 7px,#ffc440 7px 14px)}
 
-/* footer stands in the same world */
-footer{background:linear-gradient(rgba(var(--glass),.35),rgba(var(--glass),.9));border-top:1px solid rgba(var(--l1),.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* footer: the page darkens into it, there is no edge */
 
 @media (prefers-reduced-motion:reduce){[data-tilt]{transform:none!important}html.js [data-rv]{translate:none!important}[data-lit] .w{opacity:1}}
 /* footer always sits on its own ground */
-footer{background:linear-gradient(180deg,rgba(var(--glass,8,9,20),.72),rgba(var(--glass,8,9,20),.94) 40%)}
+footer{--fo:rgb(var(--glass,8,9,20));background:var(--fo)}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(70px,13vh,150px);pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--fo) 40%,transparent) 45%,var(--fo))}
 .foot{color:#d5dbe9}
