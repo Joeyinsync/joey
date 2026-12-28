@@ -28,7 +28,7 @@
     'mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
     'float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*vnoise(p);p=rot(.6)*p*2.03+7.1;a*=.5;}return r;}'
   ].join('\n');
-  var BG = {};
+  var BG = {}, SC = (window.__scene || {})[kind];   /* a page can bring its own scene: assets/scene-*.js */
 
   /* ── home: two signals, violet and cyan, that weave closer the further you read ── */
   BG.home = [
@@ -128,6 +128,8 @@
   if (kind === 'arctic') q = small ? .42 : .5;
   if (kind === 'rain') q = small ? .8 : .9;
   if (kind === 'site') q = small ? .6 : .85;
+  if (SC && SC.q) q = SC.q;
+  var res = 1;
   var S = { t: 0, y: 0, v: 0, p: 0, end: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1], maxY: 1, dim: 0, form: 0 };
   var want = { y: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1] };
   var last = 0, slow = 0, frames = 0, prog, blit, fbo, ftex, extra = [], drawn = 0, ac, ac2, endEl = null, atlas = null;
@@ -323,10 +325,11 @@
     S.endY = endEl ? endEl.getBoundingClientRect().top + sy : S.maxY; S.endH = endEl ? endEl.offsetHeight : 1;
     S.litY = pos('[data-world-lit]', function (el, a, b) { return [a, b]; });
     stops = pos('[data-form]', function (el, a) { var p = (el.getAttribute('data-form-at') || '').split(' ').map(parseFloat); return { f: el.getAttribute('data-form'), y: a, x: isNaN(p[0]) ? null : p[0], oy: isNaN(p[1]) ? null : p[1], s: p[2] || 0 }; });
+    if (SC && SC.measure) SC.measure(S);
     if (calm) kick();
   }
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5) * res;
     var cw = cv.clientWidth || innerWidth, ch = cv.clientHeight || innerHeight; W = cv.width = Math.round(cw * dpr); H = cv.height = Math.round(ch * dpr);
     fw = Math.max(2, Math.round(W * q)); fh = Math.max(2, Math.round(H * q));
     if (kind === 'wall') { fw = Math.max(2, W >> 2); fh = Math.max(2, H >> 2); }
@@ -341,7 +344,7 @@
     if (!gl) { cv.remove(); root.classList.add('no-world'); return; }
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); alive = false; cancelAnimationFrame(raf); raf = 0; setTimeout(function () { if (!alive) init(); }, 700); });
     ac = rgb('--field-rgb', [.133, .784, 1]); ac2 = rgb('--field2-rgb', [.706, .302, 1]); used = [];
-    prog = shader('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', LIB + '\n' + BG[kind]);
+    prog = shader('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', LIB + '\n' + (SC && SC.bg || BG[kind]));
     blit = shader('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', BLIT);
     if (!prog || !blit) { cv.remove(); root.classList.add('no-world'); return; }
     prog.quad = buf(new Float32Array([-1, -1, 3, -1, -1, 3]));
@@ -351,7 +354,8 @@
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ftex, 0);
     extra = [];
     if (kind === 'home') extra.push(stars(small ? 160 : 420, 0, soft ? .6 : .9), crowd(soft ? (small ? 900 : 2200) : small ? 2200 : 6000));
-    if (kind === 'arctic') extra.push(stars(small ? 120 : 340, 1, .7));
+    if (SC) { var mk = SC.make({ gl: gl, S: S, LIB: LIB, shader: shader, attr: attr, clearAttr: clearAttr, buf: buf, f1: f1, f2: f2, f3: f3, quad: prog.quad, small: small, calm: calm }); if (mk) extra.push(mk); }
+    else if (kind === 'arctic') extra.push(stars(small ? 120 : 340, 1, .7));
     if (kind === 'stew') extra.push(dice());
     if (kind === 'rain') { atlas = glyphs(); extra.push(globe()); }
     if (kind === 'wall') wallInit();
@@ -377,11 +381,13 @@
     S.ta += (want.ta - S.ta) * .06; for (var i = 0; i < 3; i++) S.tint[i] += (want.tint[i] - S.tint[i]) * .06;
     drawn += calm ? 1 : dt; S.in_ = calm ? 1 : Math.min(1, drawn / 1.1); S.in_ = S.in_ * (2 - S.in_);
 
+    if (SC && SC.depth) S.d = SC.depth(S);
     gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh);
     if (kind === 'wall') wallStep(dt);
     gl.useProgram(prog.p); clearAttr(); attr(prog, prog.quad, [['a', 2]], 2);
     f2(prog, 'u_res', fw, fh); f2(prog, 'u_m', S.mx, S.my); f1(prog, 'u_t', S.t); f1(prog, 'u_y', S.y); f1(prog, 'u_v', S.v); f1(prog, 'u_p', S.p); f1(prog, 'u_in', S.in_); f1(prog, 'u_end', S.end); f1(prog, 'u_soft', soft);
     f1(prog, 'u_cam', S.p * Math.max(1, Math.round(S.maxY / vh * .30)));
+    if (SC) { f1(prog, 'u_d', S.d); f1(prog, 'u_g', S.g || 0); }
     f3(prog, 'u_ac', ac); f3(prog, 'u_ac2', ac2); f3(prog, 'u_tint', S.tint); f1(prog, 'u_ta', S.ta);
     if (kind === 'rain' && atlas) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.uniform1i(prog.u.u_a, 0); }
     if (kind === 'wall' && wall.list.length) {
@@ -392,12 +398,12 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
     gl.useProgram(blit.p); clearAttr(); attr(blit, prog.quad, [['a', 2]], 2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ftex); f2(blit, 'u_res', W, H); f1(blit, 'u_t', S.t % 7); f1(blit, 'u_glow', S.dim); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (extra.length) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); extra.forEach(function (d) { d(); }); }
+    if (extra.length) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); extra.forEach(function (d) { d(W, H); }); }
 
     /* slow machine: fewer pixels, never fewer ideas */
     if (!calm && gap > 27 && gap < 200) slow++; else if (slow > 0) slow -= .5;
     if (slow > 45) root.classList.add('slow');
-    if (slow > 45 && q > .36) { slow = 0; q = Math.max(.36, q * .78); if (kind !== 'wall') size(); }
+    if (slow > 45 && (q > .36 || SC && res > .5)) { slow = 0; q = Math.max(.36, q * .78); if (SC) res = Math.max(.5, res * .82); if (kind !== 'wall') size(); }
     if (!calm) raf = requestAnimationFrame(frame);
   }
 

@@ -548,7 +548,7 @@ html.js :is(.sec-title,.big:not(p),.ccta h2,.sync)[data-rv].in em{animation:in-s
   --l1:180,77,255;--l2:34,200,255;--glass:9,11,24;--ga:.66;--void-3:#04060a}
 [data-ac="guildstew"]{--f-h:"Knewave","Fredoka",sans-serif;--ls-h:.002em;--lh-h:1.06;--k-h:.94;--f-n:"Knewave",sans-serif;--ls-n:0;
   --l1:254,118,43;--l2:255,206,120;--glass:38,13,5;--field-rgb:254,118,43;--field2-rgb:255,170,60}
-[data-ac="aurora"],[data-ac="cyan"]{--f-h:"Tenor Sans","Geist",sans-serif;--ls-h:-.012em;--lh-h:1.1;--k-h:.98;--f-n:"Tenor Sans","Geist",sans-serif;--fw-n:400;--ls-n:-.035em;--k-n:1.12;
+[data-ac="aurora"],[data-ac="cyan"]{--f-h:"Cinzel","Geist",serif;--fw-h:700;--ls-h:-.012em;--lh-h:1.12;--k-h:.90;--f-n:"Cinzel","Geist",serif;--fw-n:700;--ls-n:-.03em;--k-n:1;
   --l1:22,224,192;--l2:130,190,255;--glass:3,18,26;--field-rgb:22,224,192;--field2-rgb:90,140,255}
 [data-ac="crimson"]{--f-h:"Big Shoulders Stencil","Geist",sans-serif;--fw-h:800;--ls-h:-.005em;--lh-h:.96;--k-h:1.2;--tt-h:uppercase;--f-n:"Big Shoulders Stencil",sans-serif;--fw-n:900;--ls-n:-.02em;--k-n:1.24;
   --cr:#ff2f45;--cr-2:#ff7d89;--cr-rgb:255,47,69;--ac:#ff2f45;--ac-2:#ff7d89;--ac-rgb:255,47,69;

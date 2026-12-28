@@ -219,13 +219,16 @@ body[data-ac="site"] .cv-m{max-width:min(100%,47vw)}
 @media(max-width:900px){.cv{min-height:0}.cv-in{grid-template-rows:none;padding-bottom:36px;gap:18px}.cv-n{font-size:calc(clamp(80px,25vw,200px)*var(--k-n))}}
 
 /* Aurora: the watch post, with the real sky moving behind it */
-.cv-art.watch-post img{position:absolute;right:0;top:0;width:86%;height:100%;object-fit:cover;object-position:74% 40%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 46%),linear-gradient(#000 52%,transparent 88%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 2%,#000 46%) intersect,linear-gradient(#000 52%,transparent 88%)}
-.cv-art.watch-post::after{content:"";position:absolute;inset:0;background:radial-gradient(38% 30% at 74% 42%,rgba(255,70,70,.10),transparent 70%)}
-@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){.cv-art.watch-post img,.cv-art.desk5{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}
+@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){.cv-art.desk5{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}
 @keyframes drift{to{translate:0 9vh}}
 body[data-ac="aurora"] .cv h1{text-transform:uppercase;letter-spacing:.02em}
+/* words that stand on the rooms get their own quiet dark behind them */
+body[data-ac="aurora"] :is(.deep-hd>div,#outcome>.lede,.cta-in){position:relative}
+body[data-ac="aurora"] :is(.deep-hd>div,#outcome>.lede,.cta-in)::before{content:"";position:absolute;z-index:-1;inset:-70px -120px;pointer-events:none;background:radial-gradient(closest-side,rgba(2,13,19,.90) 35%,rgba(2,13,19,.62) 66%,transparent)}
+body[data-ac="aurora"] .cta-in::before{inset:-120px auto -120px -30vw;width:calc(30vw + 1000px)}
+body[data-ac="aurora"] .days b{background:rgba(2,16,22,.80);border-radius:7px 12px 7px 12px;padding:2px 8px}
 .lam{position:relative;color:transparent;text-shadow:none}.lam::before{content:"V";position:absolute;left:0;right:0;top:0;text-align:center;rotate:180deg;color:#fff;text-transform:none}
-@media(max-width:900px){.cv-art.watch-post img{width:100%;height:min(74vw,46svh);object-position:78% 50%;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}body[data-ac="aurora"] .cv-m{padding-top:min(46vw,30svh)}}
+@media(max-width:900px){body[data-ac="aurora"] .cv-m{padding-top:min(46vw,30svh)}}
 
 /* Site-202: the guard's wall, six screens still running */
 .cv-art.desk5{left:auto;right:max(-60px,calc((100vw - 1700px)/2 - 60px));top:calc(var(--nav-h) + 1vh);bottom:clamp(120px,17vh,190px);width:min(56vw,1080px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:12px;transform:perspective(1700px) rotateY(-17deg) rotateX(2deg);transform-origin:100% 50%}
@@ -387,9 +390,6 @@ body[data-ac="guildstew"] .shift-c .k{color:#c2480a}
 .cta-bg::after{content:"";position:absolute;inset:0;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
 .cta7.full .cta-in{position:relative;z-index:1;width:100%;max-width:1560px;margin-inline:auto;padding-inline:var(--gut)}
 .cta7.full .cta-in>*{max-width:min(100%,640px)}
-body[data-ac="aurora"] .cta-bg img{right:-12%;width:112%;object-position:50% 46%;-webkit-mask:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask:linear-gradient(transparent,#000 26%,#000 74%,transparent);animation:breathe 9s ease-in-out infinite}
-@keyframes breathe{50%{filter:brightness(1.18) saturate(1.1)}}
-body[data-ac="aurora"] .cta-bg::after{background:linear-gradient(90deg,rgba(2,13,19,.94),rgba(2,13,19,.8) 32%,transparent 58%)}
 body[data-ac="site"] .cta-bg img{right:max(0px,calc((100vw - 1700px)/2));width:auto;height:100%;aspect-ratio:61/54;object-position:50% 50%;-webkit-mask:radial-gradient(56% 56% at 50% 48%,#000 62%,transparent);mask:radial-gradient(56% 56% at 50% 48%,#000 62%,transparent)}
 body[data-ac="site"] .cta-bg::after{background:linear-gradient(90deg,rgba(4,12,16,.92),rgba(4,12,16,.72) 36%,transparent 62%)}
 body[data-ac="guildstew"] .cta-p img{border-radius:28px;border:10px solid #fff6e6;box-shadow:0 12px 0 #a8450a,0 50px 70px -30px rgba(50,14,0,.8);rotate:3deg}
@@ -398,8 +398,8 @@ body[data-ac="crimson"] .cta-p img{aspect-ratio:16/10;object-fit:cover;filter:co
 @media(max-width:900px){.cta7{grid-template-columns:1fr;min-height:0}.cta-p{order:-1}.cta7.full{padding-block:0 70px}.cta7.full .cta-bg{position:relative;height:min(88vw,46svh);margin-bottom:-40px}body[data-ac] .cta7.full .cta-bg img{inset:0;width:100%;height:100%;aspect-ratio:auto;-webkit-mask:linear-gradient(transparent,#000 24%,#000 62%,transparent);mask:linear-gradient(transparent,#000 24%,#000 62%,transparent)}body[data-ac] .cta7.full .cta-bg::after{background:none}}
 
 /* next case, already in its own colours */
-.nxt{position:relative;display:block;overflow:hidden;min-height:64vh;color:#fff;background:linear-gradient(transparent,rgb(var(--glass)) 46%)}
-.nxt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e-out);transform:scale(1.04);-webkit-mask:linear-gradient(transparent,#000 52%);mask:linear-gradient(transparent,#000 52%)}
+.nxt{position:relative;display:block;overflow:hidden;min-height:64vh;color:#fff;background:linear-gradient(transparent,rgb(var(--glass)) 36%)}
+.nxt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e-out);transform:scale(1.04);-webkit-mask:linear-gradient(transparent 16%,#000 62%);mask:linear-gradient(transparent 16%,#000 62%)}
 .nxt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--glass),.95),rgba(var(--glass),.35) 70%,rgba(var(--glass),.1));-webkit-mask:linear-gradient(transparent,#000 52%);mask:linear-gradient(transparent,#000 52%)}
 .nxt[data-ac="crimson"] img{object-position:50% 12%}
 .nxt[data-ac="guildstew"]::after{background:linear-gradient(90deg,#e2540f 20%,rgba(226,84,15,.75) 48%,rgba(226,84,15,0) 80%)}
