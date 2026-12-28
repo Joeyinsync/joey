@@ -226,17 +226,18 @@ section[id],div[id].chapter{scroll-margin-top:calc(var(--nav-h) + 24px)}
   font:600 15px/1 var(--f-d);letter-spacing:-.01em;
   padding:16px 22px;min-height:52px;border:1px solid var(--line-2);border-radius:var(--r-s);color:var(--text);
   background:rgba(255,255,255,.02);background-origin:border-box;
-  transition:color var(--t-comp),border-color var(--t-comp);will-change:transform;
+  transition:color 160ms,border-color 160ms,transform 90ms;will-change:transform;
 }
+.btn:active{transform:translateY(2px) scale(.98)}
 .btn span{position:relative;z-index:1}
 .btn::before{content:"";position:absolute;inset:0;background:var(--ac);
-  transform:translateY(101%);transition:transform var(--t-comp) var(--e-out)}
+  transform:translateY(101%);transition:transform 220ms var(--e-out)}
 .btn:hover{color:var(--void);border-color:var(--ac)}
 .btn:hover::before{transform:translateY(0)}
 /* once the new colour has slid in, the whole button takes it, edge included: no seam on the curve */
 .btn{--hf:var(--ac)}.btn.pri{--hf:var(--text)}body:not([data-ac]) .btn:not(.pri){--hf:var(--grad) border-box}
 body[data-ac="aurora"] .btn.pri,.dk[data-ac] .btn:not(.pri){--hf:#fff}body[data-ac="guildstew"] .btn:not(.pri){--hf:#fff3df}
-@media(hover:hover){.btn:hover{animation:btnf 1ms 320ms both}}@keyframes btnf{to{background:var(--hf)}}
+@media(hover:hover){.btn:hover{animation:btnf 1ms 170ms both}}@keyframes btnf{to{background:var(--hf)}}
 .btn.pri{background:var(--ac);color:var(--void);border-color:var(--ac);font-weight:600}
 .btn.pri::before{background:var(--text)}
 .btn.pri:hover{color:var(--void);border-color:var(--text)}

@@ -1065,6 +1065,7 @@
       { t: 'For game studios', u: '/for/game-studios', p: 'Path', x: 'Onboarding, feedback routes and a staff team for your game’s Discord.' },
       { t: 'For Kickstarter creators', u: '/for/kickstarter', p: 'Path', x: 'Code-based backer access, support tickets and a home for backers.' },
       { t: 'For agencies', u: '/for/agencies', p: 'Path', x: 'Scoped, approved, built and handed over to your team.' },
+      { t: 'Is your server dying?', u: '/server-check', p: 'Free check', x: 'Eight questions, two minutes, and the one thing to fix first.' },
       { t: 'Guildstew — client project', u: '/guildstew', p: 'Case D', x: 'A Discord built for a Kickstarter community.' },
       { t: 'Project Aurora — 9 → 2,508 messages/day', u: '/aurora', p: 'Case A', x: 'Cold launch to a living 18+ world.' },
       { t: 'Crimson Network — peak ~1,400 members', u: '/crimson', p: 'Case B', x: 'A staff team that kept running after the handoff.' },
@@ -1086,7 +1087,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20261228-v13';
+      sc.src = '/assets/search-index.js?v=20261228-v16';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
@@ -1173,7 +1174,7 @@
       if (terms.length && !out.length) {
         var none = document.createElement('div');
         none.className = 'sp-none';
-        none.innerHTML = 'Nothing matches that yet. <a href="mailto:joey@joeyinsync.com">Ask Joey directly</a> — he answers.';
+        none.innerHTML = 'Nothing matches that yet. <a href="mailto:joey@joeyinsync.com">Ask me directly</a>, I answer.';
         list.appendChild(none);
         return;
       }

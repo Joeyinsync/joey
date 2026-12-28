@@ -28,6 +28,7 @@
     ['/for/kickstarter', 'For Kickstarter creators', 'A place for your backers', 'kickstarter for-kickstarter kickstarter-creators crowdfunding backers'],
     ['/for/agencies', 'For agencies', 'The Discord side of a client launch', 'agencies agency for-agencies'],
     ['/gta6', 'GTA VI creators', 'A community for the launch', 'gta6 gta-6 gta-vi gta gta-vi-creators'],
+    ['/server-check', 'Is your server dying?', 'Eight questions and what to fix first', 'server-check check servercheck test quiz audit server-test check-my-server is-your-server-dying dying free-check'],
     ['/imprint', 'Imprint', 'Who runs this site, licences and credits', 'imprint impressum legal licence licences license licensing credits'],
     ['/privacy', 'Privacy policy', 'What happens to your data', 'privacy privacy-policy gdpr cookies cookie-policy'],
     ['/integration-terms', 'Integration terms', 'Terms for connected apps', 'integration-terms terms tos terms-of-service'],

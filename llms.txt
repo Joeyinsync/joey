@@ -19,6 +19,8 @@ Every figure on this site comes from server message logs, member counts and date
 - Build a team that runs it: staff roles and departments, recruitment and application flows, training and operating standards, escalation and accountability, clean handoff and continuity.
 - Growth and outreach: community research and lead sourcing, partnership development, Discord partnership outreach, creator and community collaborations, outreach tracking.
 
+Free self-check: [Is your server dying?](https://joeyinsync.com/server-check) — eight questions about a Discord server (front door, first hello, main chat, channels, events, ideas and problems, team, owner), a verdict and what to fix first. Runs in the browser; answers are not saved or sent.
+
 How a project runs: a review of the community or plan, an agreed written scope, then the build or the ongoing management.
 
 ## Case studies
