@@ -88,28 +88,15 @@
   /* ── Site-202 ── */
   (function gate() {
     var box = $('[data-gate]'); if (!box) return;
-    var P = calm ? 1 : 0, crowd = [], msg = [], i;
+    var P = calm ? 1 : 0, msg = [], i;
     function r(k) { var x = Math.sin(k * 91.3) * 43758.5453; return x - Math.floor(x); }
-    for (i = 0; i < 100; i++) { var row = Math.floor(i / 10), col = i % 10; crowd.push({ z: .60 + row * .155 * (1 + row * .11) + r(i) * .06, x: ((col + .5 + (row % 2) * .5) / 10.5 - .5) * 1.72 + (r(i + 300) - .5) * .05, s: .9 + r(i + 60) * .2, w: r(i + 200) }); }
-    crowd.sort(function (a, b) { return b.z - a.z; });
     for (i = 0; i < 260; i++) msg.push({ a: r(i) * 6.283, d: .5 + r(i + 400) * .7, o: r(i + 800), v: .16 + r(i + 900) * .3, w: r(i + 50) > .72 });
     stage($('canvas', box), function (c, W, H, t) {
-      if (P < .33 && !calm) return;
-      var cx = W / 2, cy = H * .49, U = H * .62, fl = soft((P - .44) / .08) * (1 - soft((P - .80) / .08)), k = calm ? 1 : soft((P - .50) / .38);
+      if (P < .43 || calm) return;
+      var cx = W / 2, cy = H * .49, U = H * .62, fl = soft((P - .44) / .08) * (1 - soft((P - .80) / .08));
       if (fl > .01) { c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
         msg.forEach(function (m) { var q = (m.o + t * m.v) % 1, z = 3.6 - q * 3.3, z2 = z + .16, x = Math.cos(m.a) * m.d, y = Math.sin(m.a) * m.d * .62, al = fl * Math.sin(q * 3.14) * .75; c.strokeStyle = (m.w ? 'rgba(255,196,64,' : 'rgba(140,238,250,') + al + ')'; c.lineWidth = Math.min(5, 2.1 / z); c.beginPath(); c.moveTo(cx + x * U / z, cy + y * U / z); c.lineTo(cx + x * U / z2, cy + y * U / z2); c.stroke(); });
         c.globalCompositeOperation = 'source-over'; }
-      crowd.forEach(function (m, i) {
-        var n = (crowd.length - 1 - i) / crowd.length, a = clamp((k - (1 - n) * .8) / .2, 0, 1); if (a <= 0) return;
-var x = cx + m.x * H * .30 / m.z + 0, y = cy + H * .176 / m.z, h = H * .150 / m.z * m.s, b = h * .135, far = clamp((m.z - .6) / 2.2, 0, 1), sway = Math.sin(t * .9 + m.w * 20) * h * .006;
-        c.globalAlpha = a; c.save(); c.translate(x + sway, y);
-        var g = c.createLinearGradient(0, -h, 0, 0); g.addColorStop(0, 'rgb(' + [14 + far * 40, 36 + far * 76, 44 + far * 86].map(Math.round) + ')'); g.addColorStop(.55, 'rgb(' + [5 + far * 20, 15 + far * 40, 19 + far * 46].map(Math.round) + ')'); g.addColorStop(1, 'rgb(3,10,13)'); c.fillStyle = g;
-        c.beginPath(); c.moveTo(-b * .62, 0); c.lineTo(-b * .78, -h * .42); c.lineTo(-b * 1.12, -h * .46); c.lineTo(-b * 1.06, -h * .74); c.quadraticCurveTo(-b * .95, -h * .82, -b * .3, -h * .845); c.lineTo(b * .3, -h * .845); c.quadraticCurveTo(b * .95, -h * .82, b * 1.06, -h * .74); c.lineTo(b * 1.12, -h * .46); c.lineTo(b * .78, -h * .42); c.lineTo(b * .62, 0); c.closePath(); c.fill();
-        c.beginPath(); c.ellipse(0, -h * .925, h * .056, h * .073, 0, 0, 7); c.fill();
-        c.lineWidth = Math.max(.7, h * .008); c.strokeStyle = m.w > .82 ? 'rgba(255,200,90,.95)' : 'rgba(170,244,255,.8)';
-        c.beginPath(); c.arc(0, -h * .925, h * .066, 3.5, 5.9); c.stroke(); c.beginPath(); c.moveTo(-b * 1.02, -h * .75); c.quadraticCurveTo(-b * .93, -h * .82, -b * .34, -h * .845); c.moveTo(b * .34, -h * .845); c.quadraticCurveTo(b * .93, -h * .82, b * 1.02, -h * .75); c.stroke(); c.restore(); c.globalAlpha = 1;
-      });
-      if (k > 0) { var gr = c.createLinearGradient(0, H * .7, 0, H); gr.addColorStop(0, 'rgba(4,14,18,0)'); gr.addColorStop(1, 'rgba(4,14,18,.9)'); c.fillStyle = gr; c.fillRect(0, H * .7, W, H * .3); }
     });
     var g = $('.gate', box), t = $$('.gate-t>div', box), li = $$('.camp7 li', box), num = $('[data-gate-n]', box), at = [[.0, .16], [.16, .34], [.34, .46], [.46, .82], [.82, 2]], lit = [.02, .08, .16, .36, .48, .82];
     function upd(v) {
