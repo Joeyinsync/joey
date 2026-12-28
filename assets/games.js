@@ -37,8 +37,9 @@
       cur = (i + items.length) % items.length;
       var a = items[cur], isVid = a.classList.contains('is-vid');
       items.forEach(function (x, k) { if (k === cur) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
-      if (!isVid) { vid.pause(); big.src = a.href; big.alt = a.getAttribute('data-alt'); }
-      big.hidden = isVid; vid.hidden = !isVid; play.hidden = !isVid || vid.currentTime > 0;
+      if (!isVid) { if (vid) vid.pause(); big.src = a.href; big.alt = a.getAttribute('data-alt'); }
+      big.hidden = isVid;
+      if (vid) { vid.hidden = !isVid; play.hidden = !isVid || vid.currentTime > 0; }
       strip.scrollTo({ left: a.offsetLeft - strip.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
       if (focus) a.focus({ preventScroll: true });
     }
@@ -46,13 +47,16 @@
     strip.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1), true); }
     });
+    /* a page without a trailer yet has pictures only */
+    if (vid) {
     vid.controls = false; play.hidden = false;
-    function start() { vid.controls = true; play.hidden = true; var p = vid.play(); if (p && p.catch) p.catch(function () { play.hidden = false; }); }
+    var start = function () { vid.controls = true; play.hidden = true; var p = vid.play(); if (p && p.catch) p.catch(function () { play.hidden = false; }); };
     play.addEventListener('click', start);
     vid.addEventListener('play', function () { vid.controls = true; play.hidden = true; });
     $$('[data-watch]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); go(0); stage.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); start(); });
     });
+    }
 
     if (!bx || !bx.showModal) return;
     var pics = items.filter(function (a) { return !a.classList.contains('is-vid'); }), at = 0;

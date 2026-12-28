@@ -136,7 +136,7 @@
 .g-nrr .gp-hd h1{text-shadow:-.035em 0 0 rgba(168,85,247,.95),.035em 0 0 rgba(53,195,243,.95)}
 .g-nrr .gp-hd h1 em{font-family:var(--f-e);font-weight:400;letter-spacing:-.02em}
 .gp-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25.5vw,356px);gap:clamp(16px,1.7vw,24px);align-items:start}
-.mv-stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--gr,10px);overflow:hidden}
+.mv-stage{scroll-margin-top:calc(var(--nav-h) + 40px);position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--gr,10px);overflow:hidden}
 .mv-stage video,.mv-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .mv-stage>img{cursor:zoom-in}
 .mv-stage>[hidden]{display:none}
