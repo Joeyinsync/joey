@@ -111,7 +111,7 @@
       var max = document.documentElement.scrollHeight - innerHeight;
       var p = max > 0 ? sy / max : 0;
       if (prog) prog.style.width = (p * 100) + '%';
-      if (nav) nav.classList.toggle('solid', sy > innerHeight * 0.55);
+      if (nav) nav.classList.toggle('solid', sy > 40);   // words must never slide under a see-through bar
 
       ticking = false;
     }
@@ -145,7 +145,7 @@
     }
     items.forEach(function (el) {
       ScrollTrigger.create({
-        trigger: el, start: 'top 88%', once: true,
+        trigger: el, start: innerWidth < 900 ? 'top 98%' : 'top 88%', once: true,
         onEnter: function () {
           var d = parseFloat(el.getAttribute('data-rv-d') || 0) * 0.09;
           gsap.delayedCall(d, function () { el.classList.add('in'); });

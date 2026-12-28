@@ -223,7 +223,7 @@
       function spin(f) { return f === 'globe' || f === 'rings' ? S.t * .16 + S.y * .5 : f === 'cat' ? Math.sin(S.t * .4) * .35 : f === 'ranks' ? Math.sin(S.t * .3) * .3 : 0; }
       f1(P, 'u_k', k); f1(P, 'u_t', S.t); f1(P, 'u_asp', W / H); f1(P, 'u_d', dpr); f1(P, 'u_flat', nxt === 'crowd' ? 1 : 0); f2(P, 'u_m', S.mx, S.my);
       f1(P, 'u_spin', spin(cur)); f1(P, 'u_sp2', spin(nxt)); f1(P, 'u_sa', from[2]); f1(P, 'u_sb', to[2]); f2(P, 'u_oa', from[0], from[1]); f2(P, 'u_ob', to[0], to[1]);
-      f3(P, 'u_a', ac); f3(P, 'u_b', ac2); f3(P, 'u_c', S.tint); f1(P, 'u_ta', S.ta); f1(P, 'u_i', S.in_ * (soft ? .6 : 1.25) * (.6 + .4 * S.dim)); gl.drawArrays(gl.POINTS, 0, n);
+      f3(P, 'u_a', ac); f3(P, 'u_b', ac2); f3(P, 'u_c', S.tint); f1(P, 'u_ta', S.ta); f1(P, 'u_i', S.in_ * (soft ? .6 : 1.25) * (W < H ? .12 + .88 * S.dim * S.dim : .6 + .4 * S.dim)); gl.drawArrays(gl.POINTS, 0, n);
     };
   }
 
@@ -370,8 +370,9 @@
     S.p = Math.min(1, S.y * vh / S.maxY);
     var bottom = S.y * vh + vh; S.end = endEl ? Math.min(1, Math.max(0, (bottom - S.endY - vh * .12) / Math.min(S.endH, vh * .85))) : 0; S.end = S.end * S.end * (3 - 2 * S.end);
     /* full light in the hero and at the end, calmer while there is something to read */
-    var lo = parseFloat(body.getAttribute('data-world-dim') || (kind === 'wall' ? 1 : .62)), dm = Math.max(lo, 1 - Math.max(0, S.y - .35) * 1.1), lit = 0;
-    (S.litY || []).forEach(function (r) { var m = S.y * vh + vh * .5; if (m > r[0] && m < r[1]) lit = 1; });
+    var lo = parseFloat(body.getAttribute('data-world-dim') || (kind === 'wall' ? 1 : .62)); if (W < H && kind !== 'wall') lo *= .55;   /* a phone has no margins: the words sit right on the light */
+    var dm = Math.max(lo, 1 - Math.max(0, S.y - .35) * 1.1), lit = 0;
+    (S.litY || []).forEach(function (r) { var m = S.y * vh + vh * .5; if (m > r[0] && m < r[1] && (W > H || kind === 'site')) lit = 1; });
     dm = Math.min(1, Math.max(dm, lit, lo + (1 - lo) * S.end)); S.dim = calm || !S.dim ? dm : S.dim + (dm - S.dim) * .07;
     S.ta += (want.ta - S.ta) * .06; for (var i = 0; i < 3; i++) S.tint[i] += (want.tint[i] - S.tint[i]) * .06;
     drawn += calm ? 1 : dt; S.in_ = calm ? 1 : Math.min(1, drawn / 1.1); S.in_ = S.in_ * (2 - S.in_);

@@ -87,7 +87,7 @@
 .dk[data-ac="guildstew"] .dk-n{font:400 clamp(44px,min(4.9vw,8.6vh),96px)/1.02 "Knewave";white-space:normal;color:#fff6e8;text-shadow:0 5px 0 #8a3206,0 14px 30px rgba(90,30,0,.5);background:none;-webkit-text-fill-color:currentColor;filter:none}
 .dk[data-ac="guildstew"] .btn{background:#fff3df;color:#5a2106;border-color:#fff3df;box-shadow:0 6px 0 #9c3d06}
 .dk[data-ac="aurora"] .dk-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,15,22,.94) 4%,rgba(2,15,22,.7) 40%,transparent 74%)}
-.dk[data-ac="aurora"] .dk-n i{font-style:normal;opacity:.75;font-size:.5em}
+.dk[data-ac="aurora"] .dk-n i{font-style:normal;-webkit-text-fill-color:rgb(var(--l1));font-size:.5em}
 .dk[data-ac="crimson"]{border-radius:0;background:#0c0003}.dk[data-ac="crimson"] .dk-pic img{width:72%;margin-left:28%;object-position:60% 50%}
 .dk[data-ac="crimson"] .dk-pic::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px),linear-gradient(90deg,rgba(12,0,3,.95) 4%,rgba(12,0,3,.72) 42%,rgba(12,0,3,.05) 80%)}
 .dk[data-ac="crimson"] .btn,.dk[data-ac="site"] .btn{border-radius:3px}
@@ -100,7 +100,7 @@
   .deck{height:auto}.deck-in{position:static;height:auto;overflow:visible;display:block;padding-block:20px 40px}
   .dk-tabs{display:none}.deck-hd{margin-bottom:22px}
   .dk-stage{perspective:none;display:grid;gap:18px}
-  .dk{inset:auto;position:sticky;top:calc(var(--nav-h) + 8px);min-height:min(76svh,620px);grid-template-columns:1fr;border-radius:26px}
+  .dk{inset:auto;position:relative;will-change:auto;min-height:min(76svh,620px);grid-template-columns:1fr;border-radius:26px}
   .dk-pic::after{background:linear-gradient(0deg,rgba(var(--glass),.98) 18%,rgba(var(--glass),.72) 48%,transparent 78%)!important}
   .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,#e2540f 26%,rgba(226,84,15,.7) 52%,transparent 80%)!important}
   .dk-n{font-size:calc(clamp(54px,17vw,120px)*var(--k-n))}.dk[data-ac="aurora"] .dk-n{font-size:clamp(44px,13vw,100px);flex-wrap:wrap}
@@ -144,8 +144,9 @@
 .do{padding:26px 28px 28px;display:flex;flex-direction:column}
 .do-i{width:150px;height:112px;margin:-4px 0 14px -6px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .do-i .a{stroke:rgba(255,255,255,.28)}.do-i .d{stroke:rgb(var(--l2));fill:rgba(var(--l1),.3);filter:drop-shadow(0 0 10px rgba(var(--l2),.7))}.do-i circle:not(.d){fill:#fff}
-.i1 .d{transform-origin:42px 50px;animation:door 5s var(--e-io) infinite}.i1 .l{stroke:none;fill:rgba(var(--l2),.24);animation:glow 5s infinite}.i1 .r{stroke:rgb(var(--l1));animation:glow 5s infinite}
-@keyframes door{0%,14%{transform:scaleX(1.02)}45%,85%{transform:scaleX(.28) skewY(10deg)}100%{transform:scaleX(1.02)}}@keyframes glow{0%,20%{opacity:0}48%,84%{opacity:1}100%{opacity:0}}
+.i1 .in{stroke:none;fill:rgba(var(--l2),.5)}.i1 .l{stroke:none;fill:rgba(var(--l2),.2)}.i1 .fr{stroke:rgba(255,255,255,.55)}
+.i1 .lf path{fill:#33206b;stroke:rgb(var(--l2))}.i1 .lf .sh{animation:door-a 5s var(--e-io) infinite}.i1 .lf .op{animation:door-b 5s var(--e-io) infinite}.i1 :is(.l,.r){animation:door-b 5s var(--e-io) infinite}.i1 .r{stroke:rgb(var(--l1))}
+@keyframes door-a{0%,16%{opacity:1}26%,88%{opacity:0}98%,100%{opacity:1}}@keyframes door-b{0%,16%{opacity:0}26%,88%{opacity:1}98%,100%{opacity:0}}
 .i2 .d{fill:none;stroke-dasharray:1;animation:pulse 3.6s linear infinite}@keyframes pulse{0%{stroke-dashoffset:1}60%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
 .i3 .d{animation:hop 4s infinite}.i3 .d:nth-of-type(2){animation-delay:.5s}.i3 .d:nth-of-type(3){animation-delay:.7s}.i3 .d:nth-of-type(4){animation-delay:.9s}@keyframes hop{0%,30%,100%{fill:rgba(var(--l1),.18)}12%{fill:rgb(var(--l1))}}
 .do h3{font-family:var(--f-h);font-weight:400;font-size:clamp(22px,1.9vw,31px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
@@ -238,6 +239,11 @@ textarea.own{resize:vertical;min-height:104px;margin:0 0 18px}
   .dk[data-ac="guildstew"] .dk-t{background:#e2540f}
   .dk[data-ac="guildstew"] .dk-n{font-size:clamp(34px,9.4vw,60px);line-height:1.06}
   .dk-l{font-size:18px}
+  /* cut corners need their own frame, a normal outline is cut away with them */
+  .dk[data-ac="site"]{--c:22px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+  .dk[data-ac="site"]::after{opacity:1;background:rgba(var(--l1),.85);--i:calc(100% - 2px);--k:calc(var(--c) + 1px);
+    clip-path:polygon(evenodd,var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c),var(--c) 0,
+      var(--k) 2px,calc(100% - var(--k)) 2px,var(--i) var(--k),var(--i) calc(100% - var(--k)),calc(100% - var(--k)) var(--i),var(--k) var(--i),2px calc(100% - var(--k)),2px var(--k),var(--k) 2px)}
 }
 .close-lede{color:#e6ecf8}
 

@@ -455,14 +455,14 @@ nav.menu .menu-foot .btn.pri{border-color:transparent}
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 @keyframes in-sync{
-  0%{color:transparent;opacity:0;text-shadow:-.34em 0 .03em rgba(var(--pu-rgb),.95),.34em 0 .03em rgba(var(--bc-rgb),.95)}
+  0%{color:transparent;opacity:0;text-shadow:-.34em 0 .03em rgba(var(--l1),.95),.34em 0 .03em rgba(var(--l2),.95)}
   22%{opacity:1}
-  72%{color:transparent;text-shadow:-.012em 0 0 rgba(var(--pu-rgb),.95),.012em 0 0 rgba(var(--bc-rgb),.95)}
+  46%{color:transparent;text-shadow:-.02em 0 0 rgba(var(--l1),.95),.02em 0 0 rgba(var(--l2),.95)}
   100%{text-shadow:0 0 0 transparent,0 0 0 transparent}
 }
-html.js :is(.sec-title,.big,.ccta h2,.sync)[data-rv]{transform:none}
-html.js :is(.sec-title,.big,.ccta h2,.sync)[data-rv].in{animation:in-sync 1.15s var(--e-out) both;transition:none}
-html.js :is(.sec-title,.big,.ccta h2,.sync)[data-rv].in em{animation:in-sync 1.15s var(--e-out) both}
+html.js :is(.sec-title,.big:not(p),.ccta h2,.sync)[data-rv]{transform:none}
+html.js :is(.sec-title,.big:not(p),.ccta h2,.sync)[data-rv].in{animation:in-sync .95s var(--e-out) backwards;transition:none}
+html.js :is(.sec-title,.big:not(p),.ccta h2,.sync)[data-rv].in em{animation:in-sync .95s var(--e-out) backwards}
 
 /* page change: the two lights sweep in from the sides and meet */
 .veil::before,.veil::after{content:"";position:absolute;left:0;right:0;height:2px;opacity:.9}
@@ -576,7 +576,7 @@ html,body{overflow-x:clip}
   filter:drop-shadow(0 0 26px rgba(var(--l1),.4));padding:.08em .12em .14em .06em;margin:-.08em -.12em -.14em -.06em}
 html.js [data-rv]{transform:none;translate:0 34px}
 html.js [data-rv].in{translate:0 0;transition:opacity 900ms var(--e-out),translate 1000ms var(--e-out)}
-html.js :is(.sec-title,.big,.ccta h2,.sync)[data-rv]{translate:none}
+html.js :is(.sec-title,.big:not(p),.ccta h2,.sync)[data-rv]{translate:none}
 
 /* the lit box */
 .fx,.more{--mx:-600px;--my:-600px;position:relative;isolation:isolate;border-radius:var(--r-l);border:0;
@@ -590,6 +590,10 @@ html.js :is(.sec-title,.big,.ccta h2,.sync)[data-rv]{translate:none}
 .more::after{content:none}
 @media(min-width:901px) and (hover:hover){html.has-world:not(.slow) :is(.fx,.more):not(.no-blur){-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}}
 [data-tilt]{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 500ms var(--e-out);transform-style:preserve-3d}
+
+@media(max-width:900px),(hover:none){:root,body{--ga:.93}.more.is-open{--ga:.95}
+  body[data-ac="aurora"] :is(.fx,.more){background:linear-gradient(118deg,rgba(210,255,250,.14) 0,rgba(160,240,240,.03) 22%,transparent 40%),linear-gradient(300deg,rgba(90,140,255,.14),transparent 34%),rgba(3,20,28,.93)}
+}
 
 /* Guildstew: a menu card in a warm kitchen */
 body[data-ac="guildstew"] :is(.fx,.more){--text:#2f1003;--text-2:#653015;--text-3:#8a4a27;--line:rgba(120,50,15,.18);--line-2:rgba(120,50,15,.34);--ac:#d94f0a;--ac-2:#b53f05;--void:#fff3e0;--surface:rgba(255,255,255,.5);--surface-2:#ffe6c6;--void-2:rgba(255,255,255,.45);

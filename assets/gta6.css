@@ -299,3 +299,5 @@ html.js .journey.in::after,html:not(.js) .journey::after{transform:scaleX(1)}
 }
 :is(.tag,.badge,.mo-tag,.pf-label,.g6-eyebrow,.g6-kick,.opt .in,.opt b){font-size:14px!important}
 .g6-date{font-size:14.5px!important}
+/* phone: the sun sits behind the words there, so it sets lower and dimmer */
+@media(max-width:700px){.g6-hero .sun{opacity:.34}.g6-hero .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,8,32,.2),rgba(20,8,32,.62) 45%,rgba(20,8,32,.5))}}

@@ -25,10 +25,12 @@
 /* ═══ FRONT ══════════════════════════════════════════════════ */
 .hero{position:relative;padding-top:calc(var(--nav-h) + clamp(10px,1.9vh,26px));overflow:clip}
 .hero-h{display:grid;grid-template-columns:auto minmax(0,40ch);align-items:end;justify-content:space-between;gap:12px 40px}
-.hero-h h1{position:relative;font:900 clamp(50px,min(9.2vw,15.5vh),150px)/.82 var(--f-h);letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;margin-left:-.03em}
-.hero-h h1 span{display:inline-block;background:linear-gradient(180deg,#fff 30%,rgb(var(--c)));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(var(--c),.75))}
+.hero-h h1{position:relative;isolation:isolate;font:900 clamp(50px,min(9.2vw,15.5vh),150px)/.82 var(--f-h);letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;margin-left:-.03em}
+.hero-h h1 span{display:inline-block;background:linear-gradient(180deg,#fff 30%,rgb(var(--c)));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the glow is a light behind the words: Safari cuts a filter into a rectangle here */
+.hero-h h1::before{content:"";position:absolute;z-index:-1;inset:-70% -9%;pointer-events:none;background:radial-gradient(30% 48% at 31% 50%,rgba(180,77,255,.42),rgba(180,77,255,.12) 60%,transparent),radial-gradient(31% 48% at 67% 50%,rgba(34,200,255,.36),rgba(34,200,255,.1) 60%,transparent)}
 .hero-h h1 span:nth-child(1){--c:180,77,255}.hero-h h1 span:nth-child(2){--c:34,200,255}
-html.js .hero-h h1 span{animation:meet 1.3s var(--e-out) both}
+html.js .hero-h h1 span{animation:meet 1.3s var(--e-out) backwards}
 html.js .hero-h h1 span:nth-child(1){--from:-1.1em}html.js .hero-h h1 span:nth-child(2){--from:1.1em}
 @keyframes meet{0%{opacity:0;translate:var(--from) 0;scale:1.5 1}55%{opacity:1}100%{opacity:1;translate:0 0;scale:1 1}}
 .hero-h p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.45;color:#fff;text-shadow:0 0 14px #04060a,0 0 4px #04060a;padding-bottom:4px}
@@ -298,8 +300,8 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
   .fe-t::-webkit-scrollbar{display:none}
   .fe-s{flex:0 0 min(86vw,560px);scroll-snap-align:center}
   .fe-s::before{content:none}
-  .cap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-  .cap-m{aspect-ratio:16/9;clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - 1px))}
+  .cap{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+  .cap-m{min-height:calc(min(86vw,560px)*.5625);clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - 1px))}
   .th{grid-template-columns:repeat(4,1fr);gap:5px}
   .fe-b[data-hold]{display:none}
   .gx-in{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -317,7 +319,7 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
   .mai-t{grid-template-columns:minmax(0,1fr)}
   .cre{grid-column:1;grid-row:auto;min-height:190px;margin-top:14px}
   .cre div{translate:0 calc((var(--n) - var(--at,0))*78px - 50%);text-align:left}
-  .mai-in::after{background:linear-gradient(rgba(5,5,18,.86),rgba(5,5,18,.6))}
+  .mai-in::after{background:linear-gradient(rgba(5,5,18,.93) 60%,rgba(5,5,18,.8) 78%,rgba(5,5,18,.5))}
   .devs{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){

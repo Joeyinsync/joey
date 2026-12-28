@@ -336,7 +336,7 @@ body[data-ac="aurora"] .cv h1{text-transform:uppercase;letter-spacing:.02em}
 .tc-p svg{width:62%;height:auto;stroke:#4a1602;fill:#fff3dc;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
 .tc-p .o{fill:#ffcf4a}.tc-p .n{fill:none}
 .tc h3{padding:15px 16px 19px;font:400 clamp(17px,1.45vw,23px)/1.1 "Knewave";letter-spacing:.005em;text-align:center;text-wrap:balance;min-height:4.4em;display:grid;place-items:center}
-@media(max-width:900px){.tc{width:min(39vw,190px)}.tc h3{font-size:16.5px;padding:10px 8px 12px}.tc-p{margin:8px 8px 0}.tc>div{border-radius:17px;box-shadow:0 0 0 5px #fff6e6,0 0 0 7px #b4500e,0 26px 40px -16px rgba(60,18,0,.7)}}
+@media(max-width:900px){.hand7{gap:18px}.hand-c{container-type:size}.tc{width:min(40vw,200px);height:min(30cqh,calc(min(40vw,200px)*1.4));aspect-ratio:auto}.tc h3{font-size:16.5px;padding:8px 8px 10px;min-height:3.7em}.tc-p{margin:8px 8px 0}.tc>div{border-radius:17px;box-shadow:0 0 0 5px #fff6e6,0 0 0 7px #b4500e,0 26px 40px -16px rgba(60,18,0,.7)}}
 .pin.flat{height:auto}.pin.flat .pin-in{position:relative;height:auto;min-height:100svh}
 
 /* screens sliding past like orders on a rail */

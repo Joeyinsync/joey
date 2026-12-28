@@ -60,7 +60,7 @@
     for (i = 0; i < N; i++) { var h = i % 3, a = r(i) * 6.283, R = .13 + Math.sqrt(r(i + 200)) * .30; M.push({ h: h, ax: Math.cos(a) * R, ay: Math.sin(a) * R, bx: Math.cos(i / N * 6.283 * 3.02) * (.50 + r(i + 400) * .50), by: Math.sin(i / N * 6.283 * 3.02) * (.50 + r(i + 400) * .50), s: r(i + 600) }); }
     function poly(c, x, y, s, k) { c.beginPath(); for (var j = 0; j < k; j++) c[j ? 'lineTo' : 'moveTo'](x + Math.cos(j / k * 6.283 - 1.571) * s, y + Math.sin(j / k * 6.283 - 1.571) * s); c.closePath(); }
     stage($('canvas', box), function (c, W, H, t) {
-      var small = W < 900, cx = small ? W * .5 : W * .665, cy = small ? H * .345 : H * .54, U = small ? Math.min(W * .46, H * .205) : Math.min(W * .30, H * .40);
+      var small = W < 900, cx = small ? W * .5 : W * .665, cy = small ? H * .358 : H * .54, U = small ? Math.min(W * .46, H * .205) : Math.min(W * .30, H * .40);
       var k = soft((p - .30) / .24), gone = soft((p - .64) / .12), dead = 0;
       var hx = heads.map(function (h) { return [cx + Math.cos(h.a) * U * .66 * k, cy + Math.sin(h.a) * U * .66 * k]; });
       c.lineWidth = 1;
@@ -128,7 +128,7 @@ var x = cx + m.x * H * .30 / m.z + 0, y = cy + H * .176 / m.z, h = H * .150 / m.
       var small = innerWidth < 900, area = $('.hand-c', box), W = area.clientWidth, H = area.clientHeight;
       c.forEach(function (e, i) {
         var k = soft(v * (n + 1.2) / 1.0 - i * .95), m = i - (n - 1) / 2, x, y, r;
-        if (small) { var row = i < 2 ? 0 : i < 4 ? 1 : 2; x = i === 4 ? 0 : (i % 2 ? .245 : -.245) * W; y = (row - 1) * H * .315; r = i === 4 ? 0 : i % 2 ? 4 : -4; } else { x = m * Math.min(W * .202, 292); y = m * m * 13 - 14; r = m * 4; }
+        if (small) { var row = i < 2 ? 0 : i < 4 ? 1 : 2; x = i === 4 ? 0 : (i % 2 ? .245 : -.245) * W; y = (row - 1) * H * .335; r = i === 4 ? 0 : i % 2 ? 4 : -4; } else { x = m * Math.min(W * .202, 292); y = m * m * 13 - 14; r = m * 4; }
         var sx = i * 3 - 6, sy = H * .5 + e.offsetHeight * .22;
         e.style.zIndex = k > .5 ? 10 + i : 9 - i;
         e.style.transform = 'translate3d(' + (sx + (x - sx) * k) + 'px,' + (sy + (y - sy) * k - Math.sin(k * 3.14) * H * .16) + 'px,' + Math.sin(k * 3.14) * 240 + 'px) rotateZ(' + (r * k) + 'deg) rotateY(' + (180 * (1 - k)) + 'deg)';
