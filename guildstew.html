@@ -10,9 +10,9 @@
 <link rel="canonical" href="https://joeyinsync.com/guildstew">
 <meta property="og:url" content="https://joeyinsync.com/guildstew">
 <meta name="theme-color" content="#04060a">
-<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Guildstew — Joey">
 <meta property="og:description" content="Guildstew: a Discord built for a Kickstarter community. Onboarding, backer access, support, feedback and staff operations in one server, handed over with practical documentation.">
@@ -22,26 +22,24 @@
 <meta property="og:image:alt" content="Guildstew case study by Joey: a Discord built for a Kickstarter community, with Guildstew key art">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://joeyinsync.com/assets/img/og-guildstew.jpg">
-<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/core.css?v=20261113-v5">
-<link rel="stylesheet" href="assets/case.css?v=20261113-v5">
-<link rel="stylesheet" href="assets/archive.css?v=20261113-v5">
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/knewave-latin.woff2" as="font" type="font/woff2" crossorigin data-pre>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/core.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/case.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/archive.css?v=20261228-v12">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://joeyinsync.com/guildstew#case","headline":"Guildstew: Discord & Kickstarter Community Setup","name":"Guildstew","description":"Guildstew: a Discord built for a Kickstarter community. Onboarding, backer access, support, feedback and staff operations in one server, handed over with practical documentation.","url":"https://joeyinsync.com/guildstew","image":"https://joeyinsync.com/assets/img/og-guildstew.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://joeyinsync.com/#joey","name":"Joey","url":"https://joeyinsync.com/"},"publisher":{"@type":"Person","@id":"https://joeyinsync.com/#joey","name":"Joey","url":"https://joeyinsync.com/"},"about":"Guildstew","isPartOf":{"@type":"WebSite","@id":"https://joeyinsync.com/#website","url":"https://joeyinsync.com/","name":"Joey in Sync"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://joeyinsync.com/"},{"@type":"ListItem","position":2,"name":"Guildstew","item":"https://joeyinsync.com/guildstew"}]}]}</script>
-<script src="assets/js-on.js"></script>
+<script src="/assets/js-on.js"></script>
 </head>
-<body data-ac="guildstew">
+<body data-ac="guildstew" data-world="stew" data-world-dim=".9">
+<div id="still" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="veil" id="veil" aria-hidden="true"><div class="veil-t" id="veilT"></div></div>
-<div class="cur" id="cur" aria-hidden="true"><span class="cur-lab" id="curLab"></span></div>
-<div class="cur-d" id="curD" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
+  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="/assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="/#work" data-to="Joey">Work</a>
     <a href="/guildstew" aria-current="page">Guildstew</a>
@@ -50,11 +48,12 @@
     <a href="/site202" data-to="Site-202">Site-202</a>
     <a href="/archive" data-to="The Archive">Archive</a>
     <a href="/#contact" data-to="Joey">Contact</a>
+    <a href="/games/" data-to="Sync Games">Games</a>
   </nav>
   <span class="nav-stat">Case <b>D</b></span>
   <div class="nav-act">
     <button class="nav-search" type="button" data-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>⌘K</kbd></button>
-    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer" data-cur="Book">Book a call</a>
+    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
 </header>
@@ -66,253 +65,281 @@
   <a href="/site202" data-to="Site-202"><span class="n">C</span><span>Site-202</span><span class="x">↗</span></a>
   <a href="/archive" data-to="The Archive"><span class="n">△</span><span>Archive</span><span class="x">↗</span></a>
   <a href="/#contact" data-to="Joey"><span class="n">09</span><span>Contact</span><span class="x">↗</span></a>
+  <a href="/games/" data-to="Sync Games"><span class="n">↗</span><span>Games</span><span class="x">↗</span></a>
   <div class="menu-foot">
     <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span></a>
     <button class="btn" type="button" data-search><span>Search the site</span></button>
   </div>
 </nav>
 
-<div class="chap" id="chap" aria-hidden="true">
-  <b id="chapN">01</b><span class="rail"><i id="chapR"></i></span><span id="chapT">Brief</span>
-</div>
-
 <main id="main" tabindex="-1">
 
-<!-- ══ HERO ══════════════════════════════════════════════════ -->
-<header class="chero chero-s">
-  <div class="chero-bg" aria-hidden="true"><img src="assets/img/gs-key.webp" alt=""></div>
-  <div class="aur" aria-hidden="true"></div>
-  <div class="chero-glow" aria-hidden="true"></div>
-  <div class="chero-in">
+<!-- ══ HERO — the client's word and what was delivered ═══════ -->
+<header class="cv gs" data-chapter="00" data-chapter-name="Guildstew">
+  <div class="cv-in">
     <a class="cback" href="/" data-to="Joey">← Back to portfolio</a>
-    <img class="client" src="assets/img/gs-logo.webp" width="495" height="253" alt="Guildstew">
-    <div class="chero-file"><span>Guildstew · Discord Community Setup · 2026</span><span>Case study <b>D</b></span></div>
-    <h1>A Discord built for Guildstew’s <em>Kickstarter community.</em></h1>
-    <p class="sub">Onboarding, backer access, support, feedback and staff operations — brought together in one server and handed over with practical documentation.</p>
+    <div class="gs-l"><img class="client" src="/assets/img/gs-logo.webp" width="495" height="253" alt="Guildstew">
+      <h1>A Discord built for Guildstew’s Kickstarter community.</h1>
+      <p class="sub">Onboarding, backer access, support, feedback and staff operations, brought together in one server and handed over with practical documentation.</p></div>
+    <div class="gs-r" data-tilt="7"><img src="/assets/img/gs-key.webp" width="1024" height="576" alt="Guildstew key art: the Guildstew app with two goblin mascots and dice" fetchpriority="high"></div>
+    <dl class="facts row4 fx"><div><dt>Client</dt><dd>Guildstew, by Aetherian Studios</dd></div><div><dt>Role</dt><dd>Discord Community Architect</dd></div><div><dt>Scope</dt><dd>Server implementation, community systems and staff handoff</dd></div><div><dt>Delivery</dt><dd>October 2026</dd></div></dl>
   </div>
 </header>
 
-<!-- ══ FACTS ═════════════════════════════════════════════════ -->
-<div class="wrap" style="padding-top:var(--s5)">
-  <dl class="facts" aria-label="Project facts" data-rv>
-    <div>
-      <dt>Client</dt>
-      <dd>Guildstew</dd>
-      <dd class="by"><img src="assets/img/gs-aetherian.webp" width="480" height="230" alt="Aetherian Studios"></dd>
-    </div>
-    <div><dt>Role</dt><dd>Discord Community Architect</dd></div>
-    <div><dt>Scope</dt><dd>Server implementation, community systems and staff handoff</dd></div>
-    <div><dt>Delivery</dt><dd>October 2026</dd></div>
-  </dl>
-  <p class="mention" data-rv>
-    <span class="mention-ic" aria-hidden="true">in</span>
-    <span class="mention-t">&ldquo;Honestly if you need help setting up online server communities, my slavic brother from another mother here is truly the best you could ever get.&rdquo; <b>— Bojana Milenkovic, CEO of Aetherian Studios, on LinkedIn on launch day</b></span>
-    <a href="https://lnkd.in/p/dNsixCjH" target="_blank" rel="noopener noreferrer" data-cur="Open">View post →</a>
-  </p>
-</div>
-
-<!-- ══ 01 · THE BRIEF ════════════════════════════════════════ -->
-<section class="wrap sec" data-chapter="01" data-chapter-name="Brief" id="brief" style="padding-top:var(--s7)">
-  <div class="sec-hd"><span class="n">01</span><span class="t">The brief</span><span class="ln"></span></div>
-  <div class="feat rev">
-    <div class="feat-t" data-rv>
-      <p class="lede">Guildstew needed a Discord that could support its Kickstarter community and give the team a practical foundation for ongoing management.</p>
-      <p>The work covered the member journey and the staff workflow: how people find the channels they need, how backers access their space, where support requests go, and how feedback reaches the team.</p>
-    </div>
-    <div class="feat-m" data-rv data-rv-d="1">
-      <figure class="shot narrow">
-        <video data-inview muted loop playsinline preload="none" poster="assets/vid/gs-info.jpg" width="640" height="880"
-               aria-label="Screen recording of the Guildstew server: the channel list and the guildstew information channel">
-          <source src="assets/vid/gs-info.webm" type="video/webm">
-          <source src="assets/vid/gs-info.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>Rec.</b><span>The finished server: channel structure and the #guildstew information channel.</span></figcaption>
-      </figure>
-    </div>
+<!-- ══ THE CLIENT ════════════════════════════════════════════ -->
+<section class="wrap sec" data-chapter="01" data-chapter-name="The client" id="client">
+  <div class="two">
+    <figure class="qt fx" data-rv>
+      <blockquote><p>&ldquo;Honestly if you need help setting up online server communities, my slavic brother from another mother here is truly the best you could ever get.&rdquo;</p></blockquote>
+      <figcaption><img src="/assets/img/boky.webp" width="180" height="180" alt="" loading="lazy"><span><b>Bojana &ldquo;Boky&rdquo; Milenkovic</b>CEO of Aetherian Studios, on LinkedIn on launch day. <a href="https://lnkd.in/p/dNsixCjH" target="_blank" rel="noopener noreferrer">View post</a></span></figcaption>
+    </figure>
+    <figure class="qt fx" data-rv data-rv-d="1">
+      <blockquote><p>&ldquo;Set up our discord! Contact him for server creation and management!&rdquo;</p></blockquote>
+      <img class="proof" src="/assets/img/gs-boky-endorse.webp" width="688" height="125" alt="Discord message from Boky the Bloodless, Head Dev, on 25 October 2026 in #meet-the-crew: “@JOEY — Set up our discord! Contact him for server creation and management!”" loading="lazy">
+      <p class="sc">Posted publicly in the Guildstew Discord, #meet-the-crew, 25 October 2026. Excerpt, other members’ names left out.</p>
+    </figure>
   </div>
 </section>
 
-<!-- ══ 02 · WHAT I BUILT ═════════════════════════════════════ -->
-<section class="wrap sec" data-chapter="02" data-chapter-name="Build" id="build" style="padding-top:0">
-  <div class="sec-hd"><span class="n">02</span><span class="t">What I built</span><span class="ln"></span><span class="t">Click a screenshot to enlarge</span></div>
-
-  <article class="feat wide">
-    <div class="feat-t" data-rv>
-      <div class="k">Onboarding</div>
-      <h3>A clearer way into the community</h3>
-      <p>I configured Discord onboarding around member interests, with a focused option for people who only wanted the essential channels. The welcome and channel structure gave newcomers a clear starting point while keeping optional discussions available.</p>
-    </div>
-    <div class="feat-m" data-rv data-rv-d="1">
-      <figure class="shot">
-        <div class="shot-duo">
-          <img data-zoom src="assets/img/gs-ob-1.webp" width="701" height="573" loading="lazy" alt="Onboarding question 1 of 2: Do you cook up amazing worlds or partake in devouring them? Game Master, Regular Player or new to TTRPGs">
-          <img data-zoom src="assets/img/gs-ob-2.webp" width="782" height="638" loading="lazy" alt="Onboarding question 2 of 2: What are you into? Show Me All of It, Show Me The Important Stuff, Dice Hoard, Gameplay Moments, Art, Food and more">
-        </div>
-        <figcaption><b>01</b><span>Interest-based onboarding lets members choose the community spaces they want to see.</span></figcaption>
-      </figure>
-      <div class="mrow">
-        <figure class="shot">
-          <img data-zoom src="assets/img/gs-serverguide.webp" width="1070" height="919" loading="lazy" alt="The Guildstew Server Guide: a welcome message and a Get Started checklist covering start-here, guildstew, news, general and the rules">
-          <figcaption><b>02</b><span>The Server Guide welcomes each member and walks them through a Get Started checklist.</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img data-zoom src="assets/img/gs-start.webp" width="715" height="1040" loading="lazy" alt="The start-here channel: a welcome message and a What do I do now? guide to the first channels">
-          <figcaption><b>03</b><span>#start-here points newcomers to the first channels to open.</span></figcaption>
-        </figure>
-      </div>
-      <figure class="shot">
-        <img data-zoom src="assets/img/gs-roles-tz.webp" width="1912" height="911" loading="lazy" alt="Channels and Roles: a Pick your Time Zone selector above the two onboarding questions">
-        <figcaption><b>04</b><span>Channels &amp; Roles keeps the onboarding answers editable and adds a time zone picker.</span></figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="feat rev">
-    <div class="feat-t" data-rv>
-      <div class="k">Backers &amp; support</div>
-      <h3>Backer access and support</h3>
-      <p>I implemented backer verification and access to backer-only spaces, alongside two ticket routes: General Support and Commerce Desk. The Aetherial Ticket Support role gave designated staff access to both queues.</p>
-    </div>
-    <div class="feat-m" data-rv data-rv-d="1">
-      <figure class="shot">
-        <img data-zoom src="assets/img/gs-tickets.webp" width="685" height="751" loading="lazy" alt="The tickets channel with two ticket panels: General Support and Commerce Desk">
-        <figcaption><b>05</b><span>Separate support routes help members reach the right team without posting account or purchase details publicly.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img data-zoom src="assets/img/gs-backers.webp" width="624" height="508" loading="lazy" alt="The backers channel: instructions to find the access code in the backers-only Kickstarter update and verify privately">
-        <figcaption><b>06</b><span>Backers verify privately with the code from the backers-only Kickstarter update.</span></figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="feat">
-    <div class="feat-t" data-rv>
-      <div class="k">Feedback</div>
-      <h3>Feedback that can be followed through</h3>
-      <p>Bug reports and suggestions received dedicated forums, posting guidance and status tags. Staff could request missing information, escalate an issue and show progress through to a shipped change.</p>
-      <p>The staff playbook also established a routine for crediting members whose reports or suggestions contributed to updates.</p>
-    </div>
-    <div class="feat-m" data-rv data-rv-d="1">
-      <figure class="shot">
-        <div class="shot-stack">
-          <img data-zoom src="assets/img/gs-bugs.webp" width="1565" height="525" loading="lazy" alt="The bug-reports forum with status tags from Requires Information and Developers Alerted through Developers Fixed and Shipped">
-          <img data-zoom src="assets/img/gs-suggest.webp" width="1250" height="445" loading="lazy" alt="The suggestions forum with status tags from Team Alerted through Team Working, Team Finished and Shipped">
-        </div>
-        <figcaption><b>07</b><span>Forum posts keep each report together, with tags showing its current status.</span></figcaption>
-      </figure>
-      <figure class="shot narrow">
-        <img data-zoom src="assets/img/gs-guide.webp" width="481" height="801" loading="lazy" alt="Bug report posting guidelines: what to include, and a reminder to remove passwords, access codes and personal information">
-        <figcaption><b>08</b><span>Posting guidance for bug reports, including what to leave out of screenshots.</span></figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="feat rev">
-    <div class="feat-t" data-rv>
-      <div class="k">Moderation</div>
-      <h3>Moderation and staff responsibilities</h3>
-      <p>I configured moderation and server protection systems, including filters, spam controls, alerts and logging. Administrative and bot dashboard access was limited to designated administrators, while moderation and ticket responsibilities were assigned through staff roles.</p>
-      <p>The handoff documented moderation commands, escalation, appeals and lockdown procedures.</p>
-    </div>
-    <div class="feat-m" data-rv data-rv-d="1">
-      <figure class="shot narrow">
-        <img data-zoom src="assets/img/gs-staff.webp" width="436" height="205" loading="lazy" alt="Staff roles: Aetherial Server Administrator, Aetherial and Aetherial Ticket Support">
-        <figcaption><b>09</b><span>Defined staff roles and documented procedures make responsibilities easier to understand.</span></figcaption>
-      </figure>
-      <figure class="shot narrow">
-        <video data-inview muted loop playsinline preload="none" poster="assets/vid/gs-rules.jpg" width="640" height="880"
-               aria-label="Screen recording of the Guildstew rules channel">
-          <source src="assets/vid/gs-rules.webm" type="video/webm">
-          <source src="assets/vid/gs-rules.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>Rec.</b><span>The #rules channel: the community standards moderation works from.</span></figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <article class="feat">
-    <div class="feat-t" data-rv>
-      <div class="k">After setup</div>
-      <h3>A plan for what happens after setup</h3>
-      <p>I created a reusable 14-day engagement plan covering conversations, events and community contributions. It gave the team a repeatable starting point for running the community after handoff.</p>
-    </div>
-    <div class="feat-m" data-rv data-rv-d="1">
-      <div class="plan" role="img" aria-label="A reusable 14-day engagement plan covering conversations, events and community contributions">
-        <div class="plan-n">14<span>day engagement plan<br>reusable</span></div>
-        <div class="plan-days" aria-hidden="true">
-          <i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i>
-        </div>
-        <ul class="plan-tracks" aria-hidden="true">
-          <li>Conversations</li><li>Events</li><li>Community contributions</li>
-        </ul>
-      </div>
-    </div>
-  </article>
+<!-- ══ DELIVERED ═════════════════════════════════════════════ -->
+<section class="pin" style="--len:340vh" data-hand data-chapter="02" data-chapter-name="Delivered" id="outcome">
+  <div class="pin-in"><div class="hand7">
+    <h2 class="sec-title" id="handoff">What the team got on handover day.</h2>
+    <ul class="hand-c">
+      <li class="tc"><div class="tc-f"><div class="tc-p"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 28c14-8 28-8 40 2 12-10 26-10 40-2v66c-14-8-28-8-40 2-12-10-26-10-40-2z"/><path class="n" d="M60 30v66M32 44c6-3 12-3 18 0M32 58c6-3 12-3 18 0M70 44c6-3 12-3 18 0M70 58c6-3 12-3 18 0"/><path class="o" d="M78 14v30l-7-6-7 6V20z"/></svg></div><h3>Server handoff documentation</h3></div><div class="tc-b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21.4 7v10L12 22.4 2.6 17V7z"/><path d="M12 6.4 17.4 15.6H6.6zM12 1.6v4.8M2.6 7l9.4-.6L21.4 7l-4 8.6 4 1.4M2.6 7l4 8.6-4 1.4M6.6 15.6 12 22.4l5.4-6.8"/></svg></div></li>
+      <li class="tc"><div class="tc-f"><div class="tc-p"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="o" d="M60 10 102 24v32c0 28-18 44-42 54-24-10-42-26-42-54V24z"/><path d="M60 26 86 35v22c0 18-10 28-26 36-16-8-26-18-26-36V35z"/><path class="n" d="M48 58l9 10 17-20"/></svg></div><h3>A staff playbook</h3></div><div class="tc-b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21.4 7v10L12 22.4 2.6 17V7z"/><path d="M12 6.4 17.4 15.6H6.6zM12 1.6v4.8M2.6 7l9.4-.6L21.4 7l-4 8.6 4 1.4M2.6 7l4 8.6-4 1.4M6.6 15.6 12 22.4l5.4-6.8"/></svg></div></li>
+      <li class="tc"><div class="tc-f"><div class="tc-p"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="22" width="92" height="84" rx="12"/><path class="o" d="M14 44V34a12 12 0 0 1 12-12h68a12 12 0 0 1 12 12v10z"/><path class="n" d="M38 12v18M82 12v18"/><path class="o" d="M26 56h9v9h-9zM43 56h9v9h-9zM60 56h9v9h-9zM77 56h9v9h-9zM26 72h9v9h-9zM43 72h9v9h-9zM60 72h9v9h-9zM77 72h9v9h-9zM26 88h9v9h-9zM43 88h9v9h-9zM60 88h9v9h-9zM77 88h9v9h-9zM94 56h4v9h-4zM94 72h4v9h-4z"/></svg></div><h3>A reusable 14-day engagement plan</h3></div><div class="tc-b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21.4 7v10L12 22.4 2.6 17V7z"/><path d="M12 6.4 17.4 15.6H6.6zM12 1.6v4.8M2.6 7l9.4-.6L21.4 7l-4 8.6 4 1.4M2.6 7l4 8.6-4 1.4M6.6 15.6 12 22.4l5.4-6.8"/></svg></div></li>
+      <li class="tc"><div class="tc-f"><div class="tc-p"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 14h50l22 22v70H22z"/><path class="o" d="M72 14v22h22z"/><path class="n" d="M36 52h34M36 66h24M36 80h16"/><path class="o" d="M62 92l34-34 12 12-34 34-16 4z"/></svg></div><h3>Editable document versions</h3></div><div class="tc-b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21.4 7v10L12 22.4 2.6 17V7z"/><path d="M12 6.4 17.4 15.6H6.6zM12 1.6v4.8M2.6 7l9.4-.6L21.4 7l-4 8.6 4 1.4M2.6 7l4 8.6-4 1.4M6.6 15.6 12 22.4l5.4-6.8"/></svg></div></li>
+      <li class="tc"><div class="tc-f"><div class="tc-p"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="42"/><path class="n" d="M60 40v25l16 10"/><path class="o" d="M48 8h24v12H48z"/><path class="n" d="M94 28l8-8"/></svg></div><h3>An optional 60-minute staff training call</h3></div><div class="tc-b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21.4 7v10L12 22.4 2.6 17V7z"/><path d="M12 6.4 17.4 15.6H6.6zM12 1.6v4.8M2.6 7l9.4-.6L21.4 7l-4 8.6 4 1.4M2.6 7l4 8.6-4 1.4M6.6 15.6 12 22.4l5.4-6.8"/></svg></div></li>
+    </ul>
+  </div></div>
+</section>
+<section class="wrap" aria-label="Outcome">
+  <div class="note7 fx" data-rv><p><b>Guildstew received an implemented Discord setup</b> with defined paths for joining, backer access, support and feedback, plus documentation for the team taking over.</p><p style="margin-top:10px"><b>On the record:</b> this case study records the delivered systems and handoff. Long-term growth and engagement results have not yet been measured.</p></div>
 </section>
 
-<!-- ══ 03 · HANDOFF ══════════════════════════════════════════ -->
-<section class="wrap sec" data-chapter="03" data-chapter-name="Handoff" id="handoff" style="padding-top:0">
-  <div class="sec-hd"><span class="n">03</span><span class="t">Handoff</span><span class="ln"></span><span class="t">The delivery included</span></div>
-  <ul class="hand" data-rv>
-    <li><span>Server handoff documentation</span></li>
-    <li><span>A staff playbook</span></li>
-    <li><span>A reusable 14-day engagement plan</span></li>
-    <li><span>Editable document versions</span></li>
-    <li><span>An optional 60-minute staff training call</span></li>
-  </ul>
-  <p class="hand-note" data-rv>The documentation covered the systems staff would maintain, including verification, support, forum statuses and moderation workflows.</p>
+<!-- ══ SCREENS ═══════════════════════════════════════════════ -->
+<section class="rail" data-rail data-chapter="03" data-chapter-name="Screens" aria-label="Screens from the finished server">
+  <div class="rail-in"><div class="rl"><figure><img src="/assets/img/gs-start.webp" width="715" height="1040" alt="The start-here channel with the welcome message" loading="lazy"><figcaption>Start here</figcaption></figure><figure><img src="/assets/img/gs-ob-1.webp" width="701" height="573" alt="Onboarding question: Game Master, Regular Player or new to TTRPGs" loading="lazy"><figcaption>Onboarding, question 1</figcaption></figure><figure><img src="/assets/img/gs-ob-2.webp" width="782" height="638" alt="Onboarding question about interests, with a focused option" loading="lazy"><figcaption>Onboarding, question 2</figcaption></figure><figure><img src="/assets/img/gs-serverguide.webp" width="1070" height="919" alt="The Guildstew Server Guide with its Get Started checklist" loading="lazy"><figcaption>Server guide</figcaption></figure><figure><img src="/assets/img/gs-key.webp" width="1024" height="576" alt="Guildstew key art" loading="lazy"><figcaption>Guildstew</figcaption></figure></div><div class="rl"><figure><img src="/assets/img/gs-backers.webp" width="624" height="508" alt="The backers channel with the private access code flow" loading="lazy"><figcaption>Backer access</figcaption></figure><figure><img src="/assets/img/gs-tickets.webp" width="685" height="751" alt="The tickets channel with two ticket panels: General Support and Commerce Desk" loading="lazy"><figcaption>Two ticket desks</figcaption></figure><figure><img src="/assets/img/gs-guide.webp" width="481" height="801" alt="The posting guidelines for bug reports" loading="lazy"><figcaption>Bug report guide</figcaption></figure><figure><img src="/assets/img/gs-staff.webp" width="436" height="205" alt="Three staff roles in the server settings" loading="lazy"><figcaption>Staff roles</figcaption></figure><figure><img src="/assets/img/gs-suggest.webp" width="1250" height="445" alt="The suggestions forum with its status tags" loading="lazy"><figcaption>Suggestions forum</figcaption></figure></div></div>
 </section>
 
-<!-- ══ 04 · OUTCOME ══════════════════════════════════════════ -->
-<section class="wrap sec" data-chapter="04" data-chapter-name="Outcome" id="outcome" style="padding-top:0">
-  <div class="sec-hd"><span class="n">04</span><span class="t">The delivered outcome</span><span class="ln"></span></div>
-  <p class="lede" data-rv style="max-width:34ch">Guildstew received an implemented Discord setup with defined paths for joining, backer access, support and feedback, plus documentation for the team taking over.</p>
-  <figure class="lref endorse" data-rv>
-    <div class="k">Working reference · Client / founder</div>
-    <blockquote class="q"><p><span class="mk">&ldquo;</span>Set up our discord! Contact him for server creation and management!<span class="mk">&rdquo;</span></p></blockquote>
-    <figcaption class="by"><span class="av"><img src="assets/img/boky.webp" alt="Boky avatar" loading="lazy"></span><span><b>Bojana &ldquo;Boky&rdquo; Milenkovic</b>Founder, CEO &amp; Creative Director · Aetherian Studios</span></figcaption>
-    <img class="proof" src="assets/img/gs-boky-endorse.webp" width="688" height="125" loading="lazy" alt="Discord message from Boky the Bloodless, Head Dev, on 25 October 2026 in #meet-the-crew: “@JOEY — Set up our discord! Contact him for server creation and management!”">
-    <div class="sc">Posted publicly in the Guildstew Discord, #meet-the-crew · 25 October 2026 · excerpt, other members' names left out</div>
-  </figure>
-  <div class="note" data-rv>
-    <span class="k">On the record</span>
-    <p>This case study records the delivered systems and handoff. Long-term growth and engagement results have not yet been measured.</p>
+<section class="wrap sec deep" data-chapter="02" data-chapter-name="Read more" id="more">
+  <div class="deep-hd">
+    <div><h2 class="sec-title" data-rv>Want the full story?</h2><p data-rv data-rv-d="1">Every system in the server, with screenshots from the finished build.</p></div>
+    <button class="btn deep-all" type="button" data-deep-all aria-expanded="false" hidden><span>Open everything</span></button>
   </div>
+  <details class="more" id="brief">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>The brief</h3><small>What Guildstew needed, and what the work covered</small></span>
+      <span></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <div class="feat rev">
+          <div class="feat-t" data-rv>
+            <p class="lede">Guildstew needed a Discord that could support its Kickstarter community and give the team a practical foundation for ongoing management.</p>
+            <p><img class="aeth" src="/assets/img/gs-aetherian.webp" width="480" height="230" alt="Aetherian Studios, the studio behind Guildstew" loading="lazy"></p>
+            <p>The work covered the member journey and the staff workflow: how people find the channels they need, how backers access their space, where support requests go, and how feedback reaches the team.</p>
+          </div>
+          <div class="feat-m" data-rv data-rv-d="1">
+            <figure class="shot narrow">
+              <video data-inview muted loop playsinline preload="none" poster="/assets/vid/gs-info.jpg" width="640" height="880"
+                     aria-label="Screen recording of the Guildstew server: the channel list and the guildstew information channel">
+                <source src="/assets/vid/gs-info.mp4" type="video/mp4">
+                <source src="/assets/vid/gs-info.webm" type="video/webm">
+              </video>
+              <figcaption><b>Rec.</b><span>The finished server: channel structure and the #guildstew information channel.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+    </div></div>
+  </details>
+  <details class="more" id="build">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>Onboarding</h3><small>A clearer way into the community</small></span>
+      <span class="more-p" aria-hidden="true"><img src="/assets/img/gs-ob-1.webp" width="74" height="48" alt="" loading="lazy"><img src="/assets/img/gs-serverguide.webp" width="74" height="48" alt="" loading="lazy"><img src="/assets/img/gs-start.webp" width="74" height="48" alt="" loading="lazy"></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <article class="feat wide">
+          <div class="feat-t" data-rv>
+            <div class="k">Onboarding</div>
+            <h3>A clearer way into the community</h3>
+            <p>I configured Discord onboarding around member interests, with a focused option for people who only wanted the essential channels. The welcome and channel structure gave newcomers a clear starting point while keeping optional discussions available.</p>
+          </div>
+          <div class="feat-m" data-rv data-rv-d="1">
+            <figure class="shot">
+              <div class="shot-duo">
+                <img data-zoom src="/assets/img/gs-ob-1.webp" width="701" height="573" loading="lazy" alt="Onboarding question 1 of 2: Do you cook up amazing worlds or partake in devouring them? Game Master, Regular Player or new to TTRPGs">
+                <img data-zoom src="/assets/img/gs-ob-2.webp" width="782" height="638" loading="lazy" alt="Onboarding question 2 of 2: What are you into? Show Me All of It, Show Me The Important Stuff, Dice Hoard, Gameplay Moments, Art, Food and more">
+              </div>
+              <figcaption><b>01</b><span>Interest-based onboarding lets members choose the community spaces they want to see.</span></figcaption>
+            </figure>
+            <div class="mrow">
+              <figure class="shot">
+                <img data-zoom src="/assets/img/gs-serverguide.webp" width="1070" height="919" loading="lazy" alt="The Guildstew Server Guide: a welcome message and a Get Started checklist covering start-here, guildstew, news, general and the rules">
+                <figcaption><b>02</b><span>The Server Guide welcomes each member and walks them through a Get Started checklist.</span></figcaption>
+              </figure>
+              <figure class="shot">
+                <img data-zoom src="/assets/img/gs-start.webp" width="715" height="1040" loading="lazy" alt="The start-here channel: a welcome message and a What do I do now? guide to the first channels">
+                <figcaption><b>03</b><span>#start-here points newcomers to the first channels to open.</span></figcaption>
+              </figure>
+            </div>
+            <figure class="shot">
+              <img data-zoom src="/assets/img/gs-roles-tz.webp" width="1912" height="911" loading="lazy" alt="Channels and Roles: a Pick your Time Zone selector above the two onboarding questions">
+              <figcaption><b>04</b><span>Channels &amp; Roles keeps the onboarding answers editable and adds a time zone picker.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+    </div></div>
+  </details>
+  <details class="more" id="support">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>Backer access and support</h3><small>Private verification and two ticket routes</small></span>
+      <span class="more-p" aria-hidden="true"><img src="/assets/img/gs-tickets.webp" width="74" height="48" alt="" loading="lazy"><img src="/assets/img/gs-backers.webp" width="74" height="48" alt="" loading="lazy"></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <article class="feat rev">
+          <div class="feat-t" data-rv>
+            <div class="k">Backers &amp; support</div>
+            <h3>Backer access and support</h3>
+            <p>I implemented backer verification and access to backer-only spaces, alongside two ticket routes: General Support and Commerce Desk. The Aetherial Ticket Support role gave designated staff access to both queues.</p>
+          </div>
+          <div class="feat-m" data-rv data-rv-d="1">
+            <figure class="shot">
+              <img data-zoom src="/assets/img/gs-tickets.webp" width="685" height="751" loading="lazy" alt="The tickets channel with two ticket panels: General Support and Commerce Desk">
+              <figcaption><b>05</b><span>Separate support routes help members reach the right team without posting account or purchase details publicly.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <img data-zoom src="/assets/img/gs-backers.webp" width="624" height="508" loading="lazy" alt="The backers channel: instructions to find the access code in the backers-only Kickstarter update and verify privately">
+              <figcaption><b>06</b><span>Backers verify privately with the code from the backers-only Kickstarter update.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+    </div></div>
+  </details>
+  <details class="more" id="feedback">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>Feedback</h3><small>Reports and suggestions the team can follow through</small></span>
+      <span class="more-p" aria-hidden="true"><img src="/assets/img/gs-bugs.webp" width="74" height="48" alt="" loading="lazy"><img src="/assets/img/gs-suggest.webp" width="74" height="48" alt="" loading="lazy"></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <article class="feat">
+          <div class="feat-t" data-rv>
+            <div class="k">Feedback</div>
+            <h3>Feedback that can be followed through</h3>
+            <p>Bug reports and suggestions received dedicated forums, posting guidance and status tags. Staff could request missing information, escalate an issue and show progress through to a shipped change.</p>
+            <p>The staff playbook also established a routine for crediting members whose reports or suggestions contributed to updates.</p>
+          </div>
+          <div class="feat-m" data-rv data-rv-d="1">
+            <figure class="shot">
+              <div class="shot-stack">
+                <img data-zoom src="/assets/img/gs-bugs.webp" width="1565" height="525" loading="lazy" alt="The bug-reports forum with status tags from Requires Information and Developers Alerted through Developers Fixed and Shipped">
+                <img data-zoom src="/assets/img/gs-suggest.webp" width="1250" height="445" loading="lazy" alt="The suggestions forum with status tags from Team Alerted through Team Working, Team Finished and Shipped">
+              </div>
+              <figcaption><b>07</b><span>Forum posts keep each report together, with tags showing its current status.</span></figcaption>
+            </figure>
+            <figure class="shot narrow">
+              <img data-zoom src="/assets/img/gs-guide.webp" width="481" height="801" loading="lazy" alt="Bug report posting guidelines: what to include, and a reminder to remove passwords, access codes and personal information">
+              <figcaption><b>08</b><span>Posting guidance for bug reports, including what to leave out of screenshots.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+    </div></div>
+  </details>
+  <details class="more" id="moderation">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>Moderation and staff</h3><small>Who can do what, and what to do when it goes wrong</small></span>
+      <span></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <article class="feat rev">
+          <div class="feat-t" data-rv>
+            <div class="k">Moderation</div>
+            <h3>Moderation and staff responsibilities</h3>
+            <p>I configured moderation and server protection systems, including filters, spam controls, alerts and logging. Administrative and bot dashboard access was limited to designated administrators, while moderation and ticket responsibilities were assigned through staff roles.</p>
+            <p>The handoff documented moderation commands, escalation, appeals and lockdown procedures.</p>
+          </div>
+          <div class="feat-m" data-rv data-rv-d="1">
+            <figure class="shot narrow">
+              <img data-zoom src="/assets/img/gs-staff.webp" width="436" height="205" loading="lazy" alt="Staff roles: Aetherial Server Administrator, Aetherial and Aetherial Ticket Support">
+              <figcaption><b>09</b><span>Defined staff roles and documented procedures make responsibilities easier to understand.</span></figcaption>
+            </figure>
+            <figure class="shot narrow">
+              <video data-inview muted loop playsinline preload="none" poster="/assets/vid/gs-rules.jpg" width="640" height="880"
+                     aria-label="Screen recording of the Guildstew rules channel">
+                <source src="/assets/vid/gs-rules.mp4" type="video/mp4">
+                <source src="/assets/vid/gs-rules.webm" type="video/webm">
+              </video>
+              <figcaption><b>Rec.</b><span>The #rules channel: the community standards moderation works from.</span></figcaption>
+            </figure>
+          </div>
+        </article>
+    </div></div>
+  </details>
+  <details class="more" id="after">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>After setup</h3><small>The 14-day plan and the handoff documents</small></span>
+      <span></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <article class="feat">
+          <div class="feat-t" data-rv>
+            <div class="k">After setup</div>
+            <h3>A plan for what happens after setup</h3>
+            <p>I created a reusable 14-day engagement plan covering conversations, events and community contributions. It gave the team a repeatable starting point for running the community after handoff.</p>
+          </div>
+          <div class="feat-m" data-rv data-rv-d="1">
+            <div class="plan" role="img" aria-label="A reusable 14-day engagement plan covering conversations, events and community contributions">
+              <div class="plan-n">14<span>day engagement plan<br>reusable</span></div>
+              <div class="plan-days" aria-hidden="true">
+                <i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i>
+              </div>
+              <ul class="plan-tracks" aria-hidden="true">
+                <li>Conversations</li><li>Events</li><li>Community contributions</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      <p class="hand-note" data-rv>The documentation covered the systems staff would maintain, including verification, support, forum statuses and moderation workflows.</p>
+    </div></div>
+  </details>
 </section>
 
 <!-- ══ CTA ═══════════════════════════════════════════════════ -->
-<section class="ccta" id="cta" data-chapter="05" data-chapter-name="Next step">
-  <div class="aur" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 data-rv>Preparing your community for a <em>campaign or launch?</em></h2>
-    <p data-rv data-rv-d="1">I can help build the Discord systems behind it — and document them so your team knows how to keep them running.</p>
+<section class="wrap cta7" id="cta" data-chapter="05" data-chapter-name="Next step" data-world-end>
+  <div><h2 data-rv>Preparing your community for a campaign or launch?</h2>
+    <p data-rv data-rv-d="1">I can help build the Discord systems behind it, and document them so your team knows how to keep them running.</p>
     <div class="row" data-rv data-rv-d="2">
-      <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer" data-mag data-cur="Book"><span>Book a call</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" href="/#contact" data-to="Joey"><span>Get in touch</span></a>
-    </div>
-  </div>
+      <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="/#contact" data-to="Joey"><span>Write to me</span></a>
+    </div></div>
+  <div class="cta-p" data-rv><img src="/assets/img/gs-key-r.webp" width="614" height="576" alt="Guildstew key art: two goblins rolling dice in front of the app" loading="lazy"></div>
 </section>
+
+<a class="nxt" href="/aurora" data-to="Project Aurora" data-ac="aurora"><img src="/assets/img/aurora-scene.webp" alt="" loading="lazy"><span class="nxt-in"><span>Next case: 9 to 2,508 messages a day</span><b>Project Aurora</b></span></a>
 
 </main>
 
-<a class="cnext" href="/aurora" data-ac="cyan" data-cur="View case" data-to="Project Aurora">
-  <span class="cnext-bg" aria-hidden="true"><img src="assets/img/aurora-static.webp" alt="" loading="lazy"></span>
-  <span class="cnext-in">
-    <span class="k">Next case · A</span>
-    <h2>PROJECT AURORA</h2>
-    <span class="k" style="color:var(--text-2)">Cold launch → a living world. 9 → 2,508 messages/day by day 14.</span>
-    <span class="go">Open case study →</span>
-  </span>
-</a>
-
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><span class="k">Case</span>Guildstew — Discord community setup, delivered October 2026. Guildstew name, logos and artwork belong to Aetherian Studios; see <a href="/imprint#credits" data-to="Imprint">credits</a>.</div>
-      <div><span class="k">Doctrine</span>Analyze · Build · Sustain</div>
-      <div><span class="k">Index</span><a href="/" data-to="Joey">Home</a><br><a href="/aurora" data-to="Project Aurora">Aurora</a><br><a href="/crimson" data-to="Crimson Network">Crimson</a><br><a href="/site202" data-to="Site-202">Site-202</a><br><a href="/archive" data-to="The Archive">Archive</a><br><a href="/for/game-studios" data-to="For game studios">For game studios</a><br><a href="/for/kickstarter" data-to="For Kickstarter creators">For Kickstarter</a><br><a href="/for/agencies" data-to="For agencies">For agencies</a></div>
-      <div><span class="k">Notice</span><a href="/privacy" data-to="Privacy">Privacy</a><br><a href="/imprint" data-to="Imprint">Imprint</a></div>
-    </div>
+  <div class="wrap foot">
+    <div class="foot-me"><a class="foot-b" href="/"><img src="/assets/favicon.svg" width="54" height="54" alt="" loading="lazy"><span>Joey in Sync</span></a>
+      <p>Community architect and author. Built and written by Joey.</p>
+      <p>Guildstew name, logos and artwork belong to Aetherian Studios; <a class="cr" href="/imprint#credits">see credits</a>.</p>
+      <div class="foot-socials" aria-label="Social profiles"><a href="https://www.instagram.com/joeyinsync/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@joeyinsync" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@joeyinsync" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.linkedin.com/in/joeyinsync/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+    <div><b class="k">Work</b><a href="/guildstew" data-to="Guildstew">Guildstew</a><a href="/aurora" data-to="Project Aurora">Aurora</a><a href="/crimson" data-to="Crimson Network">Crimson</a><a href="/site202" data-to="Site-202">Site-202</a><a href="/archive" data-to="The Archive">Archive</a></div>
+    <div><b class="k">Built for</b><a href="/for/game-studios" data-to="For game studios">Game studios</a><a href="/for/kickstarter" data-to="For Kickstarter creators">Kickstarter creators</a><a href="/for/agencies" data-to="For agencies">Agencies</a><a href="/games/" data-to="Sync Games">Sync Games</a></div>
+    <div><b class="k">Say hi</b><a href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a><a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a><a href="/privacy" data-to="Privacy">Privacy policy</a><a href="/imprint" data-to="Imprint">Imprint</a></div>
   </div>
 </footer>
 
@@ -322,9 +349,11 @@
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="assets/lib/gsap.min.js" defer></script>
-<script src="assets/lib/ScrollTrigger.min.js" defer></script>
-<script src="assets/lib/lenis.min.js" defer></script>
-<script src="assets/app.js?v=20261113-v5" defer></script>
+<script src="/assets/lib/gsap.min.js" defer></script>
+<script src="/assets/lib/ScrollTrigger.min.js" defer></script>
+<script src="/assets/lib/lenis.min.js" defer></script>
+<script src="/assets/world.js?v=20261228-v12" defer></script>
+<script src="/assets/app.js?v=20261228-v12" defer></script>
+<script src="/assets/case.js?v=20261228-v12" defer></script>
 </body>
 </html>

@@ -297,11 +297,7 @@ html.js .journey.in::after,html:not(.js) .journey::after{transform:scaleX(1)}
   .sun,.palm{animation:none}
   .journey::after{transform:none!important}
 }
-
-/* content clipping: a separate service, set apart from the three Discord options */
-.addon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px 24px;margin-top:16px;padding:22px 24px;border-radius:18px;
-  border:1px dashed rgba(255,211,107,.5);background:linear-gradient(100deg,rgba(255,211,107,.08),var(--panel) 55%)}
-.tag.clip{color:var(--night);background:var(--sunset)}
-.addon-copy h3{font:400 26px/1 var(--f-poster);text-transform:uppercase;letter-spacing:.02em;color:var(--cream)}
-.addon-copy p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--haze);max-width:68ch}
-@media(max-width:860px){.addon{grid-template-columns:1fr}.addon .tag{justify-self:start}.addon .g6-btn{justify-self:stretch}}
+:is(.tag,.badge,.mo-tag,.pf-label,.g6-eyebrow,.g6-kick,.opt .in,.opt b){font-size:14px!important}
+.g6-date{font-size:14.5px!important}
+/* phone: the sun sits behind the words there, so it sets lower and dimmer */
+@media(max-width:700px){.g6-hero .sun{opacity:.34}.g6-hero .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,8,32,.2),rgba(20,8,32,.62) 45%,rgba(20,8,32,.5))}}

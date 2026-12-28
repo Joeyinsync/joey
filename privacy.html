@@ -10,28 +10,25 @@
 <link rel="canonical" href="https://joeyinsync.com/privacy">
 <meta property="og:url" content="https://joeyinsync.com/privacy">
 <meta name="theme-color" content="#04060a">
-<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/core.css?v=20261113-v5">
-<link rel="stylesheet" href="assets/case.css?v=20261113-v5">
-<link rel="stylesheet" href="assets/archive.css?v=20261113-v5">
-<script src="assets/js-on.js"></script>
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/core.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/case.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/archive.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/page.css?v=20261228-v12">
+<script src="/assets/js-on.js"></script>
 </head>
-<body>
+<body data-world="home" data-world-dim=".48" data-world-soft>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="veil" id="veil" aria-hidden="true"><div class="veil-t" id="veilT"></div></div>
-<div class="cur" id="cur" aria-hidden="true"><span class="cur-lab" id="curLab"></span></div>
-<div class="cur-d" id="curD" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
+  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="/assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="/#work" data-to="Joey">Work</a>
     <a href="/guildstew" data-to="Guildstew">Guildstew</a>
@@ -40,11 +37,12 @@
     <a href="/site202" data-to="Site-202">Site-202</a>
     <a href="/archive" data-to="The Archive">Archive</a>
     <a href="/#contact" data-to="Joey">Contact</a>
+    <a href="/games/" data-to="Sync Games">Games</a>
   </nav>
   <span class="nav-stat">Doc <b>01</b></span>
   <div class="nav-act">
     <button class="nav-search" type="button" data-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>⌘K</kbd></button>
-    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer" data-cur="Book">Book a call</a>
+    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
 </header>
@@ -57,6 +55,7 @@
   <a href="/site202" data-to="Site-202"><span class="n">C</span><span>Site-202</span><span class="x">↗</span></a>
   <a href="/archive" data-to="The Archive"><span class="n">△</span><span>Archive</span><span class="x">↗</span></a>
   <a href="/#contact" data-to="Joey"><span class="n">09</span><span>Contact</span><span class="x">↗</span></a>
+  <a href="/games/" data-to="Sync Games"><span class="n">↗</span><span>Games</span><span class="x">↗</span></a>
   <div class="menu-foot">
     <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span></a>
     <button class="btn" type="button" data-search><span>Search the site</span></button>
@@ -67,14 +66,14 @@
 
 <header class="wrap ahero" style="padding-bottom:var(--s4)">
   <a class="cback" href="/" data-to="Joey">← Back to portfolio</a>
-  <h1 style="font-size:clamp(42px,8.5vw,120px)">PRIVACY<br>POLICY</h1>
-  <p class="doc-meta" style="margin-top:var(--s3)">System documentation · Updated 7 September 2026</p>
+  <h1>Privacy policy</h1>
+  <p class="doc-meta" style="margin-top:var(--s3)">System documentation · Updated 27 December 2026</p>
 </header>
 
 <div class="wrap doc">
   <nav class="doc-nav" aria-label="Sections">
     <div class="k">Contents</div>
-    <a href="#visiting">01 · Visiting this portfolio</a>
+    <a href="#visiting">01 · Visiting this website</a>
     <a href="#contact-you">02 · When you get in touch</a>
     <a href="#refs">03 · Portfolio references</a>
     <a href="#external">04 · External services</a>
@@ -83,15 +82,15 @@
   </nav>
 
   <div class="doc-body">
-    <p>This notice covers the portfolio at joeyinsync.com. The controller of personal data processed through this site is <b>Nikolaj Krištof Jochym</b>, acting as a private individual and not as a business — see the <a href="/imprint">imprint</a>. Email is the only contact channel. For a privacy request, write to <a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a>.</p>
+    <p>This notice covers joeyinsync.com, including the Sync Games pages. The controller of personal data processed through this site is <b>Nikolaj Krištof Jochym</b>, acting as a private individual and not as a business — see the <a href="/imprint">imprint</a>. Email is the only contact channel. For a privacy request, write to <a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a>.</p>
 
-    <h2 id="visiting"><span class="n">Section 01</span>Visiting this portfolio</h2>
-    <p>The portfolio has no account registration, contact forms, checkout, advertising trackers or visitor analytics added by Joey. Its own code does not set cookies or use browser storage to track you.</p>
+    <h2 id="visiting"><span class="n">Section 01</span>Visiting this website</h2>
+    <p>The website has no account registration, contact forms, checkout, advertising trackers or visitor analytics added by Joey. Its own code does not set cookies and saves nothing in your browser. The search runs on your device, so what you type into it is not sent anywhere.</p>
     <p>GitHub Pages hosts the website. GitHub logs visitor IP addresses for security. Requests to deliver pages and assets also involve technical information such as browser/request details. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> for its processing and retention practices.</p>
-    <p>Typefaces, stylesheets, scripts and animation libraries are all served from this website itself rather than from Google Fonts or any third-party CDN, so loading a page makes no request to another company on your behalf.</p>
+    <p>Typefaces, stylesheets, scripts, animation libraries, images and game trailers are all served from this website itself rather than from Google Fonts, YouTube or any third-party CDN, so loading a page makes no request to another company on your behalf.</p>
 
     <h2 id="contact-you"><span class="n">Section 02</span>When you get in touch</h2>
-    <p>If you email Joey, the information you choose to send—such as your email address, name, message and attachments—is processed to read and respond to your enquiry. Gmail provides the email service. Please share only information relevant to your enquiry, and avoid sending passwords or sensitive personal information.</p>
+    <p>If you email Joey, the information you choose to send—such as your email address, name, message and attachments—is processed to read and respond to your enquiry. Mail sent to joey@joeyinsync.com is received and stored by <a href="https://purelymail.com/docs/companyPolicy">Purelymail</a>. Joey also uses <a href="https://policies.google.com/privacy">Gmail</a>, a Google service, so a conversation may be handled there as well. Please share only information relevant to your enquiry, and avoid sending passwords or sensitive personal information.</p>
     <p>Responding to general enquiries relies on the legitimate interest in communicating with people who contact Joey. Where an enquiry concerns entering a contract with you, necessary processing may instead be based on taking steps at your request before a contract. Information needed to comply with a legal obligation is processed on that basis.</p>
     <p>Enquiry information is needed for handling the enquiry and any resulting relationship. Any further retention depends on outstanding follow-up, applicable legal recordkeeping duties or the need to establish or defend legal claims. You can ask about the information held about your enquiry and request deletion where applicable.</p>
 
@@ -99,31 +98,32 @@
     <p>Client-provided testimonials, display names and profile pictures are published on the basis of consent under Article 6(1)(a) GDPR. A record of each consent is kept so that it can be demonstrated under Article 7(1). Consent can be withdrawn at any time, with no effect on processing carried out before withdrawal: write to the contact email above and the testimonial is removed.</p>
 
     <h2 id="external"><span class="n">Section 04</span>External services</h2>
-    <p>LinkedIn, Fiverr, Upwork, Calendly and other external destinations are links, not embedded widgets. Following a link takes you to a separate service whose privacy terms apply. Messages sent through those services are handled within their respective platforms. This notice does not cover another firm's invoicing or contracting activities.</p>
+    <p>LinkedIn, Fiverr, Upwork, Calendly, Discord and other external destinations are links, not embedded widgets. Following a link takes you to a separate service whose privacy terms apply. Messages sent through those services are handled within their respective platforms. This notice does not cover another firm's invoicing or contracting activities.</p>
     <p>Hosting and communication providers may process information outside the European Economic Area. Their privacy notices explain the locations and safeguards they use, including applicable transfer mechanisms. Contact Joey for questions about providers involved in your enquiry.</p>
 
     <h2 id="rights"><span class="n">Section 05</span>Your rights</h2>
     <p>Depending on the circumstances, you may request access, correction, deletion, restriction or portability of your personal data, and object to processing based on legitimate interests. Where processing relies on consent, you can withdraw it without affecting earlier lawful processing. You may also complain to the <a href="https://dataprotection.gov.sk/">Office for Personal Data Protection of the Slovak Republic</a> or your local data protection authority.</p>
-    <p>Contact <a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a> to make a request. No automated decisions with legal or similarly significant effects are made by this portfolio.</p>
+    <p>Contact <a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a> to make a request. No automated decisions with legal or similarly significant effects are made by this website.</p>
   </div>
 </div>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><span class="k">Document</span>Privacy policy — updated 7 September 2026.</div>
-      <div><span class="k">Doctrine</span>Analyze · Build · Sustain</div>
-      <div><span class="k">Index</span><a href="/" data-to="Joey">Home</a><br><a href="/guildstew" data-to="Guildstew">Guildstew</a><br><a href="/aurora" data-to="Project Aurora">Aurora</a><br><a href="/crimson" data-to="Crimson Network">Crimson</a><br><a href="/site202" data-to="Site-202">Site-202</a><br><a href="/archive" data-to="The Archive">Archive</a><br><a href="/for/game-studios" data-to="For game studios">For game studios</a><br><a href="/for/kickstarter" data-to="For Kickstarter creators">For Kickstarter</a><br><a href="/for/agencies" data-to="For agencies">For agencies</a></div>
-      <div><span class="k">Contact</span><a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a></div>
-    </div>
+  <div class="wrap foot">
+    <div class="foot-me"><a class="foot-b" href="/"><img src="/assets/favicon.svg" width="54" height="54" alt="" loading="lazy"><span>Joey in Sync</span></a>
+      <p>Community architect and author. Built and written by Joey.</p>
+      <div class="foot-socials" aria-label="Social profiles"><a href="https://www.instagram.com/joeyinsync/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@joeyinsync" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@joeyinsync" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.linkedin.com/in/joeyinsync/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+    <div><b class="k">Work</b><a href="/guildstew" data-to="Guildstew">Guildstew</a><a href="/aurora" data-to="Project Aurora">Aurora</a><a href="/crimson" data-to="Crimson Network">Crimson</a><a href="/site202" data-to="Site-202">Site-202</a><a href="/archive" data-to="The Archive">Archive</a></div>
+    <div><b class="k">Built for</b><a href="/for/game-studios" data-to="For game studios">Game studios</a><a href="/for/kickstarter" data-to="For Kickstarter creators">Kickstarter creators</a><a href="/for/agencies" data-to="For agencies">Agencies</a><a href="/games/" data-to="Sync Games">Sync Games</a></div>
+    <div><b class="k">Say hi</b><a href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a><a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a><a href="/privacy" data-to="Privacy">Privacy policy</a><a href="/imprint" data-to="Imprint">Imprint</a></div>
   </div>
 </footer>
 
-<script src="assets/lib/gsap.min.js" defer></script>
-<script src="assets/lib/ScrollTrigger.min.js" defer></script>
-<script src="assets/lib/lenis.min.js" defer></script>
-<script src="assets/app.js?v=20261113-v5" defer></script>
+<script src="/assets/lib/gsap.min.js" defer></script>
+<script src="/assets/lib/ScrollTrigger.min.js" defer></script>
+<script src="/assets/lib/lenis.min.js" defer></script>
+<script src="/assets/world.js?v=20261228-v12" defer></script>
+<script src="/assets/app.js?v=20261228-v12" defer></script>
 </body>
 </html>

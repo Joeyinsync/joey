@@ -10,9 +10,9 @@
 <link rel="canonical" href="https://joeyinsync.com/aurora">
 <meta property="og:url" content="https://joeyinsync.com/aurora">
 <meta name="theme-color" content="#04060a">
-<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Project Aurora — Joey">
 <meta property="og:description" content="Project Aurora: a cold launch driven from 9 messages on day one to 2,508 on day fourteen, and the onboarding, governance, canon and security systems built to hold it.">
@@ -23,25 +23,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://joeyinsync.com/assets/img/og-aurora.jpg">
 <meta name="twitter:image:alt" content="Project Aurora case study by Joey: an arctic outpost under a teal aurora, cold launch to a living world">
-<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/core.css?v=20261113-v5">
-<link rel="stylesheet" href="assets/case.css?v=20261113-v5">
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/core.css?v=20261228-v12">
+<link rel="stylesheet" href="/assets/case.css?v=20261228-v12">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://joeyinsync.com/aurora#case","headline":"Project Aurora: Roleplay Community Launch Case Study","name":"Project Aurora","description":"Project Aurora: a cold launch driven from 9 messages on day one to 2,508 on day fourteen, and the onboarding, governance, canon and security systems built to hold it.","url":"https://joeyinsync.com/aurora","image":"https://joeyinsync.com/assets/img/og-aurora.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://joeyinsync.com/#joey","name":"Joey","url":"https://joeyinsync.com/"},"publisher":{"@type":"Person","@id":"https://joeyinsync.com/#joey","name":"Joey","url":"https://joeyinsync.com/"},"about":"Project Aurora","isPartOf":{"@type":"WebSite","@id":"https://joeyinsync.com/#website","url":"https://joeyinsync.com/","name":"Joey in Sync"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://joeyinsync.com/"},{"@type":"ListItem","position":2,"name":"Project Aurora","item":"https://joeyinsync.com/aurora"}]}]}</script>
-<script src="assets/js-on.js"></script>
+<script src="/assets/js-on.js"></script>
 </head>
-<body data-ac="aurora">
+<body data-ac="aurora" data-world="arctic" data-world-dim=".66">
+<div id="still" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="veil" id="veil" aria-hidden="true"><div class="veil-t" id="veilT"></div></div>
-<div class="cur" id="cur" aria-hidden="true"><span class="cur-lab" id="curLab"></span></div>
-<div class="cur-d" id="curD" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
+  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="/assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="/#work" data-to="Joey">Work</a>
     <a href="/guildstew" data-to="Guildstew">Guildstew</a>
@@ -50,11 +47,12 @@
     <a href="/site202" data-to="Site-202">Site-202</a>
     <a href="/archive" data-to="The Archive">Archive</a>
     <a href="/#contact" data-to="Joey">Contact</a>
+    <a href="/games/" data-to="Sync Games">Games</a>
   </nav>
   <span class="nav-stat">Case <b>A</b></span>
   <div class="nav-act">
     <button class="nav-search" type="button" data-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>⌘K</kbd></button>
-    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer" data-cur="Book">Book a call</a>
+    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
 </header>
@@ -66,207 +64,176 @@
   <a href="/site202" data-to="Site-202"><span class="n">C</span><span>Site-202</span><span class="x">↗</span></a>
   <a href="/archive" data-to="The Archive"><span class="n">△</span><span>Archive</span><span class="x">↗</span></a>
   <a href="/#contact" data-to="Joey"><span class="n">09</span><span>Contact</span><span class="x">↗</span></a>
+  <a href="/games/" data-to="Sync Games"><span class="n">↗</span><span>Games</span><span class="x">↗</span></a>
   <div class="menu-foot">
     <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span></a>
     <button class="btn" type="button" data-search><span>Search the site</span></button>
   </div>
 </nav>
 
-<div class="chap" id="chap" aria-hidden="true">
-  <b id="chapN">01</b><span class="rail"><i id="chapR"></i></span><span id="chapT">Role</span>
-</div>
-
 <main id="main" tabindex="-1">
 
-<!-- ══ HERO ══════════════════════════════════════════════════ -->
-<header class="chero">
-  <div class="chero-bg" aria-hidden="true"><img src="assets/img/aurora-watch.webp" alt=""></div>
-  <div class="chero-glow" aria-hidden="true"></div>
-  <div class="chero-in">
+<!-- ══ HERO — the result, inside ten seconds ═════════════════ -->
+<header class="cv" data-chapter="00" data-chapter-name="Project Aurora">
+  <div class="cv-in">
     <a class="cback" href="/" data-to="Joey">← Back to portfolio</a>
-    <div class="chero-file"><span>Case study <b>A</b> · Project Aurora</span><span>2025 — 2026 · on hold</span></div>
-    <h1>PROJECT<br>AURORA</h1>
-    <p class="sub">An 18+ sci-fi roleplay world I built and directed from day one — taken from a cold launch to a <em>living community.</em></p>
+    <div class="cv-m"><h1>Project <span class="cap"><span class="lam">A</span>uror<span class="lam">a</span></span></h1>
+      <p class="sub">An 18+ sci-fi roleplay world I built and directed from day one, taken from a cold launch to a living community.</p>
+      <p class="cv-n num-t">2,508</p><p class="cv-w">messages in one day, fourteen days after launch. <b>Day one had 9.</b></p></div>
+    <dl class="facts row4 fx"><div><dt>My role</dt><dd>Executive Director, Aurora Board</dd></div><div><dt>Running</dt><dd>2025 to 2026, now on hold</dd></div><div><dt>I built</dt><dd>Onboarding, staff, rules, events, security, canon</dd></div><div><dt>Watch</dt><dd><a href="https://youtu.be/3K1XDHG_QLo" target="_blank" rel="noopener noreferrer">Launch trailer ↗</a></dd></div></dl>
   </div>
 </header>
 
-<!-- ══ 01 · ROLE + PROBLEM ═══════════════════════════════════ -->
-<section class="wrap sec" data-chapter="01" data-chapter-name="Role" id="role">
-  <div class="cgrid">
-    <div class="blk" data-rv>
-      <div class="k">The role</div>
-      <p>I've been on Project Aurora since day one. I started as Community Manager, Canon Director and consultant at once: I ran the community and the Discord's technical setup, wrote the entire lore and managed the community. I was then promoted to <b>Executive Director on the Aurora Board</b>, where I led the whole staff team and delegated the work, and owned the technical setup, community operations and the canon.</p>
-      <div class="roleline">
-        <span>Community Manager · Canon Director · Consultant <b>· day one</b></span>
-        <span><b>→</b> Executive Director</span>
-      </div>
-      <a class="watch" href="https://youtu.be/3K1XDHG_QLo" target="_blank" rel="noopener noreferrer" data-cur="Watch">
-        <span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span><span>Watch the launch trailer</span>
-      </a>
-    </div>
-    <div class="blk" data-rv data-rv-d="1">
-      <div class="k">The problem</div>
-      <p>Every community faces the same wall twice: the <b>cold launch</b>, where an empty server has to become a place worth returning to — and the <b>slow death</b>, where the launch buzz fades and activity quietly bleeds out.</p>
-      <p>Aurora is the proof I can win the first one. The systems below are how I hold the second.</p>
-    </div>
+<!-- ══ THE FIRST 14 DAYS ═════════════════════════════════════ -->
+<section class="pin" style="--len:270vh" data-days data-chapter="01" data-chapter-name="First 14 days" id="velocity">
+  <div class="pin-in">
+    <canvas aria-hidden="true"></canvas>
+    <div class="days-hd"><h2 class="sec-title">From an empty room to 2,508 messages a day.</h2><p class="days-now"><b class="num-t" data-days-now>2,508</b><span data-days-lab>messages on day 14</span></p></div>
+    <ol class="days" aria-label="Messages per day over the first fourteen days"><li style="--x:3.57%">Day 1<b>9</b></li><li style="--x:10.71%">Day 2<b>42</b></li><li style="--x:17.86%">Day 3<b>1,289</b></li><li style="--x:25.00%">Day 4<b>281</b></li><li style="--x:32.14%">Day 5<b>774</b></li><li style="--x:39.29%">Day 6<b>1,021</b></li><li style="--x:46.43%">Day 7<b>683</b></li><li style="--x:53.57%">Day 8<b>1,201</b></li><li style="--x:60.71%">Day 9<b>1,210</b></li><li style="--x:67.86%">Day 10<b>1,910</b></li><li style="--x:75.00%">Day 11<b>935</b></li><li style="--x:82.14%">Day 12<b>1,544</b></li><li style="--x:89.29%">Day 13<b>1,888</b></li><li style="--x:96.43%">Day 14<b>2,508</b></li></ol>
+    <p class="days-src">Messages per day, first 14 days. Source: server message log.</p>
   </div>
+</section>
 
-  <div class="shift" data-rv aria-label="Before, intervention and after">
-    <div class="shift-c"><div class="k">Before</div><h4>Cold launch. Empty room.</h4><p>A new server had to become a place worth returning to with no established rhythm to inherit.</p></div>
-    <div class="shift-c mid"><div class="k">Intervention</div><h4>Build the full operating layer.</h4><p>Onboarding, governance, staff structure, events, canon operations, moderation/security and a visual identity designed as one system.</p></div>
-    <div class="shift-c"><div class="k">After</div><h4><b>9 → 2,508</b> msgs/day.</h4><p>Launch activity reached 2,508 messages on day fourteen, backed by systems intended to convert launch energy into retention.</p></div>
+<section class="wrap sec lead" data-chapter="02" data-chapter-name="What changed" id="outcome" data-descent>
+  <p class="lede" data-rv>A cold launch I ran and drove from <b>9 messages on day one</b> to <b>2,508 on day fourteen</b>: the launch-and-engagement problem most communities fail. Sustaining it long-term is the job of the systems below.</p>
+  <div class="shift">
+    <div class="shift-c fx" data-tilt="4" data-rv data-rv-d="0"><svg class="shift-i" viewBox="0 0 92 72" aria-hidden="true"><path d="M8 62h76"/><path d="M26 62V14h40v48" stroke-dasharray="5 6"/><circle cx="57" cy="39" r="2"/></svg><div class="k">Before</div><h3 class="h4">Cold launch. Empty room.</h3><p>A new server had to become a place worth returning to with no established rhythm to inherit.</p></div>
+    <div class="shift-c fx" data-tilt="4" data-rv data-rv-d="1"><svg class="shift-i" viewBox="0 0 92 72" aria-hidden="true"><path d="M46 8 80 25 46 42 12 25z"/><path d="M12 38l34 17 34-17M12 51l34 17 34-17"/></svg><div class="k">What I did</div><h3 class="h4">Build the full operating layer.</h3><p>Onboarding, governance, staff structure, events, canon operations, moderation/security and a visual identity designed as one system.</p></div>
+    <div class="shift-c fx" data-tilt="4" data-rv data-rv-d="2"><svg class="shift-i" viewBox="0 0 92 72" aria-hidden="true"><path d="M8 62h76"/><path d="M12 58C28 56 34 44 44 42s14 6 22-10 8-20 16-24"/><path d="M68 8h14v14"/></svg><div class="k">After</div><h3 class="h4"><b>9 to 2,508</b> messages a day.</h3><p>Launch activity reached 2,508 messages on day fourteen, backed by systems intended to convert launch energy into retention.</p></div>
   </div>
-  <figure class="lref mikey" data-rv>
-    <div class="k">Working reference · Owner / founder of Aurora and Crimson</div>
-    <blockquote class="q"><p><span class="mk">&ldquo;</span>Joey built the backbone of both my communities. On Aurora he took an empty server to thousands of messages a day and designed the onboarding, rules and events that kept it running. On Crimson he built and trained a staff team that ran itself after he moved on. He's who I'd trust with community structure.<span class="mk">&rdquo;</span></p></blockquote>
-    <figcaption class="by"><span class="av"><img src="assets/img/mikey.webp" alt="Mikey avatar" loading="lazy"></span><span><b>Mikey</b>Owner &amp; Founder · Crimson Network / Project Aurora</span></figcaption>
-    <div class="sc">Scope witnessed: launch · onboarding · governance · events · staff systems</div>
+  <figure class="qt fx" data-rv>
+    <blockquote><p data-lit>&ldquo;Joey built the backbone of both my communities. On Aurora he took an empty server to thousands of messages a day and designed the onboarding, rules and events that kept it running. On Crimson he built and trained a staff team that ran itself after he moved on. He's who I'd trust with community structure.&rdquo;</p></blockquote>
+    <figcaption><img src="/assets/img/mikey.webp" width="180" height="180" alt="" loading="lazy"><span><b>Mikey</b>Owner &amp; Founder of Crimson Network and Project Aurora</span></figcaption>
   </figure>
 </section>
 
-<!-- ══ 02 · LAUNCH VELOCITY ══════════════════════════════════ -->
-<section class="wrap sec" data-chapter="02" data-chapter-name="Velocity" id="velocity" style="padding-top:0">
-  <div class="sec-hd"><span class="n">02</span><span class="t">Launch velocity</span><span class="ln"></span><span class="t">Hover any point</span></div>
-
-  <div class="plot" id="plot" data-rv>
-    <div class="plot-hd">
-      <span>Fig. A.1 — <b>Messages per day · first 14 days</b></span>
-      <span>Source: server message log</span>
-    </div>
-    <div class="plot-body">
-      <div class="plot-num"><span id="plotNum" data-to="2508">2,508</span><span class="u">Peak messages in a single day — reached fourteen days after launch</span></div>
-      <div class="plot-graph">
-        <div class="plot-tip" id="plotTip" aria-hidden="true"></div>
-        <svg viewBox="0 0 760 300" role="img" aria-label="Daily message volume over the first fourteen days, rising from 9 on day one to 2,508 on day fourteen">
-          <defs>
-            <linearGradient id="plotGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#16e0c0" stop-opacity=".34"/>
-              <stop offset="100%" stop-color="#16e0c0" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g aria-hidden="true">
-            <path class="pg-grid" d="M56 248H740M56 203.3H740M56 158.7H740M56 114H740M56 69.4H740M56 24.7H740"/>
-            <text class="pg-lab" x="48" y="251" text-anchor="end">0</text>
-            <text class="pg-lab" x="48" y="207" text-anchor="end">500</text>
-            <text class="pg-lab" x="48" y="162" text-anchor="end">1000</text>
-            <text class="pg-lab" x="48" y="117" text-anchor="end">1500</text>
-            <text class="pg-lab" x="48" y="73" text-anchor="end">2000</text>
-            <text class="pg-lab" x="48" y="28" text-anchor="end">2500</text>
-            <path class="pg-axis" d="M56 248H740"/>
-          </g>
-
-          <path class="pg-fill" aria-hidden="true" d="M56 247.2L108.6 244.3L161.2 132.9L213.8 222.9L266.5 178.9L319.1 156.8L371.7 187L424.3 140.7L476.9 139.9L529.5 77.4L582.2 164.5L634.8 110.1L687.4 79.4L740 24L740 248L56 248Z"/>
-          <line class="pg-scan" id="plotScan" x1="56" y1="14" x2="56" y2="248" aria-hidden="true"/>
-          <path class="pg-line" d="M56 247.2L108.6 244.3L161.2 132.9L213.8 222.9L266.5 178.9L319.1 156.8L371.7 187L424.3 140.7L476.9 139.9L529.5 77.4L582.2 164.5L634.8 110.1L687.4 79.4L740 24"/>
-
-          <g>
-            <rect class="pg-hit" data-day="1"  data-val="9"     data-cx="56"    data-cy="247.2" x="30"    y="14" width="52.6" height="234"/><circle class="pg-dot" cx="56"    cy="247.2" r="3.4"/>
-            <rect class="pg-hit" data-day="2"  data-val="42"    data-cx="108.6" data-cy="244.3" x="82.6"  y="14" width="52.6" height="234"/><circle class="pg-dot" cx="108.6" cy="244.3" r="3.4"/>
-            <rect class="pg-hit" data-day="3"  data-val="1,289" data-cx="161.2" data-cy="132.9" x="135.2" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="161.2" cy="132.9" r="3.4"/>
-            <rect class="pg-hit" data-day="4"  data-val="281"   data-cx="213.8" data-cy="222.9" x="187.8" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="213.8" cy="222.9" r="3.4"/>
-            <rect class="pg-hit" data-day="5"  data-val="774"   data-cx="266.5" data-cy="178.9" x="240.5" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="266.5" cy="178.9" r="3.4"/>
-            <rect class="pg-hit" data-day="6"  data-val="1,021" data-cx="319.1" data-cy="156.8" x="293.1" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="319.1" cy="156.8" r="3.4"/>
-            <rect class="pg-hit" data-day="7"  data-val="683"   data-cx="371.7" data-cy="187"   x="345.7" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="371.7" cy="187"   r="3.4"/>
-            <rect class="pg-hit" data-day="8"  data-val="1,201" data-cx="424.3" data-cy="140.7" x="398.3" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="424.3" cy="140.7" r="3.4"/>
-            <rect class="pg-hit" data-day="9"  data-val="1,210" data-cx="476.9" data-cy="139.9" x="450.9" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="476.9" cy="139.9" r="3.4"/>
-            <rect class="pg-hit" data-day="10" data-val="1,910" data-cx="529.5" data-cy="77.4"  x="503.5" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="529.5" cy="77.4"  r="3.4"/>
-            <rect class="pg-hit" data-day="11" data-val="935"   data-cx="582.2" data-cy="164.5" x="556.2" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="582.2" cy="164.5" r="3.4"/>
-            <rect class="pg-hit" data-day="12" data-val="1,544" data-cx="634.8" data-cy="110.1" x="608.8" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="634.8" cy="110.1" r="3.4"/>
-            <rect class="pg-hit" data-day="13" data-val="1,888" data-cx="687.4" data-cy="79.4"  x="661.4" y="14" width="52.6" height="234"/><circle class="pg-dot" cx="687.4" cy="79.4"  r="3.4"/>
-            <rect class="pg-hit" data-day="14" data-val="2,508" data-cx="740"   data-cy="24"    x="714"   y="14" width="46"   height="234"/><circle class="pg-dot" cx="740"   cy="24"    r="4.6"/>
-          </g>
-
-          <g aria-hidden="true">
-            <text class="pg-lab" x="56"  y="266" text-anchor="middle">D1</text>
-            <text class="pg-lab" x="213.8" y="266" text-anchor="middle">D4</text>
-            <text class="pg-lab" x="371.7" y="266" text-anchor="middle">D7</text>
-            <text class="pg-lab" x="582.2" y="266" text-anchor="middle">D11</text>
-            <text class="pg-lab" x="740" y="266" text-anchor="middle">D14</text>
-            <text class="pg-key" x="64"  y="240">9</text>
-            <text class="pg-key" x="734" y="14" text-anchor="end">2,508</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <p class="plot-note">A cold launch I ran and drove from <b>9 messages on day one</b> to <b>2,508 on day fourteen</b> — the launch-and-engagement problem most communities fail. Sustaining it long-term is the job of the systems below.</p>
+<section class="wrap sec deep" data-chapter="02" data-chapter-name="Read more" id="more">
+  <div class="deep-hd">
+    <div><h2 class="sec-title" data-rv>Want the full story?</h2><p data-rv data-rv-d="1">Who did what, the systems behind the numbers, and the world itself.</p></div>
+    <button class="btn deep-all" type="button" data-deep-all aria-expanded="false" hidden><span>Open everything</span></button>
   </div>
+  <details class="more" id="role">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>My role, and the problem I walked into</h3><small>From Community Manager on day one to Executive Director</small></span>
+      <span></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <div class="cgrid">
+          <div class="blk" data-rv>
+            <div class="k">The role</div>
+            <p>I've been on Project Aurora since day one. I started as Community Manager, Canon Director and consultant at once: I ran the community and the Discord's technical setup, wrote the entire lore, an original world based on my own novel, and managed the community. I was then promoted to <b>Executive Director on the Aurora Board</b>, where I led the whole staff team and delegated the work, and owned the technical setup, community operations and the canon.</p>
+            <div class="roleline">
+              <span>Community Manager · Canon Director · Consultant <b>· day one</b></span>
+              <span><b>→</b> Executive Director</span>
+            </div>
+            <a class="watch" href="https://youtu.be/3K1XDHG_QLo" target="_blank" rel="noopener noreferrer">
+              <span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span><span>Watch the launch trailer</span>
+            </a>
+          </div>
+          <div class="blk" data-rv data-rv-d="1">
+            <div class="k">The problem</div>
+            <p>Every community faces the same wall twice: the <b>cold launch</b>, where an empty server has to become a place worth returning to — and the <b>slow death</b>, where the launch buzz fades and activity quietly bleeds out.</p>
+            <p>Aurora is the proof I can win the first one. The systems below are how I hold the second.</p>
+          </div>
+        </div>
+    </div></div>
+  </details>
+  <details class="more" id="systems">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>The systems I designed and ran</h3><small>Six of them: canon, onboarding, team, rules, security, events</small></span>
+      <span></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <div class="spec" data-rv>
+          <div class="spec-c"><div class="k">Canon ops</div><h4>Canon database &amp; operations</h4><p>Threats from the lore enter play uncontained; members roleplay containment, run the research and file after-action reports into a living operational database.</p></div>
+          <div class="spec-c"><div class="k">Onboarding</div><h4>Institute Handler System</h4><p>Trusted members claim each new sign-up within 24h, run their first scene, and check in at day 3 and 30. Success = still active after 30 days.</p></div>
+          <div class="spec-c"><div class="k">Team</div><h4>Staff organisation &amp; recruiting</h4><p>Full staff structure with defined roles and departments, plus recruitment posts, graphics and application flows to fill them.</p></div>
+          <div class="spec-c"><div class="k">Governance</div><h4>Tiered ruleset &amp; enforcement</h4><p>Four severity tiers, escalation, a discretion clause and appeals. Age policy and safety built in from day one.</p></div>
+          <div class="spec-c"><div class="k">Security</div><h4>Moderation &amp; server security</h4><p>Mod-log systems, anti-nuke and anti-raid protection, verification, and the server setup that keeps the place safe.</p></div>
+          <div class="spec-c"><div class="k">Events</div><h4>Event design &amp; GM playbook</h4><p>A step-by-step event process and detailed live briefings that keep large group events readable.</p></div>
+        </div>
+    </div></div>
+  </details>
+  <details class="more" id="journey">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>What happens to a new member in the first 30 days</h3><small>The Handler System, stage by stage</small></span>
+      <span></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <h2 class="big" data-rv style="max-width:17ch;margin-bottom:var(--s4)">The Handler System, stage by stage.</h2>
+      <div class="tline" data-rv>
+          <div class="tl-row"><span class="n">01</span><div><h4>Sign-up</h4><p>A new member arrives. From this moment the clock is running: the target is a real human interaction inside twenty-four hours, not a welcome message into a void.</p></div></div>
+          <div class="tl-row"><span class="n">02</span><div><h4>Handler claim</h4><p>A trusted member claims the new sign-up within 24h. Ownership is explicit — one named person is responsible for that arrival rather than "the staff team" in general.</p></div></div>
+          <div class="tl-row"><span class="n">03</span><div><h4>First scene</h4><p>The handler runs the member's first scene in-world. The first thing a new member does is participate, not read rules — the culture is transmitted by playing it.</p></div></div>
+          <div class="tl-row"><span class="n">04</span><div><h4>Day 3 check-in</h4><p>A deliberate second touch while the member is still deciding whether this place is for them. Early friction gets caught here instead of turning into a silent exit.</p></div></div>
+          <div class="tl-row"><span class="n">05</span><div><h4>Day 30 check-in</h4><p>The final scheduled contact of the onboarding path, and the point where the system is measured.</p></div></div>
+          <div class="tl-row"><span class="n">06</span><div><h4>Success condition</h4><p>Still active after thirty days. Not "joined", not "said hello" — the system is only counted as working when the member is still there a month later.</p></div></div>
+        </div>
+    </div></div>
+  </details>
+  <details class="more" id="visuals">
+    <summary>
+      <span class="more-s" aria-hidden="true"></span>
+      <span class="more-t"><h3>Visual identity and world</h3><small>Six pieces, produced by me. Click to enlarge</small></span>
+      <span class="more-p" aria-hidden="true"><img src="/assets/img/aurora-mark.webp" width="74" height="48" alt="" loading="lazy"><img src="/assets/img/portal-alpha.webp" width="74" height="48" alt="" loading="lazy"><img src="/assets/img/aurora-mess.webp" width="74" height="48" alt="" loading="lazy"></span>
+      <span class="more-a" aria-hidden="true"><span>Read more</span><span>Close</span></span>
+    </summary>
+    <div class="more-b"><div class="more-in">
+      <div class="showcase" data-showcase data-rv aria-label="Project Aurora visual archive">
+          <div class="sc-stage">
+            <figure class="sc-slide on"><img src="/assets/img/aurora-mark.webp" alt="Project Aurora brand mark"><figcaption>Brand mark — Project Aurora</figcaption></figure>
+            <figure class="sc-slide"><img src="/assets/img/portal-alpha.webp" alt="Aurora world art — Omega-3 gate complex, Portal Alpha" loading="lazy"><figcaption>World art — Omega-3, Portal Alpha</figcaption></figure>
+            <figure class="sc-slide"><img src="/assets/img/aurora-batteries.webp" alt="Aurora world art — wall batteries" loading="lazy"><figcaption>World art — Wall Batteries</figcaption></figure>
+            <figure class="sc-slide"><img src="/assets/img/aurora-walls.webp" alt="Aurora world art — outer walls" loading="lazy"><figcaption>World art — Outer Walls</figcaption></figure>
+            <figure class="sc-slide"><img src="/assets/img/aurora-mess.webp" alt="Aurora world art — Site-24 mess hall" loading="lazy"><figcaption>World art — Site-24, a living community</figcaption></figure>
+            <figure class="sc-slide"><img src="/assets/img/aurora-portal.webp" alt="Aurora world art — Beta gate complex" loading="lazy"><figcaption>World art — Gate Complex Beta</figcaption></figure>
+            <div class="sc-count">01 / 06</div>
+            <div class="sc-arrows">
+              <button class="sc-arrow" type="button" data-prev aria-label="Previous image">←</button>
+              <button class="sc-arrow" type="button" data-next aria-label="Next image">→</button>
+            </div>
+          </div>
+          <div class="sc-thumbs" aria-label="Choose an image">
+            <button class="sc-thumb on" type="button" aria-label="Brand mark"><img src="/assets/img/aurora-mark.webp" alt=""></button>
+            <button class="sc-thumb" type="button" aria-label="Portal Alpha"><img src="/assets/img/portal-alpha.webp" alt="" loading="lazy"></button>
+            <button class="sc-thumb" type="button" aria-label="Wall batteries"><img src="/assets/img/aurora-batteries.webp" alt="" loading="lazy"></button>
+            <button class="sc-thumb" type="button" aria-label="Outer walls"><img src="/assets/img/aurora-walls.webp" alt="" loading="lazy"></button>
+            <button class="sc-thumb" type="button" aria-label="Mess hall"><img src="/assets/img/aurora-mess.webp" alt="" loading="lazy"></button>
+            <button class="sc-thumb" type="button" aria-label="Gate Complex Beta"><img src="/assets/img/aurora-portal.webp" alt="" loading="lazy"></button>
+          </div>
+        </div>
+    </div></div>
+  </details>
 </section>
 
-<!-- ══ 03 · SYSTEMS ══════════════════════════════════════════ -->
-<section class="wrap sec" data-chapter="03" data-chapter-name="Systems" id="systems" style="padding-top:0">
-  <div class="sec-hd"><span class="n">03</span><span class="t">Systems I designed &amp; run</span><span class="ln"></span></div>
-  <div class="spec" data-rv>
-    <div class="spec-c"><div class="k">Canon ops</div><h4>SCPIP database &amp; operations</h4><p>SCPs enter play uncontained; members roleplay containment, run the research and file after-action reports into a living operational database.</p></div>
-    <div class="spec-c"><div class="k">Onboarding</div><h4>Foundation Handler System</h4><p>Trusted members claim each new sign-up within 24h, run their first scene, and check in at day 3 and 30. Success = still active after 30 days.</p></div>
-    <div class="spec-c"><div class="k">Team</div><h4>Staff organisation &amp; recruiting</h4><p>Full staff structure with defined roles and departments, plus recruitment posts, graphics and application flows to fill them.</p></div>
-    <div class="spec-c"><div class="k">Governance</div><h4>Tiered ruleset &amp; enforcement</h4><p>Four severity tiers, escalation, a discretion clause and appeals. Age policy and safety built in from day one.</p></div>
-    <div class="spec-c"><div class="k">Security</div><h4>Moderation &amp; server security</h4><p>Mod-log systems, anti-nuke and anti-raid protection, verification, and the server setup that keeps the place safe.</p></div>
-    <div class="spec-c"><div class="k">Events</div><h4>Event design &amp; GM playbook</h4><p>A step-by-step event process and detailed live briefings that keep large group events readable.</p></div>
-  </div>
+<!-- ══ CTA ═══════════════════════════════════════════════════ -->
+<section class="cta7 full" id="cta" data-chapter="04" data-chapter-name="Next step" data-world-end>
+  <div class="cta-in"><h2 data-rv>Launching into an empty room?</h2>
+    <p data-rv data-rv-d="1">That is the part most servers never get past. Tell me what you are launching and I will tell you how I would open it.</p>
+    <div class="row" data-rv data-rv-d="2">
+      <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="/#contact" data-to="Joey"><span>Write to me</span></a>
+    </div></div>
 </section>
 
-<!-- ══ 04 · THE MEMBER JOURNEY ═══════════════════════════════ -->
-<section class="wrap sec" data-chapter="04" data-chapter-name="Journey" id="journey" style="padding-top:0">
-  <div class="sec-hd"><span class="n">04</span><span class="t">The member journey</span><span class="ln"></span><span class="t">Hover a stage</span></div>
-  <h2 class="big" data-rv style="max-width:17ch;margin-bottom:var(--s4)">The Handler System, stage by stage.</h2>
-  <div class="tline" data-rv>
-    <div class="tl-row"><span class="n">01</span><div><h4>Sign-up</h4><p>A new member arrives. From this moment the clock is running: the target is a real human interaction inside twenty-four hours, not a welcome message into a void.</p></div></div>
-    <div class="tl-row"><span class="n">02</span><div><h4>Handler claim</h4><p>A trusted member claims the new sign-up within 24h. Ownership is explicit — one named person is responsible for that arrival rather than "the staff team" in general.</p></div></div>
-    <div class="tl-row"><span class="n">03</span><div><h4>First scene</h4><p>The handler runs the member's first scene in-world. The first thing a new member does is participate, not read rules — the culture is transmitted by playing it.</p></div></div>
-    <div class="tl-row"><span class="n">04</span><div><h4>Day 3 check-in</h4><p>A deliberate second touch while the member is still deciding whether this place is for them. Early friction gets caught here instead of turning into a silent exit.</p></div></div>
-    <div class="tl-row"><span class="n">05</span><div><h4>Day 30 check-in</h4><p>The final scheduled contact of the onboarding path, and the point where the system is measured.</p></div></div>
-    <div class="tl-row"><span class="n">06</span><div><h4>Success condition</h4><p>Still active after thirty days. Not "joined", not "said hello" — the system is only counted as working when the member is still there a month later.</p></div></div>
-  </div>
-</section>
-
-<!-- ══ 05 · VISUAL ARCHIVE ═══════════════════════════════════ -->
-<section class="wrap sec" data-chapter="05" data-chapter-name="Visuals" id="visuals" style="padding-top:0">
-  <div class="sec-hd"><span class="n">05</span><span class="t">Visual identity &amp; world</span><span class="ln"></span><span class="t">Produced by me · click to enlarge</span></div>
-  <div class="showcase" data-showcase data-rv aria-label="Project Aurora visual archive">
-    <div class="sc-stage">
-      <figure class="sc-slide on"><img src="assets/img/aurora-mark.webp" alt="Project Aurora brand mark"><figcaption>Brand mark — Project Aurora</figcaption></figure>
-      <figure class="sc-slide"><img src="assets/img/portal-alpha.webp" alt="Aurora world art — Omega-3 gate complex, Portal Alpha" loading="lazy"><figcaption>World art — Omega-3, Portal Alpha</figcaption></figure>
-      <figure class="sc-slide"><img src="assets/img/aurora-batteries.webp" alt="Aurora world art — wall batteries" loading="lazy"><figcaption>World art — Wall Batteries</figcaption></figure>
-      <figure class="sc-slide"><img src="assets/img/aurora-walls.webp" alt="Aurora world art — outer walls" loading="lazy"><figcaption>World art — Outer Walls</figcaption></figure>
-      <figure class="sc-slide"><img src="assets/img/aurora-mess.webp" alt="Aurora world art — Site-24 mess hall" loading="lazy"><figcaption>World art — Site-24, a living community</figcaption></figure>
-      <figure class="sc-slide"><img src="assets/img/aurora-portal.webp" alt="Aurora world art — Beta gate complex" loading="lazy"><figcaption>World art — Gate Complex Beta</figcaption></figure>
-      <div class="sc-count">01 / 06</div>
-      <div class="sc-arrows">
-        <button class="sc-arrow" type="button" data-prev aria-label="Previous image">←</button>
-        <button class="sc-arrow" type="button" data-next aria-label="Next image">→</button>
-      </div>
-    </div>
-    <div class="sc-thumbs" aria-label="Choose an image">
-      <button class="sc-thumb on" type="button" aria-label="Brand mark"><img src="assets/img/aurora-mark.webp" alt=""></button>
-      <button class="sc-thumb" type="button" aria-label="Portal Alpha"><img src="assets/img/portal-alpha.webp" alt="" loading="lazy"></button>
-      <button class="sc-thumb" type="button" aria-label="Wall batteries"><img src="assets/img/aurora-batteries.webp" alt="" loading="lazy"></button>
-      <button class="sc-thumb" type="button" aria-label="Outer walls"><img src="assets/img/aurora-walls.webp" alt="" loading="lazy"></button>
-      <button class="sc-thumb" type="button" aria-label="Mess hall"><img src="assets/img/aurora-mess.webp" alt="" loading="lazy"></button>
-      <button class="sc-thumb" type="button" aria-label="Gate Complex Beta"><img src="assets/img/aurora-portal.webp" alt="" loading="lazy"></button>
-    </div>
-  </div>
-</section>
+<a class="nxt" href="/crimson" data-to="Crimson Network" data-ac="crimson"><img src="/assets/img/crimson-hero.webp" alt="" loading="lazy"><span class="nxt-in"><span>Next case: a team that ran without me</span><b>Crimson Network</b></span></a>
 
 </main>
 
-<a class="cnext" href="/crimson" data-ac="crimson" data-cur="View case" data-to="Crimson Network">
-  <span class="cnext-bg" aria-hidden="true"><img src="assets/img/crimson-title.webp" alt="" loading="lazy"></span>
-  <span class="cnext-in">
-    <span class="k">Next case · B</span>
-    <h2>CRIMSON NETWORK</h2>
-    <span class="k" style="color:var(--text-2)">Scale → a team that runs itself. Peak ~1,400 members.</span>
-    <span class="go">Open case study →</span>
-  </span>
-</a>
-
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><span class="k">Case</span>Project Aurora — 2025 to 2026, now on hold. Executive Director, Aurora Board.</div>
-      <div><span class="k">Doctrine</span>Analyze · Build · Sustain</div>
-      <div><span class="k">Index</span><a href="/" data-to="Joey">Home</a><br><a href="/guildstew" data-to="Guildstew">Guildstew</a><br><a href="/crimson" data-to="Crimson Network">Crimson</a><br><a href="/site202" data-to="Site-202">Site-202</a><br><a href="/archive" data-to="The Archive">Archive</a><br><a href="/for/game-studios" data-to="For game studios">For game studios</a><br><a href="/for/kickstarter" data-to="For Kickstarter creators">For Kickstarter</a><br><a href="/for/agencies" data-to="For agencies">For agencies</a></div>
-      <div><span class="k">Notice</span><a href="/privacy" data-to="Privacy">Privacy policy</a><br><a href="/imprint" data-to="Imprint">Imprint</a></div>
-    </div>
+  <div class="wrap foot">
+    <div class="foot-me"><a class="foot-b" href="/"><img src="/assets/favicon.svg" width="54" height="54" alt="" loading="lazy"><span>Joey in Sync</span></a>
+      <p>Community architect and author. Built and written by Joey.</p>
+      <div class="foot-socials" aria-label="Social profiles"><a href="https://www.instagram.com/joeyinsync/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@joeyinsync" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@joeyinsync" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.linkedin.com/in/joeyinsync/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+    <div><b class="k">Work</b><a href="/guildstew" data-to="Guildstew">Guildstew</a><a href="/aurora" data-to="Project Aurora">Aurora</a><a href="/crimson" data-to="Crimson Network">Crimson</a><a href="/site202" data-to="Site-202">Site-202</a><a href="/archive" data-to="The Archive">Archive</a></div>
+    <div><b class="k">Built for</b><a href="/for/game-studios" data-to="For game studios">Game studios</a><a href="/for/kickstarter" data-to="For Kickstarter creators">Kickstarter creators</a><a href="/for/agencies" data-to="For agencies">Agencies</a><a href="/games/" data-to="Sync Games">Sync Games</a></div>
+    <div><b class="k">Say hi</b><a href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a><a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a><a href="/privacy" data-to="Privacy">Privacy policy</a><a href="/imprint" data-to="Imprint">Imprint</a></div>
   </div>
 </footer>
 
@@ -276,9 +243,12 @@
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="assets/lib/gsap.min.js" defer></script>
-<script src="assets/lib/ScrollTrigger.min.js" defer></script>
-<script src="assets/lib/lenis.min.js" defer></script>
-<script src="assets/app.js?v=20261113-v5" defer></script>
+<script src="/assets/lib/gsap.min.js" defer></script>
+<script src="/assets/lib/ScrollTrigger.min.js" defer></script>
+<script src="/assets/lib/lenis.min.js" defer></script>
+<script src="/assets/scene-aurora.js?v=20261228-v12" defer></script>
+<script src="/assets/world.js?v=20261228-v12" defer></script>
+<script src="/assets/app.js?v=20261228-v12" defer></script>
+<script src="/assets/case.js?v=20261228-v12" defer></script>
 </body>
 </html>
