@@ -13,7 +13,7 @@ const root = path.resolve(__dirname, '..');
 const LINKS = [
   'internet-graveyard', 'the-internet-graveyard', 'graveyard', 'nobody-reads-rules', 'nobody-reads-the-rules', 'sync-games',
   'project-aurora', 'crimson-network', 'site-202', 'gta-6', 'gta-vi', 'work', 'case-studies',
-  'for', 'game-studios', 'kickstarter', 'agencies', 'contact', 'call', 'portfolio',
+  'for', 'game-studios', 'kickstarter', 'agencies', 'contact', 'call', 'portfolio', 'check',
 ];
 
 function fileOf(url) {

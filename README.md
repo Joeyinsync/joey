@@ -14,6 +14,7 @@ Live site: https://joeyinsync.com
 | `/crimson` | A network of ~1,400 members that kept running after I left |
 | `/site202` | A launch campaign: 4,000+ messages on day one |
 | `/for/…` | One page each for game studios, Kickstarter creators and agencies |
+| `/server-check` | Is your server dying? Eight questions and what to fix first |
 | `/archive` | The full track record |
 | `/games` | Sync Games |
 
@@ -27,7 +28,8 @@ assets/                 styles, scripts, fonts, pictures, video
 tools/                  builds the search index: node tools/build-search-index.cjs
                         and the short links: node tools/build-short-links.cjs
 call/, graveyard/ …     short links, made by that tool. Where they lead: assets/lost.js
-tests/                  menu tests: node tests/mobile-menu.test.cjs, addresses: node tests/links.test.cjs
+tests/                  menu tests: node tests/mobile-menu.test.cjs, addresses: node tests/links.test.cjs,
+                        server check: node tests/check.test.cjs
 ```
 
 ## Rights
