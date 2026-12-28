@@ -25,7 +25,9 @@ Static HTML, CSS and JavaScript. No framework, no build step, no cookies, no tra
 *.html, for/, games/    pages
 assets/                 styles, scripts, fonts, pictures, video
 tools/                  builds the search index: node tools/build-search-index.cjs
-tests/                  menu tests: node tests/mobile-menu.test.cjs
+                        and the short links: node tools/build-short-links.cjs
+call/, graveyard/ …     short links, made by that tool. Where they lead: assets/lost.js
+tests/                  menu tests: node tests/mobile-menu.test.cjs, addresses: node tests/links.test.cjs
 ```
 
 ## Rights
