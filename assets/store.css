@@ -229,7 +229,7 @@ html:not(.js) .turn{display:none}
   .g-nit .wp-s::after,.g-tbm .wp-s::after{background:linear-gradient(transparent 58%,rgb(var(--gm)) 99%)}
   html.js .g-hum.wp.on .jar{opacity:0}html.js .g-hum.wp.on .shot{opacity:1;scale:1}
   html.js .g-tbm.wp.on h3{margin-bottom:auto}
-  .g-hum .wp-s{inset:0 0 25%}html.js .g-hum.wp:not(.on) .wp-s{inset:0}.g-hum.on .wp-s::after{background:linear-gradient(transparent 62%,rgb(var(--gm)) 99%)}.g-hum.on .ff{display:none}
+  .g-hum .wp-s{inset:0 0 36%}html.js .g-hum.wp:not(.on) .wp-s{inset:0}.g-hum.on .wp-s::after{background:linear-gradient(transparent 52%,rgba(var(--gm),.86) 80%,rgb(var(--gm)) 99%)}.g-hum.on .ff{display:none}
 }
 
 /* ═══ WHAT WE KNOW: ACHIEVEMENTS ═════════════════════════════ */
