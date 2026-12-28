@@ -33,7 +33,8 @@
   padding-block:var(--s3);border-bottom:1px solid var(--line);align-items:baseline;
   position:relative;cursor:pointer;transition:opacity var(--t-comp)}
 .rec-row[hidden]{display:none}
-.rec-row::before{content:"";position:absolute;left:calc(var(--gut) * -1);right:calc(var(--gut) * -1);
+/* the light on a row stops at the inside of the frame: .rec pads by --rec-pad, page.css */
+.rec-row::before{content:"";position:absolute;left:calc(var(--rec-pad,0px) * -1);right:calc(var(--rec-pad,0px) * -1);
   top:0;bottom:0;background:rgba(var(--ac-rgb),.05);opacity:0;
   transition:opacity var(--t-comp);pointer-events:none}
 .rec-row:hover::before,.rec-row.on::before{opacity:1}

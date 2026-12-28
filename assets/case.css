@@ -523,3 +523,9 @@ html:not(.js) .gate-t>div:nth-child(n),html.calm .gate-t>div:nth-child(n){margin
 @media(max-width:900px){body[data-ac="aurora"] .cta7.full{padding-block:60px 46svh}}
 /* phones: the next case melts into its own colour, and the footer never fades over its name */
 @media(max-width:900px){.nxt img{-webkit-mask:linear-gradient(transparent,#000 34%,#000 66%,transparent 98%);mask:linear-gradient(transparent,#000 34%,#000 66%,transparent 98%)}.nxt .nxt-in{background:none;padding-block:14px clamp(96px,15svh,140px)}.nxt[data-ac="guildstew"]{background:linear-gradient(transparent,#d44c0b 30%)}.nxt[data-ac="guildstew"] .nxt-in{background:none}}
+
+/* the first picture of each world, shown until the world itself is ready (world.js) */
+[data-world="arctic"] #still{background-image:url(/assets/img/still-aurora-w.webp)}@media(max-aspect-ratio:1/1){[data-world="arctic"] #still{background-image:url(/assets/img/still-aurora-p.webp)}}
+[data-world="site"] #still{background-image:url(/assets/img/still-site202-w.webp)}@media(max-aspect-ratio:1/1){[data-world="site"] #still{background-image:url(/assets/img/still-site202-p.webp)}}
+[data-world="stew"] #still{background-image:url(/assets/img/still-guildstew-w.webp)}@media(max-aspect-ratio:1/1){[data-world="stew"] #still{background-image:url(/assets/img/still-guildstew-p.webp)}}
+[data-world="rain"] #still{background-image:url(/assets/img/still-crimson-w.webp)}@media(max-aspect-ratio:1/1){[data-world="rain"] #still{background-image:url(/assets/img/still-crimson-p.webp)}}

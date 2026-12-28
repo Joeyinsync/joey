@@ -100,12 +100,16 @@
 
   /* ── people: drawn, not stamped. Eight figures, mirrored at random, each a real outline, light only on the edge it falls on ── */
   var PH = innerWidth < 900 ? 512 : 1024, PW = PH / 2, NP = 8, SC = PH / 512;
-  function people() {
+  /* one figure at a time, with a pause for the page in between */
+  var folk = null, waiting = [];
+  function people(done) {
+    if (folk) return done(folk);
+    if (waiting.push(done) > 1) return;
     var cv = document.createElement('canvas'); cv.width = PW * 4; cv.height = PH * 2; var C = cv.getContext('2d'), k, U = PH * .93;
     function smooth(c, a) { var n = a.length, i, p0, p1, p2, p3; c.moveTo(a[0][0], a[0][1]); for (i = 0; i < n; i++) { p0 = a[(i - 1 + n) % n]; p1 = a[i]; p2 = a[(i + 1) % n]; p3 = a[(i + 2) % n]; var s = p1[2] ? 0 : .167, e = p2[2] ? 0 : .167; c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * s, p1[1] + (p2[1] - p0[1]) * s, p2[0] - (p3[0] - p1[0]) * e, p2[1] - (p3[1] - p1[1]) * e, p2[0], p2[1]); } }
     /*          wide  hair  coat  pack arm(l,r)  lean amber */
     var T = [[1.00, 'short', 0, 0, 0, 0, 0, 0], [.90, 'long', 0, 0, 1, 0, .010, 0], [1.10, 'cap', 0, 1, 0, 0, 0, 0], [.94, 'hood', 1, 0, 2, 2, 0, 0], [1.02, 'short', 1, 0, 0, 1, -.008, 1], [.88, 'bun', 0, 1, 0, 0, .006, 0], [1.12, 'curly', 0, 0, 2, 0, 0, 0], [.92, 'tail', 1, 0, 0, 0, 0, 0]];
-    T.forEach(function (o, n) {
+    function one(o, n) {
       var L = document.createElement('canvas'); L.width = PW; L.height = PH; var c = L.getContext('2d'), w = o[0], lean = o[6];
       function X(x) { return PW / 2 + x * U; } function Y(y) { return PH - 10 - y * U; }
       function P(a) { return a.map(function (p) { return [X(p[0] + lean * p[1]), Y(p[1]), p[2]]; }); }
@@ -147,8 +151,8 @@
       function rim(dx, dy, col, al) { var r = document.createElement('canvas'); r.width = PW; r.height = PH; var x = r.getContext('2d'); x.drawImage(mask, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(mask, dx * SC, dy * SC); x.globalCompositeOperation = 'source-in'; var g2 = x.createLinearGradient(0, Y(1), 0, Y(.05)); g2.addColorStop(0, col); g2.addColorStop(.22, col); g2.addColorStop(.62, 'rgba(110,190,205,.22)'); g2.addColorStop(1, 'rgba(110,190,205,0)'); x.fillStyle = g2; x.fillRect(0, 0, PW, PH); c.globalAlpha = al; c.drawImage(r, 0, 0); c.globalAlpha = 1; }
       var A = o[7] ? '#ffcf74' : '#b9f6ff'; rim(3, 7, A, .20); rim(-3, 7, A, .20); rim(1.1, 2.4, A, .72); rim(-1.1, 2.4, A, .72);
       C.drawImage(L, (n % 4) * PW, Math.floor(n / 4) * PH);
-    });
-    return cv;
+    }
+    var at = 0; (function step() { one(T[at], at); if (++at < T.length) return setTimeout(step, 30); folk = cv; waiting.forEach(function (f) { f(cv); }); waiting = []; })();
   }
 
   /* what is painted on the door, and the signs that hang over each part of the hallway */
@@ -167,7 +171,7 @@
 
   window.__scene = window.__scene || {};
   window.__scene.site = {
-    q: .1, bg: 'uniform float u_d;void main(){gl_FragColor=vec4(0.,0.,0.,1.);}',
+    q: .1, bg: 'uniform float u_d;void main(){gl_FragColor=vec4(0.,0.,0.,1.);}', sky: function () { return false; },   /* the hallway covers the whole screen */
     measure: function (S) {
       var vh = innerHeight; function top(s) { var e = document.querySelector(s); return e ? (e.getBoundingClientRect().top + scrollY) / vh : null; }
       var g = document.querySelector('[data-gate]'), y0 = g ? top('[data-gate]') : 1; S.py = y0; S.pl = Math.max(.6, g ? g.offsetHeight / vh - 1 : 1);
@@ -182,10 +186,11 @@
         'precision highp float;varying vec3 v_t;varying float v_z;uniform sampler2D u_x;uniform vec2 u_res,u_off;uniform float u_k,u_dt;float ss(float a,float b,float x){return smoothstep(a,b,x);}\n' + DOOR +
         '\nvoid main(){vec4 t=texture2D(u_x,v_t.xy);if(u_dz>.03&&v_z>u_dz){vec2 P=((gl_FragCoord.xy-.5*u_res)/u_res.y-u_off)*u_dz;if(leaf(P).x>0.||octa(P)>.875)discard;}' +
         'float fo=1.-exp(-max(v_z-.42,0.)*.34);vec3 c=mix(t.rgb*1.15,vec3(.050,.135,.156)*t.a,fo*.86);float a=v_t.z;gl_FragColor=vec4(c*u_k,t.a)*a;}');
-      if (!H || !Q) return null;
       function tex(cv, flip) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, !!flip); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); var pot = !(cv.width & (cv.width - 1)) && !(cv.height & (cv.height - 1)); if (pot) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, pot ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; }
-      var td = tex(paint(), 1), ts = tex(signs()), tp = tex(people());
+      var td = tex(paint(), 1), ts = tex(signs()), tp = null;
+      /* the people come a moment after the hallway, they stand far down it */
+      setTimeout(function () { people(function (cv) { if (!gl.isContextLost()) tp = tex(cv); }); }, 200);
       if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 60px "Barlow Condensed"', '202'), document.fonts.load('700 60px "Barlow Condensed"', 'SITE')]).then(function () { if (gl.isContextLost()) return; td = tex(paint(), 1); ts = tex(signs()); }, function () {});
       function r(k) { var x = Math.sin(k * 91.3) * 43758.5453; return x - Math.floor(x); }
       /* fifty in front of the door, a hundred behind it. An aisle stays free: that is where you walk */
@@ -193,7 +198,7 @@
       for (i = 0; i < 100; i++) M.push({ g: 1, t: 1.72 + (i / 100) * 2.62 + r(i + 500) * .06, x: (i % 2 ? 1 : -1) * (.080 + r(i + 600) * .195), h: .140 + r(i + 640) * .021, k: Math.floor(r(i + 700) * NP), w: r(i + 900) * 6 });
       M.sort(function (a, b) { return b.t - a.t; });
       var B = gl.createBuffer(), D = new Float32Array((150 * 2 + 8) * 6 * 7);
-      return function (W, Hh) {
+      function draw(W, Hh) {
         var asp = W / Hh, cam = S.d, dz = S.door - cam, ox = (S.mx - .5) * .10, oy = (S.my - .5) * .05 - .01 - Math.sin(cam * 4.2) * .0022, k = S.in_ * S.dim, n = 0;
         gl.disable(gl.BLEND); gl.useProgram(H.p); A.clearAttr(); A.attr(H, A.quad, [['a', 2]], 2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, td);
         A.f2(H, 'u_res', W, Hh); A.f2(H, 'u_m', S.mx, S.my); A.f1(H, 'u_t', S.t); A.f1(H, 'u_c', cam); A.f1(H, 'u_dz', dz); A.f1(H, 'u_o', S.open); A.f1(H, 'u_k', k); A.f1(H, 'u_end', S.end); A.f1(H, 'u_go', S.door); gl.uniform4f(H.u.u_z, S.zones[0], S.zones[1], S.zones[2], S.zones[3]); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -206,9 +211,11 @@
           var z = S.door + m.t - cam; if (z < .10 || z > 6.5) return; var al = Math.min(1, (z - .10) / .035), h = m.h / z, y = -.1764 / z, wd = h * (PW / PH) / .93, sx = m.x / z + Math.sin(S.t * .8 + m.w) * h * .004, cx = (m.k % 4) / 4, cy = Math.floor(m.k / 4) / 2, c0 = m.w > 3 ? cx : cx + .25, c1 = m.w > 3 ? cx + .25 : cx; h /= .93; y -= h * .018;
           if (Math.abs(sx) - wd > asp * .5 + .1) return;
           quad(sx - wd / 2, y + h * .036 - h * .62, sx + wd / 2, y + h * .036, z, c0, cy + .19, c1, cy + .5, al * .07); quad(sx - wd / 2, y + h, sx + wd / 2, y, z, c0, cy, c1, cy + .5, al);
-        }); flush(tp);
+        }); if (tp) flush(tp); else n = 0;
         gl.blendFunc(gl.ONE, gl.ONE);
-      };
+      }
+      draw.busy = function () { return !tp; };
+      return draw;
     }
   };
 })();

@@ -1039,7 +1039,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting) {
+        if (e.isIntersecting && !v.hasAttribute('data-hold')) {   // data-hold: it is there, but behind another slide
           if (v.preload === 'none') v.preload = 'auto';
           var pr = v.play();
           if (pr && pr.catch) pr.catch(function () {});   // autoplay refusal is fine
@@ -1087,7 +1087,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20261228-v10';
+      sc.src = '/assets/search-index.js?v=20261228-v11';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);

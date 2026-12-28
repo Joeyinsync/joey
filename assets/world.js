@@ -126,7 +126,7 @@
   if (kind === 'site') q = small ? .6 : .85;
   if (SC && SC.q) q = SC.q;
   var res = 1;
-  var S = { t: 0, y: 0, v: 0, p: 0, end: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1], maxY: 1, dim: 0, form: 0 };
+  var S = { t: 14, y: 0, v: 0, p: 0, end: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1], maxY: 1, dim: 0, form: 0 };
   var want = { y: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1] };
   var last = 0, slow = 0, frames = 0, prog, blit, fbo, ftex, extra = [], drawn = 0, ac, ac2, endEl = null, atlas = null;
 
@@ -134,19 +134,23 @@
     var v = getComputedStyle(body).getPropertyValue(name).trim().split(/[ ,]+/).map(Number);
     return v.length >= 3 && !v.some(isNaN) ? v.slice(0, 3).map(function (x) { return x / 255; }) : fb;
   }
+  /* A program is handed to the graphics card and left alone until it says it is done: asking earlier would freeze the page.
+     Browsers that cannot say so get one question per frame instead. */
+  var made = [], par = null, asked = 0;
   function shader(vs, fs) {
-    function mk(type, src) {
-      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { if (window.console && !gl.isContextLost()) console.warn('world', kind, gl.getShaderInfoLog(s)); return null; }
-      return s;
-    }
-    var a = mk(gl.VERTEX_SHADER, vs), b = mk(gl.FRAGMENT_SHADER, fs); if (!a || !b) return null;
-    var p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
-    var o = { p: p, u: {}, a: {} }, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS), i, x;
-    for (i = 0; i < n; i++) { x = gl.getActiveUniform(p, i); o.u[x.name.replace('[0]', '')] = gl.getUniformLocation(p, x.name); }
-    n = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES);
-    for (i = 0; i < n; i++) { x = gl.getActiveAttrib(p, i); o.a[x.name] = gl.getAttribLocation(p, x.name); }
+    function mk(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var g = gl, a = mk(gl.VERTEX_SHADER, vs), b = mk(gl.FRAGMENT_SHADER, fs), p = gl.createProgram(), o = { p: p, u: {}, a: {}, ok: false, bad: false, age: 0 };
+    gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p); made.push(o);
+    o.ready = function () {
+      if (o.ok || o.bad || g !== gl) return o.ok;
+      if (par ? !gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR) : ++o.age < 3 || asked === frames) return false; asked = frames;
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { o.bad = true; if (window.console && !gl.isContextLost()) console.warn('world', kind, gl.getShaderInfoLog(b) || gl.getShaderInfoLog(a) || gl.getProgramInfoLog(p)); return false; }
+      var n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS), i, x;
+      for (i = 0; i < n; i++) { x = gl.getActiveUniform(p, i); o.u[x.name.replace('[0]', '')] = gl.getUniformLocation(p, x.name); }
+      n = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES);
+      for (i = 0; i < n; i++) { x = gl.getActiveAttrib(p, i); o.a[x.name] = gl.getAttribLocation(p, x.name); }
+      return o.ok = true;
+    };
     return o;
   }
   function buf(d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }
@@ -331,7 +335,7 @@
     if (!o || o.im) return; var g = gl, im = o.im = new Image();
     im.onload = function () { if (g !== gl || gl.isContextLost()) return;
       try { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-        var c = document.createElement('canvas'); c.width = c.height = 1; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 1, 1); var d = x.getImageData(0, 0, 1, 1).data, m = Math.max(d[0], d[1], d[2], 1); o.k = [d[0] / m, d[1] / m, d[2] / m, im.naturalWidth / im.naturalHeight]; } catch (e) {}
+        var c = document.createElement('canvas'); c.width = c.height = 1; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 1, 1); var d = x.getImageData(0, 0, 1, 1).data, m = Math.max(d[0], d[1], d[2], 1); o.k = [d[0] / m, d[1] / m, d[2] / m, im.naturalWidth / im.naturalHeight]; } catch (e) {}
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); o.ok = 1; if (calm) kick(); }; im.src = o.src;
   }
   function wallStep(dt) {
@@ -354,24 +358,26 @@
     if (calm) kick();
   }
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5) * res;
-    var cw = cv.clientWidth || innerWidth, ch = cv.clientHeight || innerHeight; W = cv.width = Math.round(cw * dpr); H = cv.height = Math.round(ch * dpr);
+    var cw = cv.clientWidth || innerWidth, ch = cv.clientHeight || innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    /* a scene is drawn at full size, so a big screen gets a ceiling of two million pixels */
+    if (SC) dpr = Math.min(dpr, Math.sqrt(2.1e6 / (cw * ch))); dpr *= res; W = cv.width = Math.round(cw * dpr); H = cv.height = Math.round(ch * dpr);
     fw = Math.max(2, Math.round(W * q)); fh = Math.max(2, Math.round(H * q));
     if (kind === 'wall') { fw = W; fh = H; }
     gl.bindTexture(gl.TEXTURE_2D, ftex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     measure();
   }
+  var needs = [], shown = false, again = false, skyD = null, odd = 0, lite = false, moved = 0;
   function init() {
     cv = document.createElement('canvas'); cv.id = 'world'; cv.setAttribute('aria-hidden', 'true');
-    var old = document.getElementById('world'); if (old) old.replaceWith(cv); else body.insertBefore(cv, body.firstChild);
+    var old = document.getElementById('world'); if (old) old.replaceWith(cv); else { var st = document.getElementById('still'); body.insertBefore(cv, st ? st.nextSibling : body.firstChild); }
     var opt = { alpha: false, antialias: kind === 'stew' || kind === 'rain', depth: false, stencil: false, powerPreference: 'default' };
     gl = cv.getContext('webgl', opt) || cv.getContext('experimental-webgl', opt);
-    if (!gl) { cv.remove(); root.classList.add('no-world'); return; }
+    if (!gl) return drop();
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); alive = false; cancelAnimationFrame(raf); raf = 0; setTimeout(function () { if (!alive) init(); }, 700); });
     ac = rgb('--field-rgb', [.133, .784, 1]); ac2 = rgb('--field2-rgb', [.706, .302, 1]); used = [];
+    par = gl.getExtension('KHR_parallel_shader_compile'); made = [];
     prog = shader('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', LIB + '\n' + (SC && SC.bg || BG[kind]));
     blit = shader('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', BLIT);
-    if (!prog || !blit) { cv.remove(); root.classList.add('no-world'); return; }
     prog.quad = buf(new Float32Array([-1, -1, 3, -1, -1, 3]));
     ftex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, ftex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -384,12 +390,20 @@
     if (kind === 'stew') extra.push(honey(), dice());
     if (kind === 'rain') { atlas = glyphs(); extra.push(globe()); }
     if (kind === 'wall') wallInit();
-    alive = true; drawn = 0; root.classList.add('has-world'); kick();
+    needs = made; made = []; alive = true; drawn = 0; shown = false; again = false; skyD = null; kick();
   }
+  function drop() { alive = false; cv.remove(); root.classList.add('no-world'); }
   function kick() { if (!raf && alive && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
 
   function frame(now) {
     raf = 0; if (!alive) return;
+    if (!shown) {
+      frames++; for (var j = 0, wait = 0; j < needs.length; j++) { if (!needs[j].ready()) wait = 1; if (needs[j].bad) return drop(); }
+      if (wait) { raf = requestAnimationFrame(frame); return; }
+    }
+    /* sixty pictures a second are plenty, also on a 144 Hz screen */
+    if (shown && !calm && last && now - last < 12) { raf = requestAnimationFrame(frame); return; }
+    if (again) { again = false; size(); }
     var dt = last ? Math.min(.05, (now - last) / 1000) : .016, gap = last ? now - last : 16; last = now; frames++; S.dt = dt;
     if (!calm) S.t += dt; else S.t = 14;
     var e = 1 - Math.pow(.0009, dt), vh = innerHeight;
@@ -404,10 +418,11 @@
     (S.litY || []).forEach(function (r) { var m = S.y * vh + vh * .5; if (m > r[0] && m < r[1] && (W > H || kind === 'site')) lit = 1; });
     dm = Math.min(1, Math.max(dm, lit, lo + (1 - lo) * S.end)); S.dim = calm || !S.dim ? dm : S.dim + (dm - S.dim) * .07;
     S.ta += (want.ta - S.ta) * .06; for (var i = 0; i < 3; i++) S.tint[i] += (want.tint[i] - S.tint[i]) * .06;
-    drawn += calm ? 1 : dt; S.in_ = calm ? 1 : Math.min(1, drawn / 1.1); S.in_ = S.in_ * (2 - S.in_);
+    drawn += calm ? 1 : dt; S.in_ = 1;   /* the canvas itself fades in over the still picture, core.css */
 
     if (SC && SC.depth) S.d = SC.depth(S);
-    gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh);
+    var sky = !SC || !SC.sky || SC.sky(S), fresh = sky && (!SC || S.d !== skyD || (odd ^= 1)); skyD = S.d;   /* a sky that stands still moves slowly: every other frame is enough */
+    gl.disable(gl.BLEND); if (fresh) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh);
     if (kind === 'wall') wallStep(dt);
     gl.useProgram(prog.p); clearAttr(); attr(prog, prog.quad, [['a', 2]], 2);
     f2(prog, 'u_res', fw, fh); f2(prog, 'u_m', S.mx, S.my); f1(prog, 'u_t', S.t); f1(prog, 'u_y', S.y); f1(prog, 'u_v', S.v); f1(prog, 'u_p', S.p); f1(prog, 'u_in', S.in_); f1(prog, 'u_end', S.end); f1(prog, 'u_soft', soft);
@@ -420,26 +435,36 @@
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex); gl.uniform1i(prog.u.u_a, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tex); gl.uniform1i(prog.u.u_b, 1); gl.activeTexture(gl.TEXTURE0);
       f1(prog, 'u_mix', wall.mix); f1(prog, 'u_dim', wall.dim); gl.uniform4fv(prog.u.u_ka, A.k); gl.uniform4fv(prog.u.u_kb, B.k);
     }
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
-    gl.useProgram(blit.p); clearAttr(); attr(blit, prog.quad, [['a', 2]], 2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ftex); f2(blit, 'u_res', W, H); f1(blit, 'u_t', S.t % 7); f1(blit, 'u_glow', S.dim); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (sky) { gl.useProgram(blit.p); clearAttr(); attr(blit, prog.quad, [['a', 2]], 2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ftex); f2(blit, 'u_res', W, H); f1(blit, 'u_t', S.t % 7); f1(blit, 'u_glow', S.dim); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     if (extra.length) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); extra.forEach(function (d) { d(W, H); }); }
 
-    /* slow machine: fewer pixels, never fewer ideas */
-    if (!calm && gap > 27 && gap < 200) slow++; else if (slow > 0) slow -= .5;
-    if (slow > 45) root.classList.add('slow');
-    if (slow > 45 && (q > .36 || SC && res > .5)) { slow = 0; q = Math.max(.36, q * .78); if (SC) res = Math.max(.5, res * .82); if (kind !== 'wall') size(); }
-    if (!calm) raf = requestAnimationFrame(frame);
+    if (!shown) { shown = true; cv.className = 'on'; root.classList.add('has-world'); last = 0; }
+
+    /* slow machine: fewer pixels, never fewer ideas. The slower it is, the sooner this happens */
+    if (!calm && drawn > .4) { if (gap > 27 && gap < 2500) slow += gap > 110 ? 8 : gap > 55 ? 3 : 1; else if (slow > 0) slow -= .5; }
+    if (slow > 45) {
+      slow = 0; root.classList.add('slow');
+      if (q > .36 || SC && res > .45) { q = Math.max(.36, q * .78); if (SC) res = Math.max(.45, res * (gap > 110 ? .62 : .82)); if (kind !== 'wall') again = true; }
+      else lite = true;
+    }
+    /* still slow at the smallest size: while nobody scrolls, eight pictures a second, so the page itself stays quick */
+    if (calm) { if (extra.some(function (d) { return d.busy && d.busy(); })) raf = requestAnimationFrame(frame); }
+    else if (lite && now - moved > 400) setTimeout(function () { if (!raf && alive && !document.hidden) raf = requestAnimationFrame(frame); }, 110);
+    else raf = requestAnimationFrame(frame);
   }
 
-  function onScroll() { want.y = scrollY / innerHeight; if (calm) kick(); }
+  function onScroll() { want.y = scrollY / innerHeight; moved = performance.now(); if (calm || lite && !raf) kick(); }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; want.mx = e.clientX / innerWidth; want.my = 1 - e.clientY / innerHeight; }, { passive: true });
   var rw = innerWidth; addEventListener('resize', function () { if (!alive) return; if (small && innerWidth === rw) return measure(); rw = innerWidth; size(); onScroll(); }, { passive: true });
   document.addEventListener('visibilitychange', kick); addEventListener('pageshow', function () { if (gl && gl.isContextLost && gl.isContextLost()) { alive = false; init(); } else kick(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { if (alive) measure(); }).observe(body);
   want.y = scrollY / innerHeight;
-  if (document.fonts && document.fonts.load && kind === 'stew') document.fonts.load('52px Knewave').then(init, init); else init();
+  /* words first: the world is built after the page has been painted */
+  function soon() { if ('requestIdleCallback' in window) requestIdleCallback(init, { timeout: 300 }); else setTimeout(init, 80); }
+  if (document.fonts && document.fonts.load && kind === 'stew') document.fonts.load('52px Knewave').then(soon, soon); else soon();
 
   window.__world = { tint: function (c, a) { if (c) want.tint = c; want.ta = a; }, state: S };
 })();

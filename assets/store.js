@@ -42,6 +42,8 @@
         var o = ((i - at) % n + n) % n; if (o > n / 2) o -= n;
         var on = o === 0; s.classList.toggle('on', on);
         if (on) s.removeAttribute('data-wall-off'); else s.setAttribute('data-wall-off', '');
+        /* only the slide in front plays, and only that one is downloaded */
+        var v = $('video', s); if (v && !d && v.hasAttribute('data-hold') === on) { v.toggleAttribute('data-hold', !on); if (!on) v.pause(); else if (seen && !calm) { v.preload = 'auto'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
         if (wide.matches) {
           s.inert = !on; var p = o + (d || 0), a = Math.abs(p), g = p < 0 ? -1 : 1;
           var k = Math.min(1, a), x = g * (k * 66 + Math.max(0, a - 1) * 26), z = -(k * 420 + Math.max(0, a - 1) * 320), r = -g * k * 38;
