@@ -90,12 +90,12 @@
     '  float rib=in_(min(f,1.-f)-.030,eL*.8);col=mix(col,vec3(.020,.036,.042)+lc*.045*L,rib*.92);col+=lc*in_(abs(min(f,1.-f)-.030)-.0016,eL*.5)*.16;',
     /* what the light through the opening door does to the floor and walls in front of it */
     '  if(dz>.03&&z<dz){float sh=exp(-(dz-z)*1.7)*ss(.0,.35,u_o);col+=vec3(.50,.94,1.)*sh*(fr*.34*exp(-abs(wall)*2.2/(.25+u_o))+sd*.05+ce*.04);}',
-    '  float fo=1.-exp(-max(z-.42,0.)*.25);col=mix(col*1.28,vec3(.045,.125,.145),fo);col+=vec3(.30,.78,.88)*exp(-m*5.)*(.34+u_end*.5)*(dz>.03?u_o:1.);',
+    '  float fo=1.-exp(-max(z-.42,0.)*.25);col=mix(col*1.28,vec3(.045,.125,.145),fo);col+=vec3(.30,.78,.88)*exp(-m*5.)*(.34+u_end*.2)*(dz>.03?u_o:1.);',
     ' }',
     /* light pours through the gap and hangs in the air */
     ' if(dz>.03&&u_o>.001){vec2 P=q*dz;float g=u_o*.345;float d=max(abs(P.x)-g,0.);col+=vec3(.46,.92,1.)*exp(-d*13.)*exp(-abs(P.y)*4.)*.34*ss(0.,.25,u_o)*(1.-ss(.55,1.,u_o)*.75)*ss(1.05,.85,octa(P));}',
     ' float hz=fbm(vec2(p.x*2.+u_t*.04,p.y*3.+u_t*.02+u_c*.15));col+=vec3(.045,.115,.132)*hz*.30;',
-    ' col*=1.-ss(.50,1.25,length(p*vec2(.62,1.)))*.45;gl_FragColor=vec4(col*u_k,1.);}'
+    ' col*=1.-ss(.50,1.25,length(p*vec2(.62,1.)))*.45;col*=1.-.86*ss(.15,.85,u_end);gl_FragColor=vec4(col*u_k,1.);}'
   ].join('\n');
 
   /* ── people: drawn, not stamped. Eight figures, mirrored at random, each a real outline, light only on the edge it falls on ── */

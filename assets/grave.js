@@ -175,7 +175,7 @@
   var lan = $('[data-lantern]'), mc, MX, mk0 = '';
   function onMap(sy, bob, wink) {
     if (!lan) return; var r = lan.getBoundingClientRect(); if (r.bottom < -40 || r.top > H + 40) return;
-    if (!mc) { mc = mk(17, 22); mc.className = 'lan-c'; mc.setAttribute('aria-hidden', 'true'); MX = mc.getContext('2d'); lan.insertBefore(mc, $('.lan-t', lan)); }
+    if (!mc) { mc = mk(17, 22); mc.className = 'lan-c'; mc.setAttribute('aria-hidden', 'true'); MX = mc.getContext('2d'); lan.appendChild(mc); }
     mc.style.width = 17 * px + 'px'; var x = Math.round(lamp.x - 9) * px, y = lamp.fy * px - sy - 20 * px - r.top;
     var k = bob + '|' + wink; if (k !== mk0) { mk0 = k; MX.clearRect(0, 0, 17, 22); cat(MX, 0, bob, wink); }
     mc.style.transform = 'translate3d(' + x + 'px,' + Math.round(y) + 'px,0)';

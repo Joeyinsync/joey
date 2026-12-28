@@ -288,3 +288,4 @@ html:not(.js) body{overflow-x:clip}
 .close{isolation:isolate}.close::after{inset:0 24% 40% -20%}
 @media(max-width:900px){.hero-main::before{inset:-24px -24px;background:linear-gradient(180deg,transparent,rgba(5,6,16,.62) 14% 88%,transparent)}.close::after{display:none}}
 @media(max-width:900px){.close::before{background:linear-gradient(transparent,rgba(5,6,16,.9) 10%,rgba(5,6,16,.95))}}
+@media(max-width:900px){.dk[data-ac="crimson"] .dk-t::before{display:none}}

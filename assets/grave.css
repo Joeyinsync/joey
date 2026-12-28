@@ -85,3 +85,4 @@
 .lan .lan-c{position:absolute;left:0;top:0;height:auto;image-rendering:pixelated;pointer-events:none;will-change:transform}
 .lan .lan-k{-webkit-mask-image:radial-gradient(circle at var(--cx,-900px) var(--cy,0),#000 0,rgba(0,0,0,.8) 90px,transparent clamp(140px,16vw,240px));mask-image:radial-gradient(circle at var(--cx,-900px) var(--cy,0),#000 0,rgba(0,0,0,.8) 90px,transparent clamp(140px,16vw,240px))}
 .lan .lan-g{background:radial-gradient(circle at var(--x) var(--y),rgba(255,190,105,.42),rgba(255,150,70,.12) 110px,transparent clamp(160px,18vw,270px)),radial-gradient(circle at var(--cx,-900px) var(--cy,0),rgba(255,190,105,.46),rgba(255,150,70,.12) 100px,transparent clamp(150px,17vw,250px))}
+@media(max-width:900px){.lan .lan-t :is(h2,p){padding-right:58px}}
