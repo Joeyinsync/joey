@@ -1,4 +1,4 @@
-/* Self-hosted open fonts (SIL OFL 1.1; Syncopate: Apache 2.0). */
+/* Self-hosted open fonts (SIL OFL 1.1). */
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:100 900;
   src:url(geist-latin-wght-normal.woff2) format("woff2-variations")}
 @font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:100 900;
@@ -11,10 +11,10 @@
 @font-face{font-family:"Special Gothic Expanded One";font-display:swap;src:url(special-gothic-expanded-one-latin.woff2) format("woff2")}
 @font-face{font-family:"Knewave";font-display:swap;src:url(knewave-latin.woff2) format("woff2")}
 @font-face{font-family:"Fredoka";font-weight:300 700;font-display:swap;src:url(fredoka-latin-wght.woff2) format("woff2-variations")}
-@font-face{font-family:"Michroma";font-display:swap;src:url(michroma-latin.woff2) format("woff2")}
-@font-face{font-family:"Syncopate";font-weight:700;font-display:swap;src:url(syncopate-latin-700.woff2) format("woff2")}
+@font-face{font-family:"Tenor Sans";font-display:swap;src:url(tenor-sans-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600.woff2) format("woff2")}
 @font-face{font-family:"Big Shoulders Stencil";font-weight:100 900;font-display:swap;src:url(big-shoulders-stencil-latin-wght.woff2) format("woff2-variations")}
-@font-face{font-family:"Oxanium";font-weight:200 800;font-display:swap;src:url(oxanium-latin-wght.woff2) format("woff2-variations")}
+@font-face{font-family:"Barlow Condensed";font-weight:700 800;font-display:swap;src:url(barlow-condensed-latin-700.woff2) format("woff2")}
 @font-face{font-family:"Share Tech Mono";font-display:swap;src:url(share-tech-mono-latin.woff2) format("woff2")}
 @font-face{font-family:"Tektur";font-weight:400 900;font-stretch:75% 100%;font-display:swap;src:url(tektur-latin-standard-normal.woff2) format("woff2-variations")}
 @font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(chakra-petch-latin-500.woff2) format("woff2")}

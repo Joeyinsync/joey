@@ -45,28 +45,17 @@
     ' col*=mix(1.,.6,u_soft);col*=1.-ss(.35,1.25,length(p*vec2(.72,1.)))*.55;col=1.-exp(-col*1.25);gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
-  /* ── arctic: curtains of light over an ice sea. The camera sinks under the ice as you read ── */
+  /* ── arctic: curtains of light in a clean night sky ── */
   BG.arctic = [
     'float tri(float x){return abs(fract(x)-.5);}',
     'float curtain(vec2 p,float t){float w=fbm(p*vec2(.55,.35)+vec2(t*.05,0.));float x=p.x+w*2.3+sin(p.y*.8+t*.08)*.5;float f=pow(1.-tri(x*.55)*2.,7.);return f*(.5+.5*vnoise(vec2(x*9.,p.y*.6+t*.3)));}',
-    'vec3 aurora(vec3 rd,float t){vec3 c=vec3(0.);float h=hash(gl_FragCoord.xy+fract(t));for(int i=0;i<20;i++){float k=(float(i)+h)/20.;float z=(.75+k*1.5)/(max(rd.y,.0)+.13);vec2 p=vec2(rd.x*z*.72+u_y*.05,z*.55);',
-    ' float a=curtain(p,t);vec3 lo=vec3(.05,.95,.72),mi=vec3(.12,.62,.95),hi=vec3(.42,.26,.95);vec3 cc=mix(mix(lo,mi,ss(.1,.55,k)),hi,ss(.5,1.,k));c+=cc*a*pow(1.-k,1.5)*exp(-z*.14);}return c*.30;}',
-    'float ridge(float x,float s,float a){return fbm(vec2(x*s,s*3.7))*a+vnoise(vec2(x*s*5.,s))*a*.12;}',
-    'void main(){vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;p.x+=(u_m.x-.5)*.06;float dive=ss(.0,1.15,u_y),up=u_end;',
-    ' float hz=mix(-.26,.62,dive);hz=mix(hz,-.22,up);float y=p.y-hz;vec3 col;float t=u_t;',
-    ' if(y>0.){vec3 rd=normalize(vec3(p.x,y*.95+.02,1.));col=mix(vec3(.004,.030,.050),vec3(.002,.006,.020),ss(0.,.8,y));col+=aurora(rd,t)*(1.15-dive*.35+up*.2);',
-    '  float r1=ridge(p.x+u_y*.03+3.,1.6,.20)-.03,r2=ridge(p.x+u_y*.06+9.,2.4,.13)-.035;',
-    '  if(y<r1){float s=ss(.0,.05,r1-y);col=mix(vec3(.02,.15,.17),vec3(.008,.045,.06),s)*(1.+.8*vnoise(vec2(p.x*30.,y*50.)));}',
-    '  if(y<r2)col=vec3(.004,.020,.028)+vec3(.02,.10,.11)*ss(.012,.0,r2-y);',
-    '  float sx=p.x-.46+u_y*.05;float mast=ss(.0022,.0006,abs(sx))*step(y,.17)+ss(.022,.018,abs(sx))*step(y,.045);col=mix(col,vec3(.004,.012,.018),clamp(mast,0.,1.));',
-    '  float bl=pow(.5+.5*sin(t*1.7),12.);col+=vec3(1.,.30,.22)*exp(-length(vec2(sx,y-.172))*140.)*(.35+bl*1.6);col+=vec3(1.,.82,.5)*exp(-length(vec2(sx+.006,y-.028))*210.)*1.1;',
-    ' }else{float d=-y;float z=.16/(d+.012);vec2 w=vec2(p.x*z*2.2,z*2.);',
-    '  vec3 rf=normalize(vec3(p.x+(vnoise(w*vec2(6.,14.)+t*.05)-.5)*.10,d*.9+.03,1.));col=vec3(.004,.028,.038);col+=aurora(rf,t)*.55*exp(-d*2.1)*(1.-dive*.3);',
-    '  vec2 g=vec2(p.x,p.y+u_y*.55)*2.1;vec2 id=floor(g);float m1=9.,m2=9.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j)),c=id+o;vec2 q=o+.5+.42*sin(vec2(hash(c),hash(c+9.))*6.28)-fract(g)+(vnoise(g*3.)-.5)*.22;float l=length(q);if(l<m1){m2=m1;m1=l;}else if(l<m2)m2=l;}',
-    '  float cr=ss(.055,.0,m2-m1)*(.35+.65*vnoise(g*4.));float deep=ss(.0,.45,d);col+=vec3(.05,.72,.62)*cr*deep*(.32+.30*vnoise(g*1.3+t*.1));col+=vec3(.02,.22,.25)*ss(.5,.0,m2-m1)*deep*.16;',
-    '  float ray=fbm(vec2(p.x*3.+d*.8,t*.06));col+=vec3(.04,.40,.38)*ss(.45,.9,ray)*exp(-d*1.8)*deep*.7;}',
-    ' vec2 sn=p*vec2(1.,1.);float sno=0.;for(int k=0;k<3;k++){float fk=float(k),sc=9.+fk*8.;vec2 q=sn*sc+vec2(t*(.5+fk*.25)+u_v*.4,t*(1.1+fk*.4)+u_y*sc*.35);vec2 i=floor(q),f=fract(q)-.5;float h=hash(i+fk*7.);sno+=ss(.085,.0,length(f-(vec2(h,fract(h*17.))-.5)*.6))*step(.72,h)*(.7-fk*.17);}',
-    ' col+=vec3(.65,.95,.95)*sno*.45;col=1.-exp(-col*1.15);col*=mix(1.,.62,u_soft);gl_FragColor=vec4(col*u_in,1.);}'
+    'vec3 aurora(vec3 rd,float t){vec3 c=vec3(0.);float h=hash(gl_FragCoord.xy+fract(t));for(int i=0;i<26;i++){float k=(float(i)+.5+(h-.5)*.7)/26.;float z=(.75+k*1.5)/(max(rd.y,.0)+.13);vec2 p=vec2(rd.x*z*.72+u_y*.05,z*.55);',
+    ' float a=curtain(p,t);vec3 lo=vec3(.05,.95,.72),mi=vec3(.12,.62,.95),hi=vec3(.42,.26,.95);vec3 cc=mix(mix(lo,mi,ss(.1,.55,k)),hi,ss(.5,1.,k));c+=cc*a*pow(1.-k,1.5)*exp(-z*.14);}return c*.23;}',
+    'void main(){vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;p.x+=(u_m.x-.5)*.05;float t=u_t;',
+    ' float lift=mix(-.44,-.60,ss(0.,1.6,u_y));lift=mix(lift,-.44,u_end);float y=p.y-lift;vec3 rd=normalize(vec3(p.x,y*.95+.02,1.));',
+    ' vec3 col=mix(vec3(.004,.036,.054),vec3(.002,.008,.024),ss(0.,1.,y));col+=aurora(rd,t)*mix(1.,.62,ss(.4,1.6,u_y));col+=vec3(.01,.13,.15)*exp(-max(y,0.)*4.5)*.55;',
+    ' float sno=0.;for(int k=0;k<3;k++){float fk=float(k),sc=10.+fk*8.;vec2 q=p*sc+vec2(t*(.5+fk*.25)+u_v*.4,t*(1.1+fk*.4)+u_y*sc*.35);vec2 i=floor(q),f=fract(q)-.5;float h=hash(i+fk*7.);sno+=ss(.05,.0,length(f-(vec2(h,fract(h*17.))-.5)*.6))*step(.80,h)*(.7-fk*.17);}',
+    ' col+=vec3(.65,.95,.95)*sno*.42;col=1.-exp(-col*1.15);col*=mix(1.,.62,u_soft);gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
   /* ── stew: the inside of a warm orange tavern pot. Steam, embers, broth ── */
@@ -100,21 +89,22 @@
 
   /* ── site: you walk down the facility. Scroll is your legs ── */
   BG.site = [
-    'void main(){vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;vec2 q=p-vec2((u_m.x-.5)*.16,(u_m.y-.5)*.09-.01);q.x+=sin(u_t*.13)*.012;q.y+=sin(u_t*.9+u_y*7.)*.0035;',
-    ' vec2 bx=vec2(.62,.40);vec2 a=abs(q)/bx;float cut=(a.x+a.y)*.62;float m=max(max(a.x,a.y),cut);float z=.42/max(m,.012);float tr=z+u_y*2.3+u_cam*0.;',
-    ' float side=step(a.y,a.x),corner=step(max(a.x,a.y),cut),up=step(0.,q.y);float wall=(side>.5?q.y/bx.y:q.x/bx.x)/m;float f=fract(tr*.5);float cell=floor(tr*.5);',
-    ' float fl=hash1(cell*3.1);float L=fl<.16?.12+.55*step(.5,vnoise(vec2(u_t*9.,cell))):1.;L*=.9+.1*sin(u_t*50.+cell);',
-    ' vec3 steel=vec3(.040,.075,.090)*(.62+.45*vnoise(vec2(tr*7.,wall*9.)))*(.8+.35*vnoise(vec2(tr*40.,wall*3.)));',
-    ' float seam=ss(.035,0.,abs(f-.5)*2.-.0)+ss(.022,.0,abs(fract(wall*2.5+.5)-.5));vec3 col=steel*(1.-seam*.55);',
-    ' vec3 lc=mix(vec3(.45,.90,1.),vec3(1.,.42,.20),step(.94,hash1(cell+20.)));',
-    ' float strip=(1.-side)*up*(1.-corner)*ss(.17,.12,abs(wall))*ss(.33,.27,abs(f-.5));float pool=exp(-abs(f-.5)*3.);',
-    ' col+=lc*strip*L*mix(2.6,.55,step(u_res.x,u_res.y));col+=lc*L*pool*((1.-side)*up*.12+side*ss(-1.,1.,wall*sign(1.))*.13+(1.-side)*(1.-up)*.20*exp(-wall*wall*1.6)+corner*.10);',
-    ' float pipe=corner*ss(.16,.0,abs(fract((a.x-a.y)*3.)-.5))+side*(ss(.05,.0,abs(wall-.52))+ss(.03,.0,abs(wall-.40)));col+=vec3(.10,.17,.19)*pipe*(.4+pool*L);',
-    ' float fr=(1.-side)*(1.-up)*(1.-corner);col+=fr*vec3(.95,.70,.10)*ss(.045,.03,abs(abs(wall)-.66))*step(.5,fract(tr*5.+wall*.8))*.20*(.3+pool*L);col+=fr*lc*L*ss(.2,.0,abs(wall))*pool*.24*vnoise(vec2(wall*26.,tr*2.6));',
-    ' float rib=ss(.07,.03,abs(f-.02))+ss(.07,.03,abs(f-.98));col=mix(col,vec3(.018,.032,.038)+vec3(.30,.55,.62)*ss(.05,.0,abs(abs(f-.5)-.44))*.10*L,rib*.85);',
-    ' float led=side*ss(.05,.0,length(vec2((f-.2)*2.,(wall+.15)*1.)))*step(.45,hash1(cell+41.));col+=vec3(1.,.30,.12)*led*(.4+.6*step(.5,fract(u_t*.7+hash1(cell))))*1.6;',
-    ' col*=exp(-max(z-.42,0.)*.30);col*=1.55;vec3 far=vec3(.10,.30,.36)*(1.+.25*sin(u_t*.7));col+=far*ss(.13,.0,m)*(.7+u_end*2.2);col+=vec3(.30,.75,.85)*exp(-m*5.5)*(.25+u_end*.9);',
-    ' float haze=fbm(vec2(p.x*2.+u_t*.04,p.y*3.+u_t*.02));col+=vec3(.05,.13,.15)*haze*.35*ss(.0,.8,1.-m*.5);',
+    'void main(){vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;vec2 q=p-vec2((u_m.x-.5)*.12,(u_m.y-.5)*.07-.01);q.x+=sin(u_t*.13)*.012;q.y+=sin(u_t*.9+u_y*7.)*.003;',
+    ' vec2 bx=vec2(.74,.42);vec2 a=abs(q)/bx;float cut=(a.x+a.y)*.60;float m=max(max(a.x,a.y),cut);float z=.42/max(m,.012);float tr=z+u_y*1.5;float near=ss(.34,1.25,z);',
+    ' float side=step(a.y,a.x),corner=step(max(a.x,a.y),cut),up=step(0.,q.y);float wall=(side>.5?q.y/bx.y:q.x/bx.x)/m;float f=fract(tr*.5);float cell=floor(tr*.5);float ce=(1.-side)*up*(1.-corner),fr=(1.-side)*(1.-up)*(1.-corner),sd=side*(1.-corner);',
+    ' float fl=hash1(cell*3.1);float L=fl<.13?.2+.6*step(.5,vnoise(vec2(u_t*7.,cell))):1.;',
+    ' vec3 steel=vec3(.034,.066,.080)*(.66+.40*vnoise(vec2(tr*6.,wall*8.)))*(.86+.22*vnoise(vec2(tr*34.,wall*3.)));vec3 lc=vec3(.48,.92,1.);',
+    ' float seam=ss(.03,0.,abs(f-.5)*2.)+ss(.014,.0,abs(fract(wall*1.5+.5)-.5))*.7;vec3 col=steel*(1.-seam*.5);',
+    ' float seg=ss(.42,.36,abs(f-.5)),pool=exp(-abs(f-.5)*2.4);',
+    ' float ln=abs(abs(wall)-.34);col+=lc*L*seg*ce*(ss(.026,.010,ln)*1.5*mix(.22,1.,near)+exp(-ln*8.)*.13);',
+    ' col+=lc*L*pool*(ce*.05+sd*(.035+.085*ss(-.8,.9,wall))+corner*.03);',
+    ' float wet=.35+.9*vnoise(vec2(wall*26.,tr*2.2));col+=fr*lc*L*seg*exp(-ln*4.5)*.17*wet;col+=fr*vec3(1.,.70,.20)*ss(.016,.008,abs(abs(wall)-.80))*.34*(.35+pool*L);',
+    ' float gd=ss(.018,.008,abs(wall+.46));col+=sd*vec3(1.,.70,.20)*gd*.42*(.35+pool*L);',
+    ' float dx=abs(f-.5),dr=sd*ss(.150,.146,dx)*step(wall,.36);col=mix(col,col*.42+vec3(.004,.012,.015),dr);float eg=sd*(ss(.010,.003,abs(dx-.150))*step(wall,.36)+ss(.020,.006,abs(wall-.36))*step(dx,.152));col+=lc*eg*.20*L;',
+    ' float lb=sd*step(dx,.05)*ss(.030,.020,abs(wall-.52));col+=mix(vec3(1.,.70,.20),lc,step(.5,hash1(cell+7.)))*lb*.65*near;',
+    ' float rib=ss(.05,.02,abs(f-.0))+ss(.05,.02,abs(f-1.));col=mix(col,vec3(.012,.024,.029)+lc*.035*L,min(rib,1.)*.8);',
+    ' col*=exp(-max(z-.42,0.)*.24);col*=1.45;vec3 far=vec3(.12,.36,.42);col+=far*ss(.15,.0,m)*(.6+u_end*1.4);col+=vec3(.26,.68,.78)*exp(-m*4.6)*(.20+u_end*.6);',
+    ' float haze=fbm(vec2(p.x*2.+u_t*.04,p.y*3.+u_t*.02+u_y*.2));col+=vec3(.05,.13,.15)*haze*.42*ss(.0,.8,1.-m*.5);',
     ' col*=1.-ss(.55,1.25,length(p*vec2(.62,1.)))*.45;gl_FragColor=vec4(col*u_in,1.);}'
   ].join('\n');
 
@@ -146,6 +136,7 @@
   var cv, gl, raf = 0, alive = false, W = 0, H = 0, dpr = 1, q = small ? .5 : .6, fw = 0, fh = 0;
   if (kind === 'arctic') q = small ? .42 : .5;
   if (kind === 'rain') q = small ? .8 : .9;
+  if (kind === 'site') q = small ? .6 : .85;
   var S = { t: 0, y: 0, v: 0, p: 0, end: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1], maxY: 1, dim: 0, form: 0 };
   var want = { y: 0, mx: .5, my: .6, ta: 0, tint: [.13, .78, 1] };
   var last = 0, slow = 0, frames = 0, prog, blit, fbo, ftex, extra = [], drawn = 0, ac, ac2, endEl = null, atlas = null;

@@ -27,10 +27,11 @@
     var V = [9, 42, 1289, 281, 774, 1021, 683, 1201, 1210, 1910, 935, 1544, 1888, 2508], n = V.length, p = calm ? 1 : 0, now = $('[data-days-now]', box), lab = $('[data-days-lab]', box), li = $$('.days li', box), g = new Array(n).fill(calm ? 1 : 0);
     var rnd = []; for (var i = 0; i < n * 16; i++) rnd.push((Math.sin(i * 91.7) * 43758.5453) % 1);
     stage($('canvas', box), function (c, W, H, t) {
-      var small = W < 900, L = small ? 18 : W * .05, base = H * (small ? .77 : .79), max = H * (small ? .40 : .50), cw = (W - L * 2) / n;
+      var small = W < 900, L = small ? 18 : W * .05, base = H * (small ? .77 : .76), max = H * (small ? .40 : .47), cw = (W - L * 2) / n;
       /* ice horizon */
-      var hz = c.createLinearGradient(0, base - 2, 0, H); hz.addColorStop(0, 'rgba(10,60,66,.55)'); hz.addColorStop(.25, 'rgba(3,24,30,.78)'); hz.addColorStop(1, 'rgba(2,12,17,.94)'); c.fillStyle = hz; c.fillRect(0, base, W, H - base);
+      var hz = c.createLinearGradient(0, base - 2, 0, H); hz.addColorStop(0, 'rgba(10,60,66,.55)'); hz.addColorStop(.25, 'rgba(3,24,30,.78)'); hz.addColorStop(.62, 'rgba(2,14,19,.5)'); hz.addColorStop(1, 'rgba(2,12,17,0)'); c.fillStyle = hz; c.fillRect(0, base, W, H - base);
       c.globalCompositeOperation = 'lighter';
+      for (var w = 0; w < n; w++) { var wh = Math.max(7, V[w] / 2508 * max), wx = L + cw * (w + .5), ww = cw * .8, wg = c.createLinearGradient(0, base - wh, 0, base); wg.addColorStop(0, 'rgba(120,200,255,0)'); wg.addColorStop(1, 'rgba(90,230,225,.17)'); c.fillStyle = wg; c.fillRect(wx - ww / 2, base - wh, ww, wh); }
       for (var i = 0; i < n; i++) {
         var want = ease(p * (n + 1.4) - i); g[i] += (want - g[i]) * .12; if (g[i] < .004) continue;
         var h = Math.max(7, V[i] / 2508 * max) * g[i], x = L + cw * (i + .5), rays = small ? 5 : 13, sp = cw * (small ? .74 : .80) / rays, f = i / (n - 1), col = [Math.round(22 + f * 60), Math.round(236 - f * 40), Math.round(192 + f * 58)];
@@ -44,10 +45,11 @@
         }
         var gl = c.createRadialGradient(x, base, 0, x, base, cw * 1.3); gl.addColorStop(0, 'rgba(120,255,232,' + .42 * g[i] + ')'); gl.addColorStop(1, 'rgba(22,224,192,0)'); c.fillStyle = gl; c.fillRect(x - cw * 1.3, base - cw * 1.3, cw * 2.6, cw * 2.6);
       }
-      c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(200,255,246,.7)'; c.fillRect(L * .4, base - .5, W - L * .8, 1);
+      c.globalCompositeOperation = 'source-over'; var ln = c.createLinearGradient(0, 0, W, 0); ln.addColorStop(0, 'rgba(200,255,246,0)'); ln.addColorStop(.08, 'rgba(200,255,246,.7)'); ln.addColorStop(.92, 'rgba(200,255,246,.7)'); ln.addColorStop(1, 'rgba(200,255,246,0)'); c.fillStyle = ln; c.fillRect(0, base - .5, W, 1);
+      c.globalCompositeOperation = 'destination-out'; var end = c.createLinearGradient(0, H * .86, 0, H); end.addColorStop(0, 'rgba(0,0,0,0)'); end.addColorStop(1, '#000'); c.fillStyle = end; c.fillRect(0, H * .86, W, H * .14); c.globalCompositeOperation = 'source-over';
     });
     function upd(v) { p = v; var k = clamp(Math.floor(v * (n + .9)), 0, n - 1); li.forEach(function (e, i) { e.classList.toggle('on', v * (n + 1.4) - i > .35); }); now.textContent = V[k].toLocaleString('en-US'); lab.textContent = 'messages on day ' + (k + 1); }
-    if (calm) upd(1); else play(box, function (v) { upd(clamp(v * 1.12, 0, 1)); });
+    if (calm) upd(1); else play(box, function (v) { upd(clamp(.10 + v * 1.04, 0, 1)); });
   })();
 
   /* ── Crimson ── */
@@ -86,9 +88,31 @@
   /* ── Site-202 ── */
   (function gate() {
     var box = $('[data-gate]'); if (!box) return;
+    var P = calm ? 1 : 0, crowd = [], msg = [], i;
+    function r(k) { var x = Math.sin(k * 91.3) * 43758.5453; return x - Math.floor(x); }
+    for (var row = 0, left = 100; left > 0; row++) { var m = Math.min(left, 6 + row * 2); for (i = 0; i < m; i++) crowd.push({ z: 1.35 + row * .62 + r(crowd.length) * .2, x: ((i + .5) / m - .5) * 2.5 * (1 + r(crowd.length + 300) * .06), s: .88 + r(crowd.length + 60) * .2, w: r(crowd.length + 200) }); left -= m; }
+    crowd.sort(function (a, b) { return b.z - a.z; });
+    for (i = 0; i < 260; i++) msg.push({ a: r(i) * 6.283, d: .5 + r(i + 400) * .7, o: r(i + 800), v: .16 + r(i + 900) * .3, w: r(i + 50) > .72 });
+    stage($('canvas', box), function (c, W, H, t) {
+      if (P < .33 && !calm) return;
+      var cx = W / 2, cy = H * .49, U = H * .62, fl = soft((P - .44) / .08) * (1 - soft((P - .80) / .08)), k = calm ? 1 : soft((P - .50) / .38);
+      if (fl > .01) { c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+        msg.forEach(function (m) { var q = (m.o + t * m.v) % 1, z = 3.6 - q * 3.3, z2 = z + .16, x = Math.cos(m.a) * m.d, y = Math.sin(m.a) * m.d * .62, al = fl * Math.sin(q * 3.14) * .75; c.strokeStyle = (m.w ? 'rgba(255,196,64,' : 'rgba(140,238,250,') + al + ')'; c.lineWidth = Math.min(5, 2.1 / z); c.beginPath(); c.moveTo(cx + x * U / z, cy + y * U / z); c.lineTo(cx + x * U / z2, cy + y * U / z2); c.stroke(); });
+        c.globalCompositeOperation = 'source-over'; }
+      crowd.forEach(function (m, i) {
+        var n = (crowd.length - 1 - i) / crowd.length, a = clamp((k - (1 - n) * .8) / .2, 0, 1); if (a <= 0) return;
+        var s = U / m.z, x = cx + m.x * s * .52, y = cy + s * .66, h = s * .44 * m.s, b = h * .30, sway = Math.sin(t * .9 + m.w * 20) * h * .012, far = clamp((m.z - 1.3) / 5, 0, 1);
+        c.globalAlpha = a; c.save(); c.translate(x + sway, y);
+        var g = c.createLinearGradient(0, -h * 1.1, 0, 0); g.addColorStop(0, 'rgb(' + [8 + far * 26, 24 + far * 50, 30 + far * 58].map(Math.round) + ')'); g.addColorStop(1, 'rgb(3,10,13)'); c.fillStyle = g;
+        c.strokeStyle = m.w > .8 ? 'rgba(255,196,64,.85)' : 'rgba(150,240,250,.62)'; c.lineWidth = Math.max(.8, h * .014);
+        c.beginPath(); c.moveTo(-b, 0); c.lineTo(-b * 1.04, -h * .56); c.bezierCurveTo(-b * 1.0, -h * .74, -b * .42, -h * .73, -b * .3, -h * .78); c.lineTo(b * .3, -h * .78); c.bezierCurveTo(b * .42, -h * .73, b * 1.0, -h * .74, b * 1.04, -h * .56); c.lineTo(b, 0); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(0, -h * .89, h * .092, h * .115, 0, 0, 7); c.fill(); c.stroke(); c.restore(); c.globalAlpha = 1;
+      });
+      if (k > 0) { var gr = c.createLinearGradient(0, H * .7, 0, H); gr.addColorStop(0, 'rgba(4,14,18,0)'); gr.addColorStop(1, 'rgba(4,14,18,.9)'); c.fillStyle = gr; c.fillRect(0, H * .7, W, H * .3); }
+    });
     var g = $('.gate', box), t = $$('.gate-t>div', box), li = $$('.camp7 li', box), num = $('[data-gate-n]', box), at = [[.0, .16], [.16, .34], [.34, .46], [.46, .82], [.82, 2]], lit = [.02, .08, .16, .36, .48, .82];
     function upd(v) {
-      var o = soft((v - .34) / .16); g.style.setProperty('--o', o.toFixed(4)); g.style.setProperty('--p', v.toFixed(3));
+      P = v; var o = soft((v - .34) / .16); g.style.setProperty('--o', o.toFixed(4)); g.style.setProperty('--p', v.toFixed(3));
       t.forEach(function (e, i) { e.classList.toggle('on', v >= at[i][0] && v < at[i][1]); }); li.forEach(function (e, i) { e.classList.toggle('on', v >= lit[i]); });
       var k = ease((v - .47) / .24); num.textContent = k >= 1 ? '4,000+' : Math.round(k * 4000).toLocaleString('en-US');
     }
