@@ -1,0 +1,51 @@
+/* 404: a night hill, a stone with the address on it, and the cat who keeps the place. Brand colours: violet to cyan. */
+.lost{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:linear-gradient(#05040f 0,#0b0926 46%,#1a1350 78%,#0b0a22 78%)}
+.lost>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.lost-g{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,72px);padding-top:calc(var(--nav-h) + 28px)}
+.lost-t{align-self:center;padding-bottom:clamp(40px,9vh,110px)}
+.lost h1{font:var(--fw-h) clamp(56px,7.9vw,118px)/.92 var(--f-h);white-space:nowrap;letter-spacing:-.035em;color:#fff}
+.lost h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lost-p{margin-top:22px;font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:#dfe3f5;max-width:44ch;text-wrap:balance}
+.lost-p b{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.lost h2{margin-top:clamp(24px,3.4vh,40px);font:600 17px/1.3 var(--f-d);letter-spacing:-.01em;color:#b9c3e6}
+.lost-l{margin-top:12px;display:grid;gap:8px;max-width:600px}
+.lost-l a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 22px;column-gap:16px;align-items:center;min-height:68px;padding:12px 20px;border-radius:16px;border:1px solid transparent;
+  background:linear-gradient(#0d0b26,#0d0b26) padding-box,linear-gradient(100deg,rgba(180,77,255,.55),rgba(34,200,255,.55)) border-box;transition:transform 260ms var(--e-out),background 200ms}
+.lost-l b{font:600 19px/1.25 var(--f-d);letter-spacing:-.015em;color:#fff}
+.lost-l span{grid-column:1;font-size:16px;line-height:1.35;color:#c3cbea}
+.lost-l svg{grid-column:2;grid-row:1/3;width:22px;height:22px;fill:none;stroke:#7ad9ff;stroke-width:2;transition:transform 260ms var(--e-out)}
+.lost-l a:hover,.lost-l a:focus-visible{background:linear-gradient(#17133d,#17133d) padding-box,var(--grad) border-box}
+.lost-l a:hover svg{transform:translateX(5px)}
+.lost-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.lost-b .btn{min-height:52px;font-size:16px}
+.lost-b .btn:not(.pri){background:#0d0b26}
+.lost-s{align-self:end;justify-self:center;height:calc(22svh + clamp(260px,40svh,372px));display:block}
+.stone{position:relative;display:grid;align-content:center;justify-items:center;gap:6px;width:clamp(240px,23vw,320px);height:clamp(260px,40svh,372px);padding:34px 26px 18px;text-align:center;cursor:pointer;border-radius:140px 140px 8px 8px}
+.lost:not(:has(canvas)) .stone{background:#2b2f6b}
+.stone:focus-visible{outline:3px solid #7ad9ff;outline-offset:6px}
+.st-r{font:400 clamp(46px,3.9vw,62px)/1 "Jacquard 24",serif;color:#c9d3ff}
+.st-u{font:400 clamp(28px,2.3vw,36px)/1.02 "Jersey 15",monospace;color:#fff;overflow-wrap:anywhere;max-width:100%}
+.st-y{font:400 23px/1.1 "Jersey 15",monospace;color:#a9b6f2}
+.lost-c{position:absolute;right:0;bottom:clamp(14px,3.4svh,34px);width:44%;margin:0;padding-inline:16px;text-align:center;font-size:17px;line-height:1.4;color:#eaf0ff;min-height:24px}
+@media(max-width:1039px){
+  .lost-g{grid-template-columns:minmax(0,1fr);min-height:0;gap:0;padding-top:calc(var(--nav-h) + 74px)}
+  .lost-s{order:-1;height:auto;padding-bottom:58px}
+  .stone{width:190px;height:204px;padding:22px 18px 10px}
+  .st-r{font-size:40px}.st-u{font-size:26px}.st-y{font-size:20px}
+  .lost-t{padding:22px 0 54px}
+  .lost-c{position:absolute;top:calc(var(--nav-h) + 74px + 204px + 26px);bottom:auto;width:100%;font-size:16px}
+  .lost h1{font-size:clamp(50px,15.6vw,92px)}
+  .lost-b .btn{flex:1 1 auto;justify-content:center}
+}
+/* a phone on its side: words and stone next to each other */
+@media(max-width:1039px) and (orientation:landscape) and (max-height:520px){
+  .lost-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px}
+  .lost-s{order:0;align-self:start}
+  .lost-t{align-self:start;margin-top:-62px;padding-top:0}
+  .lost h1{font-size:52px}.lost-p{margin-top:14px}.lost h2{margin-top:18px}
+  .lost-c{width:46%}
+}
+html:not(.js) .lost [data-search]{display:none}
+@media(prefers-reduced-motion:reduce){.lost-l a,.lost-l svg{transition:none}}
+/* the shared footer fades up over the page; here the ground fades down into it instead */
+footer::before{display:none}

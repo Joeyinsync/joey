@@ -1,47 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lost>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Page not found — Joey</title>
 <meta name="theme-color" content="#04060a">
+<style>html{background:#05040f}html.going body{visibility:hidden}html.going::after{content:"Taking you to the right page";position:fixed;inset:0;display:grid;place-items:center;color:#eef2f8;font:600 20px/1.4 system-ui,sans-serif;opacity:0;animation:tk 1ms 600ms forwards}@keyframes tk{to{opacity:1}}</style>
+<script src="/assets/lost.js?v=20261228-v14"></script>
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/special-gothic-expanded-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261228-v13">
 <link rel="stylesheet" href="/assets/core.css?v=20261228-v13">
-<style>
-  body{min-height:100svh;overflow-x:hidden;background:#05040f}
-  body::before,body::after{content:"";position:fixed;z-index:-1;inset:-30%;background:radial-gradient(40% 26% at 30% 60%,rgba(168,85,247,.55),transparent 70%),radial-gradient(38% 22% at 72% 38%,rgba(53,195,243,.45),transparent 70%);filter:blur(30px);animation:drift 16s ease-in-out infinite alternate}
-  body::after{inset:0;filter:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);animation:none}
-  @keyframes drift{to{transform:rotate(14deg) scale(1.16)}}
-  .lost{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;padding-block:60px}
-  .lost .brand{display:flex;align-items:center;gap:12px;font:600 16px/1 var(--f-d)}
-  .lost h1{font:var(--fw-h) clamp(54px,9.6vw,150px)/.9 var(--f-h);letter-spacing:-.035em;margin-top:40px}
-  .lost h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lost p{color:#dfe3f2;font-size:clamp(19px,1.5vw,23px);line-height:1.5;max-width:34ch;margin-top:26px}
-  .lost .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-  .lost .cat7{width:100%;height:auto;animation:sig 5s steps(1) infinite}
-  @keyframes sig{0%,88%,94%,100%{transform:none;opacity:1}90%{transform:translateX(-14px) skewX(-6deg);opacity:.5}92%{transform:translateX(9px);opacity:.8}}
-  @media(max-width:800px){.lost{grid-template-columns:1fr;gap:10px;align-content:center}.lost .cat7{width:60%;order:-1}.lost h1{margin-top:20px}}
-  @media(prefers-reduced-motion:reduce){body::before,.lost .cat7{animation:none}}
-</style>
+<link rel="stylesheet" href="/assets/lost.css?v=20261228-v14">
+<script src="/assets/js-on.js"></script>
 </head>
 <body>
-<main class="wrap lost">
-  <div>
-    <a class="brand" href="/">Joey in Sync</a>
-    <h1>Lost <em>signal.</em></h1>
-    <p>This page doesn't exist. The case studies and everything else are one click away.</p>
-    <div class="row">
-      <a class="btn pri" href="/"><span>Back to the portfolio</span></a>
-      <a class="btn" href="/archive"><span>Browse the archive</span></a>
-      <a class="btn" href="https://calendly.com/joeyinsync" rel="noopener noreferrer"><span>Book a call</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="veil" id="veil" aria-hidden="true"><div class="veil-t" id="veilT"></div></div>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="/" data-to="Joey"><img class="logo" src="/assets/favicon.svg" width="26" height="26" alt=""><span class="mk">JOEY</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#work" data-to="Joey">Work</a>
+    <a href="/guildstew" data-to="Guildstew">Guildstew</a>
+    <a href="/aurora" data-to="Project Aurora">Aurora</a>
+    <a href="/crimson" data-to="Crimson Network">Crimson</a>
+    <a href="/site202" data-to="Site-202">Site-202</a>
+    <a href="/archive" data-to="The Archive">Archive</a>
+    <a href="/#contact" data-to="Joey">Contact</a>
+    <a href="/games/" data-to="Sync Games">Games</a>
+  </nav>
+  <div class="nav-act">
+    <button class="nav-search" type="button" data-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>⌘K</kbd></button>
+    <a class="nav-cta" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="/" data-to="Joey"><span class="n">←</span><span>Home</span><span class="x">↗</span></a>
+  <a href="/guildstew" data-to="Guildstew"><span class="n">D</span><span>Guildstew</span><span class="x">↗</span></a>
+  <a href="/aurora" data-to="Project Aurora"><span class="n">A</span><span>Aurora</span><span class="x">↗</span></a>
+  <a href="/crimson" data-to="Crimson Network"><span class="n">B</span><span>Crimson</span><span class="x">↗</span></a>
+  <a href="/site202" data-to="Site-202"><span class="n">C</span><span>Site-202</span><span class="x">↗</span></a>
+  <a href="/archive" data-to="The Archive"><span class="n">△</span><span>Archive</span><span class="x">↗</span></a>
+  <a href="/#contact" data-to="Joey"><span class="n">09</span><span>Contact</span><span class="x">↗</span></a>
+  <a href="/games/" data-to="Sync Games"><span class="n">↗</span><span>Games</span><span class="x">↗</span></a>
+  <div class="menu-foot">
+    <a class="btn pri" href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer"><span>Book a call</span></a>
+    <button class="btn" type="button" data-search><span>Search the site</span></button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="lost" id="lost">
+  <div class="wrap lost-g">
+    <div class="lost-t">
+      <h1>Dead <em>link.</em></h1>
+      <p class="lost-p">There is no page at <b id="lostAt">this address</b>. It has a typo, or the page has moved.</p>
+      <h2 id="lostH">Most people want one of these</h2>
+      <ul class="lost-l" id="lostL">
+        <li><a href="/#work"><b>The work</b><span>Four communities, with the numbers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/games/internet-graveyard/"><b>The Internet Graveyard</b><span>A game about dead websites, coming soon</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/#contact"><b>Contact</b><span>Tell me what you were looking for</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+      <div class="lost-b">
+        <a class="btn pri" href="/" data-to="Joey"><span>Go to the homepage</span></a>
+        <button class="btn" type="button" data-search><span>Search the site</span></button>
+      </div>
+    </div>
+    <div class="lost-s">
+      <button class="stone" id="stone" type="button" aria-label="Light a candle for this link">
+        <span class="st-r" aria-hidden="true">R.I.P.</span>
+        <span class="st-u" id="stoneU" aria-hidden="true">404</span>
+        <span class="st-y" aria-hidden="true">page not found</span>
+      </button>
     </div>
   </div>
-  <img class="cat7" src="/assets/favicon.svg" width="400" height="400" alt="">
+  <p class="lost-c" id="lostC" role="status"></p>
+</section>
 </main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-me"><a class="foot-b" href="/"><img src="/assets/favicon.svg" width="54" height="54" alt="" loading="lazy"><span>Joey in Sync</span></a>
+      <p>Community architect and author. Built and written by Joey.</p>
+      <div class="foot-socials" aria-label="Social profiles"><a href="https://www.instagram.com/joeyinsync/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@joeyinsync" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@joeyinsync" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.linkedin.com/in/joeyinsync/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+    <div><b class="k">Work</b><a href="/guildstew" data-to="Guildstew">Guildstew</a><a href="/aurora" data-to="Project Aurora">Aurora</a><a href="/crimson" data-to="Crimson Network">Crimson</a><a href="/site202" data-to="Site-202">Site-202</a><a href="/archive" data-to="The Archive">Archive</a></div>
+    <div><b class="k">Built for</b><a href="/for/game-studios" data-to="For game studios">Game studios</a><a href="/for/kickstarter" data-to="For Kickstarter creators">Kickstarter creators</a><a href="/for/agencies" data-to="For agencies">Agencies</a><a href="/games/" data-to="Sync Games">Sync Games</a></div>
+    <div><b class="k">Say hi</b><a href="https://calendly.com/joeyinsync" target="_blank" rel="noopener noreferrer">Book a call</a><a href="mailto:joey@joeyinsync.com">joey@joeyinsync.com</a><a href="/privacy" data-to="Privacy">Privacy policy</a><a href="/imprint" data-to="Imprint">Imprint</a></div>
+  </div>
+</footer>
+
+<script src="/assets/lib/gsap.min.js" defer></script>
+<script src="/assets/lib/ScrollTrigger.min.js" defer></script>
+<script src="/assets/lib/lenis.min.js" defer></script>
+<script src="/assets/lost-page.js?v=20261228-v14" defer></script>
+<script src="/assets/app.js?v=20261228-v13" defer></script>
 </body>
 </html>
