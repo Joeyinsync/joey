@@ -3,22 +3,22 @@ Updated 2027-01-01
 
 Which one to use:
 - FIRST: every email to someone who has not written back yet. This includes follow-ups in the same thread. No image, one link.
-- REPLY: only after the person has written back. Has the animated picture.
+- REPLY: only after the person has written back. Has the animated banner and painted buttons.
 Send the email as HTML. If only plain text is possible, use the PLAIN TEXT versions.
 
 === FIRST (HTML) ===
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="font-family:Arial,Helvetica,sans-serif;"><tr><td style="border-left:3px solid #22a7d6;padding:1px 0 1px 13px;"><div style="font-size:17px;line-height:22px;font-weight:bold;color:#1c0a26;">Jasmine</div><div style="font-size:13px;line-height:19px;color:#5d5568;">Outreach assistant for Joey, Discord community architect</div><div style="font-size:13px;line-height:19px;"><a href="https://joeyinsync.com/" style="color:#6d28d9;text-decoration:none;">joeyinsync.com</a></div></td></tr></table>
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;font-family:Arial,Helvetica,sans-serif;"><tr><td rowspan="3" width="4" bgcolor="#6a6cfc" style="width:4px;min-width:4px;padding:0;background-color:#6a6cfc;background-image:linear-gradient(#22c8ff,#5b7bfd 45%,#c13fe6);border-radius:4px;"></td><td style="padding:0 0 3px 14px;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:29px;color:#1c0a26;">Jasmine</td></tr><tr><td style="padding:0 0 3px 14px;font-size:13px;line-height:19px;color:#4a4257;">Outreach Assistant for Joey</td></tr><tr><td style="padding:0 0 1px 14px;font-size:13px;line-height:19px;"><a href="https://joeyinsync.com/" style="color:#6d28d9;text-decoration:none;font-weight:bold;">joeyinsync.com</a></td></tr></table>
 
 === REPLY (HTML) ===
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" bgcolor="#04060a" style="border-collapse:separate;background-color:#04060a;border:1px solid #1f2a3d;border-radius:14px;font-family:Arial,Helvetica,sans-serif;"><tr><td style="padding:14px 14px 14px 16px;vertical-align:middle;"><img src="https://joeyinsync.com/assets/img/signature-jasmine.gif" width="78" height="78" alt="Jasmine" style="display:block;width:78px;height:78px;border:0;border-radius:50%;"></td><td width="3" style="width:3px;min-width:3px;padding:14px 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td width="3" height="26" bgcolor="#b44dff" style="width:3px;min-width:3px;height:26px;background-color:#b44dff;border-radius:3px 3px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td width="3" height="26" bgcolor="#6a6cfc" style="width:3px;min-width:3px;height:26px;background-color:#6a6cfc;border-radius:0;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td width="3" height="26" bgcolor="#22c8ff" style="width:3px;min-width:3px;height:26px;background-color:#22c8ff;border-radius:0 0 3px 3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td><td style="padding:14px 20px 14px 14px;vertical-align:middle;"><div style="font-size:18px;line-height:22px;font-weight:bold;color:#ffffff;">Jasmine</div><div style="font-size:13px;line-height:18px;color:#7ad9ff;">Outreach assistant for Joey</div><div style="padding-top:7px;font-size:13px;line-height:32px;color:#7c8ba1;"><a href="https://calendly.com/joeyinsync" style="display:inline-block;background-color:#22c8ff;border-radius:7px;padding:5px 12px;margin-right:12px;line-height:18px;color:#04060a;text-decoration:none;font-weight:bold;white-space:nowrap;">Call with Joey</a> <span style="white-space:nowrap;"><a href="https://joeyinsync.com/" style="color:#c9d4e3;text-decoration:none;white-space:nowrap;">Website</a>&nbsp;&middot; <a href="https://www.linkedin.com/in/joeyinsync/" style="color:#c9d4e3;text-decoration:none;white-space:nowrap;">LinkedIn</a></span></div></td></tr></table>
+<div style="font-family:Arial,Helvetica,sans-serif;"><a href="https://joeyinsync.com/" style="text-decoration:none;"><img src="https://joeyinsync.com/assets/img/signature-banner-jasmine.gif" width="460" alt="Jasmine, Outreach Assistant for Joey" style="display:block;width:460px;max-width:100%;height:auto;border:0;font-size:16px;color:#1c0a26;"></a><div style="padding:6px 0 0 4px;line-height:40px;"><a href="https://calendly.com/joeyinsync" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-call-joey.png" width="135" height="40" alt="Call with Joey" style="display:inline-block;width:135px;height:40px;border:0;vertical-align:top;"></a><a href="https://joeyinsync.com/" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-website.png" width="89" height="40" alt="Website" style="display:inline-block;width:89px;height:40px;border:0;vertical-align:top;"></a><a href="https://www.linkedin.com/in/joeyinsync/" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-linkedin.png" width="91" height="40" alt="LinkedIn" style="display:inline-block;width:91px;height:40px;border:0;vertical-align:top;"></a></div></div>
 
 === FIRST (PLAIN TEXT) ===
 Jasmine
-Outreach assistant for Joey, Discord community architect
+Outreach Assistant for Joey
 https://joeyinsync.com
 
 === REPLY (PLAIN TEXT) ===
 Jasmine
-Outreach assistant for Joey
-Book a call with Joey: https://calendly.com/joeyinsync
+Outreach Assistant for Joey
+Call with Joey: https://calendly.com/joeyinsync
 Website: https://joeyinsync.com · Joey's LinkedIn: https://www.linkedin.com/in/joeyinsync/

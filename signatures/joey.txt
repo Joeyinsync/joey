@@ -3,22 +3,22 @@ Updated 2027-01-01
 
 Which one to use:
 - FIRST: every email to someone who has not written back yet. This includes follow-ups in the same thread. No image, one link.
-- REPLY: only after the person has written back. Has the animated picture.
+- REPLY: only after the person has written back. Has the animated banner and painted buttons.
 Send the email as HTML. If only plain text is possible, use the PLAIN TEXT versions.
 
 === FIRST (HTML) ===
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="font-family:Arial,Helvetica,sans-serif;"><tr><td style="border-left:3px solid #22a7d6;padding:1px 0 1px 13px;"><div style="font-size:17px;line-height:22px;font-weight:bold;color:#1c0a26;">Joey</div><div style="font-size:13px;line-height:19px;color:#5d5568;">Discord community architect</div><div style="font-size:13px;line-height:19px;"><a href="https://joeyinsync.com/" style="color:#6d28d9;text-decoration:none;">joeyinsync.com</a></div></td></tr></table>
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;font-family:Arial,Helvetica,sans-serif;"><tr><td rowspan="3" width="4" bgcolor="#6a6cfc" style="width:4px;min-width:4px;padding:0;background-color:#6a6cfc;background-image:linear-gradient(#22c8ff,#5b7bfd 45%,#c13fe6);border-radius:4px;"></td><td style="padding:0 0 3px 14px;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:29px;color:#1c0a26;">Joey</td></tr><tr><td style="padding:0 0 3px 14px;font-size:13px;line-height:19px;color:#4a4257;">Discord Community Architect <span style="font-family:Georgia,serif;font-style:italic;color:#8a3ffc;">&amp;</span> Author</td></tr><tr><td style="padding:0 0 1px 14px;font-size:13px;line-height:19px;"><a href="https://joeyinsync.com/" style="color:#6d28d9;text-decoration:none;font-weight:bold;">joeyinsync.com</a></td></tr></table>
 
 === REPLY (HTML) ===
-<div style="font-family:Arial,Helvetica,sans-serif;"><a href="https://joeyinsync.com/" style="text-decoration:none;"><img src="https://joeyinsync.com/assets/img/signature-banner-joey.gif" width="460" alt="Joey, Discord community architect &amp; author" style="display:block;width:460px;max-width:100%;height:auto;border:0;font-size:16px;color:#1c0a26;"></a><div style="padding:4px 0 0 20px;font-size:14px;line-height:36px;color:#8f86a0;"><a href="https://calendly.com/joeyinsync" style="display:inline-block;background-color:#22c8ff;border-radius:8px;padding:7px 16px;margin-right:16px;line-height:18px;color:#12051a;text-decoration:none;font-weight:bold;white-space:nowrap;">Book a call</a> <span style="white-space:nowrap;"><a href="https://joeyinsync.com/" style="color:#4b2a63;text-decoration:none;white-space:nowrap;">joeyinsync.com</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/joeyinsync/" style="color:#4b2a63;text-decoration:none;white-space:nowrap;">LinkedIn</a></span></div></div>
+<div style="font-family:Arial,Helvetica,sans-serif;"><a href="https://joeyinsync.com/" style="text-decoration:none;"><img src="https://joeyinsync.com/assets/img/signature-banner-joey.gif" width="460" alt="Joey, Discord Community Architect &amp; Author" style="display:block;width:460px;max-width:100%;height:auto;border:0;font-size:16px;color:#1c0a26;"></a><div style="padding:6px 0 0 4px;line-height:40px;"><a href="https://calendly.com/joeyinsync" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-book.png" width="120" height="40" alt="Book a Call" style="display:inline-block;width:120px;height:40px;border:0;vertical-align:top;"></a><a href="https://joeyinsync.com/" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-website.png" width="89" height="40" alt="Website" style="display:inline-block;width:89px;height:40px;border:0;vertical-align:top;"></a><a href="https://www.linkedin.com/in/joeyinsync/" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-linkedin.png" width="91" height="40" alt="LinkedIn" style="display:inline-block;width:91px;height:40px;border:0;vertical-align:top;"></a></div></div>
 
 === FIRST (PLAIN TEXT) ===
 Joey
-Discord community architect
+Discord Community Architect & Author
 https://joeyinsync.com
 
 === REPLY (PLAIN TEXT) ===
 Joey
-Discord community architect & author
-Book a call: https://calendly.com/joeyinsync
+Discord Community Architect & Author
+Book a Call: https://calendly.com/joeyinsync
 Website: https://joeyinsync.com · LinkedIn: https://www.linkedin.com/in/joeyinsync/
