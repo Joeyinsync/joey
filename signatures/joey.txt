@@ -1,0 +1,24 @@
+Joey - email signature for joey@joeyinsync.com
+Updated 2027-01-01
+
+Which one to use:
+- FIRST: every email to someone who has not written back yet. This includes follow-ups in the same thread. No image, one link.
+- REPLY: only after the person has written back. Has the animated picture.
+Send the email as HTML. If only plain text is possible, use the PLAIN TEXT versions.
+
+=== FIRST (HTML) ===
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#222222;"><b>Joey</b><br>Discord community architect<br><a href="https://joeyinsync.com/" style="color:#6d28d9;text-decoration:none;">joeyinsync.com</a></div>
+
+=== REPLY (HTML) ===
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" bgcolor="#04060a" style="border-collapse:separate;background-color:#04060a;border:1px solid #1f2a3d;border-radius:14px;font-family:Arial,Helvetica,sans-serif;"><tr><td style="padding:14px 14px 14px 16px;vertical-align:middle;"><img src="https://joeyinsync.com/assets/img/signature.gif" width="78" height="78" alt="Joey" style="display:block;width:78px;height:78px;border:0;border-radius:50%;"></td><td width="3" style="width:3px;min-width:3px;padding:14px 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td width="3" height="26" bgcolor="#b44dff" style="width:3px;min-width:3px;height:26px;background-color:#b44dff;border-radius:3px 3px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td width="3" height="26" bgcolor="#6a6cfc" style="width:3px;min-width:3px;height:26px;background-color:#6a6cfc;border-radius:0;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td width="3" height="26" bgcolor="#22c8ff" style="width:3px;min-width:3px;height:26px;background-color:#22c8ff;border-radius:0 0 3px 3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td><td style="padding:14px 20px 14px 14px;vertical-align:middle;"><div style="font-size:18px;line-height:22px;font-weight:bold;color:#ffffff;">Joey</div><div style="font-size:13px;line-height:18px;color:#7ad9ff;">Discord community architect &amp; author</div><div style="padding-top:7px;font-size:13px;line-height:32px;color:#7c8ba1;"><a href="https://calendly.com/joeyinsync" style="display:inline-block;background-color:#22c8ff;border-radius:7px;padding:5px 12px;margin-right:12px;line-height:18px;color:#04060a;text-decoration:none;font-weight:bold;white-space:nowrap;">Book a call</a> <span style="white-space:nowrap;"><a href="https://joeyinsync.com/" style="color:#c9d4e3;text-decoration:none;white-space:nowrap;">Website</a>&nbsp;&middot; <a href="https://www.linkedin.com/in/joeyinsync/" style="color:#c9d4e3;text-decoration:none;white-space:nowrap;">LinkedIn</a></span></div></td></tr></table>
+
+=== FIRST (PLAIN TEXT) ===
+Joey
+Discord community architect
+https://joeyinsync.com
+
+=== REPLY (PLAIN TEXT) ===
+Joey
+Discord community architect & author
+Book a call: https://calendly.com/joeyinsync
+Website: https://joeyinsync.com · LinkedIn: https://www.linkedin.com/in/joeyinsync/
