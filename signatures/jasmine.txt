@@ -1,20 +1,24 @@
 Jasmine - email signature for jasmine@joeyinsync.com
-Updated 2026-11-03
+Updated 2027-01-01
 
-New emails: append FULL (HTML) after the message body.
-Replies: append SHORT (HTML) instead.
+Which one to use:
+- FIRST: every email to someone who has not written back yet. This includes follow-ups in the same thread. No image, one link.
+- REPLY: only after the person has written back. Has the animated banner and painted buttons.
 Send the email as HTML. If only plain text is possible, use the PLAIN TEXT versions.
 
-=== FULL (HTML) ===
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" bgcolor="#04060a" style="border-collapse:separate;background-color:#04060a;border:1px solid #1a2331;border-radius:12px;font-family:Arial,Helvetica,sans-serif;"><tr><td style="padding:16px 16px 16px 18px;vertical-align:middle;"><a href="https://joeyinsync.com/" style="text-decoration:none;"><img src="https://joeyinsync.com/assets/img/signature-jasmine.png" width="72" height="72" alt="Jasmine" style="display:block;width:72px;height:72px;border:0;border-radius:50%;"></a></td><td style="padding:16px 22px 16px 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:0 0 0 16px;border-left:2px solid #b44dff;"><div style="font-size:18px;line-height:22px;font-weight:bold;color:#eef2f8;">Jasmine</div><div style="font-size:10.5px;line-height:18px;font-weight:bold;letter-spacing:1.6px;color:#22c8ff;">OUTREACH ASSISTANT</div><div style="font-size:13px;line-height:20px;padding-top:5px;color:#93a3b8;">On behalf of <span style="color:#eef2f8;font-weight:bold;">Joey</span>, Community Architect &amp; Author</div><div style="font-size:13px;line-height:20px;padding-top:7px;color:#93a3b8;"><a href="https://joeyinsync.com/" style="color:#eef2f8;text-decoration:none;white-space:nowrap;">Website</a><span style="color:#b44dff;">&nbsp;&nbsp;&middot;&nbsp;</span> <a href="https://www.linkedin.com/in/joeyinsync/" style="color:#eef2f8;text-decoration:none;white-space:nowrap;">Joey on LinkedIn</a><span style="color:#b44dff;">&nbsp;&nbsp;&middot;&nbsp;</span> <a href="https://calendly.com/joeyinsync" style="color:#22c8ff;text-decoration:none;font-weight:bold;letter-spacing:0.4px;white-space:nowrap;">Book a call with Joey &rarr;</a></div></td></tr></table></td></tr></table>
+=== FIRST (HTML) ===
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;font-family:Arial,Helvetica,sans-serif;"><tr><td rowspan="3" width="4" bgcolor="#6a6cfc" style="width:4px;min-width:4px;padding:0;background-color:#6a6cfc;background-image:linear-gradient(#22c8ff,#5b7bfd 45%,#c13fe6);border-radius:4px;"></td><td style="padding:0 0 3px 14px;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:29px;color:#1c0a26;">Jasmine</td></tr><tr><td style="padding:0 0 3px 14px;font-size:13px;line-height:19px;color:#4a4257;">Outreach Assistant for Joey</td></tr><tr><td style="padding:0 0 1px 14px;font-size:13px;line-height:19px;"><a href="https://joeyinsync.com/" style="color:#6d28d9;text-decoration:none;font-weight:bold;">joeyinsync.com</a></td></tr></table>
 
-=== SHORT (HTML) ===
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;"><tr><td style="padding:0 0 0 10px;border-left:2px solid #b44dff;font-size:13px;line-height:20px;color:#5b6b80;"><b style="color:#111722;">Jasmine</b>&nbsp;&nbsp;&middot;&nbsp;&nbsp;Outreach Assistant&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="https://calendly.com/joeyinsync" style="color:#7c3aed;text-decoration:none;font-weight:bold;white-space:nowrap;">Book a call with Joey &rarr;</a></td></tr></table>
+=== REPLY (HTML) ===
+<div style="font-family:Arial,Helvetica,sans-serif;"><a href="https://joeyinsync.com/" style="text-decoration:none;"><img src="https://joeyinsync.com/assets/img/signature-banner-jasmine.gif" width="460" alt="Jasmine, Outreach Assistant for Joey" style="display:block;width:460px;max-width:100%;height:auto;border:0;font-size:16px;color:#1c0a26;"></a><div style="padding:6px 0 0 4px;line-height:40px;"><a href="https://calendly.com/joeyinsync" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-call-joey.png" width="135" height="40" alt="Call with Joey" style="display:inline-block;width:135px;height:40px;border:0;vertical-align:top;"></a><a href="https://joeyinsync.com/" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-website.png" width="89" height="40" alt="Website" style="display:inline-block;width:89px;height:40px;border:0;vertical-align:top;"></a><a href="https://www.linkedin.com/in/joeyinsync/" style="text-decoration:none;color:#4b2a63;font-size:14px;font-weight:bold;"><img src="https://joeyinsync.com/assets/img/signature-button-linkedin.png" width="91" height="40" alt="LinkedIn" style="display:inline-block;width:91px;height:40px;border:0;vertical-align:top;"></a></div></div>
 
-=== FULL (PLAIN TEXT) ===
-Jasmine · Outreach Assistant
-On behalf of Joey, Community Architect & Author
-Website: https://joeyinsync.com · Joey on LinkedIn: https://www.linkedin.com/in/joeyinsync/ · Book a call with Joey: https://calendly.com/joeyinsync
+=== FIRST (PLAIN TEXT) ===
+Jasmine
+Outreach Assistant for Joey
+https://joeyinsync.com
 
-=== SHORT (PLAIN TEXT) ===
-Jasmine · Outreach Assistant · Book a call with Joey: https://calendly.com/joeyinsync
+=== REPLY (PLAIN TEXT) ===
+Jasmine
+Outreach Assistant for Joey
+Call with Joey: https://calendly.com/joeyinsync
+Website: https://joeyinsync.com · Joey's LinkedIn: https://www.linkedin.com/in/joeyinsync/
