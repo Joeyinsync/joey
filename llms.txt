@@ -56,6 +56,10 @@ Joey is the author of a completed science-fiction novel of approximately 90,000 
 
 "Joey built the backbone of both my communities. On Aurora he took an empty server to thousands of messages a day and designed the onboarding, rules and events that kept it running. On Crimson he built and trained a staff team that ran itself after he moved on. He's who I'd trust with community structure." — Mikey, Owner & Founder, Crimson Network / Project Aurora
 
+## Research by Joey
+
+- [How often do studios post on Steam?](https://joeyinsync.com/research/steam-announcements): 75 hand-picked Steam games and the 658 announcements they posted in the 90 days to 28 November 2026. Median 6 posts per game; games not out yet 3, Early Access 8.5, full release in 2026 6.5, live service 15.5, other older games 1.5 (4 without the nine picked for their Kickstarter history). 50 of the 75 store pages had a direct Discord invite on 2 January 2027. A hand-picked sample, not an average of all of Steam. Data: [games (CSV)](https://joeyinsync.com/assets/data/steam-announcements-2026-games.csv), [posts (CSV)](https://joeyinsync.com/assets/data/steam-announcements-2026-posts.csv).
+
 ## Articles by Joey
 
 - [The State of Gaming Communities 2027](https://www.linkedin.com/pulse/state-gaming-communities-2027-how-industry-builds-manages-jochym-84dvf/): a look at 75 Steam games and how studios talk to their players. 28 November 2026.

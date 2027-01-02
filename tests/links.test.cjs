@@ -23,6 +23,7 @@ const GOES = {
   '/for/agencies': ['/agency', '/for/agencies/'], '/gta6': ['/gta-6', '/GTA6', '/gta-vi', '/gta6/'], '/#for': ['/for', '/for/'],
   '/#contact': ['/contact', '/Contact/', '/contct', '/hire-me'], '/#work': ['/work', '/case-studies', '/case-studies.html', '/projects'],
   '/server-check': ['/check', '/server-check/', '/test', '/Server-Check', '/servercheck', '/is-your-server-dying'],
+  '/research/steam-announcements': ['/research', '/research/', '/steam-research', '/research/steam', '/stats'],
   '/privacy': ['/privacy/', '/privacy-policy', '/Privacy'], '/imprint': ['/imprint/', '/impressum'],
   '/': ['/index', '/home', '/index.html/', '/portfolio'], 'https://calendly.com/joeyinsync': ['/call', '/book-a-call', '/book']
 };

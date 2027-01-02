@@ -1077,6 +1077,7 @@
       { t: 'For Kickstarter creators', u: '/for/kickstarter', p: 'Path', x: 'Kickstarter opens the door. What backers find behind it.' },
       { t: 'For agencies', u: '/for/agencies', p: 'Path', x: 'Scoped, approved, built and handed over to your team.' },
       { t: 'Is your server dying?', u: '/server-check', p: 'Free check', x: 'Eight questions, two minutes, and the one thing to fix first.' },
+      { t: 'How often do studios post on Steam?', u: '/research/steam-announcements', p: 'Research', x: '75 games, 658 posts. See every game and compare yours.' },
       { t: 'Guildstew — client project', u: '/guildstew', p: 'Case D', x: 'A Discord built for a Kickstarter community.' },
       { t: 'Project Aurora — 9 → 2,508 messages/day', u: '/aurora', p: 'Case A', x: 'Cold launch to a living 18+ world.' },
       { t: 'Crimson Network — peak ~1,400 members', u: '/crimson', p: 'Case B', x: 'A staff team that kept running after the handoff.' },
@@ -1098,7 +1099,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20270102-v20';
+      sc.src = '/assets/search-index.js?v=20270102-v21';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);

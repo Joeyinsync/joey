@@ -12,6 +12,7 @@ const PAGES = [
   ['for/kickstarter.html', '/for/kickstarter', 'For Kickstarter creators'],
   ['for/agencies.html', '/for/agencies', 'For agencies'],
   ['server-check.html', '/server-check', 'Server check'],
+  ['research/steam-announcements.html', '/research/steam-announcements', 'Steam research'],
   ['gta6.html', '/gta6', 'GTA VI creators'],
   ['guildstew.html', '/guildstew', 'Guildstew'],
   ['aurora.html', '/aurora', 'Project Aurora'],
