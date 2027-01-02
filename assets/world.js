@@ -370,9 +370,10 @@
   function init() {
     cv = document.createElement('canvas'); cv.id = 'world'; cv.setAttribute('aria-hidden', 'true');
     var old = document.getElementById('world'); if (old) old.replaceWith(cv); else { var st = document.getElementById('still'); body.insertBefore(cv, st ? st.nextSibling : body.firstChild); }
-    var opt = { alpha: false, antialias: kind === 'stew' || kind === 'rain', depth: false, stencil: false, powerPreference: 'default' };
+    var opt = { alpha: false, antialias: kind === 'stew' || kind === 'rain', depth: false, stencil: false, powerPreference: 'default',
+      failIfMajorPerformanceCaveat: !calm };   /* no graphics card: the still picture stays, the page stays quick */
     gl = cv.getContext('webgl', opt) || cv.getContext('experimental-webgl', opt);
-    if (!gl) return drop();
+    if (!gl || !calm && software()) return drop();
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); alive = false; cancelAnimationFrame(raf); raf = 0; setTimeout(function () { if (!alive) init(); }, 700); });
     ac = rgb('--field-rgb', [.133, .784, 1]); ac2 = rgb('--field2-rgb', [.706, .302, 1]); used = [];
     par = gl.getExtension('KHR_parallel_shader_compile'); made = [];
@@ -393,6 +394,12 @@
     needs = made; made = []; alive = true; drawn = 0; shown = false; again = false; skyD = null; kick();
   }
   function drop() { alive = false; cv.remove(); root.classList.add('no-world'); }
+  /* some browsers draw WebGL with the processor and do not say so: read the name of the graphics card */
+  function software() {
+    var n = String(gl.getParameter(gl.RENDERER)), x = /^webkit/i.test(n) && gl.getExtension('WEBGL_debug_renderer_info'); if (x) n = String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL));
+    if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n)) return false;
+    var l = gl.getExtension('WEBGL_lose_context'); if (l) { gl = null; l.loseContext(); } return true;
+  }
   function kick() { if (!raf && alive && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
 
   function frame(now) {

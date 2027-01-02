@@ -82,8 +82,8 @@
 .dk-l{font-size:clamp(17px,1.65vw,25px);line-height:1.35;max-width:30ch;text-wrap:balance}
 .dk .btn{margin-top:8px}
 /* Guildstew: orange, sticker letters */
-.dk[data-ac="guildstew"]{background:#f0641c;color:#fff6e8}
-.dk[data-ac="guildstew"] .dk-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e2540f 8%,rgba(226,84,15,.86) 32%,rgba(226,84,15,0) 62%)}
+.dk[data-ac="guildstew"]{background:#f0641c;color:#fff6e8}.dk[data-ac="guildstew"] h3 small{opacity:1}
+.dk[data-ac="guildstew"] .dk-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#bd4008 24%,rgba(189,64,8,.92) 38%,rgba(189,64,8,0) 64%)}
 .dk[data-ac="guildstew"] .dk-n{font:400 clamp(44px,min(4.9vw,8.6vh),96px)/1.02 "Knewave";white-space:normal;color:#fff6e8;text-shadow:0 5px 0 #8a3206,0 14px 30px rgba(90,30,0,.5);background:none;-webkit-text-fill-color:currentColor;filter:none}
 .dk[data-ac="guildstew"] .btn{background:#fff3df;color:#5a2106;border-color:#fff3df;box-shadow:0 6px 0 #9c3d06}
 /* wordmarks and buttons as each client would cut them */
@@ -131,7 +131,7 @@ var(--k) 2px,calc(100% - var(--k)) 2px,var(--i) var(--k),var(--i) calc(100% - va
   .dk-stage{perspective:none;display:grid;gap:18px}
   .dk{inset:auto;position:relative;will-change:auto;min-height:min(76svh,620px);grid-template-columns:1fr;border-radius:26px}
   .dk-pic::after{background:linear-gradient(0deg,rgba(var(--glass),.98) 18%,rgba(var(--glass),.72) 48%,transparent 78%)!important}
-  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,#e2540f 26%,rgba(226,84,15,.7) 52%,transparent 80%)!important}
+  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,#bd4008 26%,rgba(189,64,8,.7) 52%,transparent 80%)!important}
   .dk-n{font-size:calc(clamp(54px,17vw,120px)*var(--k-n))}.dk[data-ac="aurora"] .dk-n{font-size:clamp(44px,13vw,100px);flex-wrap:wrap}
 }
 .deck.flat{height:auto}.deck.flat .deck-in{position:static;height:auto;overflow:visible}.deck.flat .dk-stage{display:grid;gap:22px}.deck.flat .dk{position:relative;min-height:70vh}
@@ -262,11 +262,11 @@ textarea.own{resize:vertical;min-height:104px;margin:0 0 18px}
   .dk{display:flex;flex-direction:column;min-height:0}
   .dk-pic{position:relative;inset:auto;height:clamp(190px,30svh,270px);flex:none}
   .dk-pic::after,.dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,rgb(var(--glass)) 0,transparent 34%)!important}
-  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,#e2540f 0,transparent 30%)!important}
+  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(0deg,#bd4008 0,transparent 30%)!important}
   .dk-pic img,.dk[data-ac="crimson"] .dk-pic img{width:100%;height:100%;margin:0;object-position:50% 40%;transform:none}
   .dk[data-ac="guildstew"] .dk-pic img{object-position:78% 40%}
   .dk-t{align-self:stretch;padding:14px 22px 28px;gap:14px;background:rgb(var(--glass))}
-  .dk[data-ac="guildstew"] .dk-t{background:#e2540f}
+  .dk[data-ac="guildstew"] .dk-t{background:#bd4008}
   .dk[data-ac="guildstew"] .dk-n{font-size:clamp(34px,9.4vw,60px);line-height:1.06}
   .dk-l{font-size:18px}
 }
@@ -274,7 +274,7 @@ textarea.own{resize:vertical;min-height:104px;margin:0 0 18px}
 
 /* desktop: words get a solid half of the card, the picture gets the other half */
 @media(min-width:901px) and (min-height:560px){
-  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(90deg,#e2540f 45%,rgba(226,84,15,.78) 52%,rgba(226,84,15,0) 66%)}
+  .dk[data-ac="guildstew"] .dk-pic::after{background:linear-gradient(90deg,#bd4008 45%,rgba(189,64,8,.78) 52%,rgba(189,64,8,0) 66%)}
   .dk[data-ac="guildstew"] .dk-pic img{width:70%;margin-left:30%;object-position:82% 50%}
   .dk[data-ac="site"] .dk-pic img{width:68%;margin-left:32%;object-position:50% 40%}
   .dk[data-ac="site"] .dk-pic::after{background:linear-gradient(90deg,#030d11 32%,rgba(3,13,17,.72) 44%,rgba(3,13,17,0) 62%)}
