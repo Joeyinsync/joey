@@ -370,8 +370,7 @@ body:not([data-ac]) .rec-row::before{background:linear-gradient(90deg,rgba(var(-
 /* Mikey owned both Aurora and Crimson: his reference wears both colours */
 .mikey{--duo:linear-gradient(180deg,var(--cr),var(--cy))}
 html body .ref.mikey{border-left:0;padding-left:calc(var(--s3) + 2px);background:var(--duo) left top/2px 100% no-repeat}
-.lref.mikey{border-left-color:transparent;
-  background:var(--duo) left top/2px 100% no-repeat,var(--void-2)}
+.lref.mikey{--l1:255,60,80;--l2:22,224,192;background:linear-gradient(155deg,rgba(255,255,255,.07),transparent 36%),rgba(var(--glass),var(--ga))}
 .lref.mikey::after{background:
   radial-gradient(closest-side at 82% 22%,rgba(var(--cr-rgb),.11),transparent),
   radial-gradient(closest-side at 62% 82%,rgba(var(--cy-rgb),.09),transparent)}
@@ -590,13 +589,14 @@ html.js [data-rv].in{translate:0 0;transition:opacity 900ms var(--e-out),transla
 html.js :is(.sec-title,.big:not(p),.ccta h2,.sync)[data-rv]{translate:none}
 
 /* the lit box */
-.fx,.more{--mx:-600px;--my:-600px;position:relative;isolation:isolate;border-radius:var(--r-l);border:0;
+/* --ring: whole pixels and a colour that never fades out, so no side goes missing */
+.fx,.more{--ring:linear-gradient(135deg,rgba(var(--l1),.9),rgba(var(--l1),.46) 28%,rgba(var(--l2),.4) 64%,rgba(var(--l2),.9));--mx:-600px;--my:-600px;position:relative;isolation:isolate;border-radius:var(--r-l);border:0;
   background:radial-gradient(520px circle at var(--mx) var(--my),rgba(var(--l1),.2),transparent 70%),
     linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,0) 36%),rgba(var(--glass),var(--ga));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 34px 80px -46px #000}
-.fx::before,.more::before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:inherit;padding:1.5px;z-index:4;pointer-events:none;transform:none!important;transition:none;
+  box-shadow:0 34px 80px -46px #000}
+.fx::before,.more::before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:inherit;padding:2px;z-index:4;pointer-events:none;transform:none!important;transition:none;
   background:radial-gradient(460px circle at var(--mx) var(--my),rgb(var(--l2)),rgba(var(--l1),.7) 42%,transparent 76%),
-    linear-gradient(140deg,rgba(var(--l1),.62),rgba(255,255,255,.08) 30%,rgba(255,255,255,.05) 66%,rgba(var(--l2),.55));
+    var(--ring);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .more::after{content:none}
 @media(min-width:901px) and (hover:hover){html.has-world:not(.slow) :is(.fx,.more):not(.no-blur){-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}}
