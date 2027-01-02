@@ -56,6 +56,12 @@ Joey is the author of a completed science-fiction novel of approximately 90,000 
 
 "Joey built the backbone of both my communities. On Aurora he took an empty server to thousands of messages a day and designed the onboarding, rules and events that kept it running. On Crimson he built and trained a staff team that ran itself after he moved on. He's who I'd trust with community structure." — Mikey, Owner & Founder, Crimson Network / Project Aurora
 
+## Articles by Joey
+
+- [The State of Gaming Communities 2027](https://www.linkedin.com/pulse/state-gaming-communities-2027-how-industry-builds-manages-jochym-84dvf/): a look at 75 Steam games and how studios talk to their players. 28 November 2026.
+- [Valve cancelled February's Steam Next Fest. Here's the Plan B I'd run.](https://www.linkedin.com/pulse/valve-cancelled-februarys-steam-next-fest-heres-plan-b-jochym-owqvf/): a February plan for indie teams without the festival. 16 December 2026.
+- [Your Game's Discord Now Has a Public Website. Nobody on Your Team Wrote It.](https://www.linkedin.com/pulse/your-games-discord-now-has-public-website-nobody-team-jochym-sdx5f/): what Discord shows strangers by default and seven steps to check it. 25 November 2026.
+
 ## Contact
 
 - Book a call: https://calendly.com/joeyinsync

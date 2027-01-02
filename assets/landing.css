@@ -45,7 +45,7 @@
 .proof{position:relative;border:1px solid var(--line-2);border-radius:var(--r-l);overflow:hidden;
   background:linear-gradient(180deg,var(--surface-2),var(--surface) 60%);
   box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(var(--ac-rgb),.08)}
-.proof::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;z-index:2;background:var(--ac);box-shadow:0 0 18px rgba(var(--ac-rgb),.6)}
+.proof::before{background:linear-gradient(160deg,var(--ac),rgba(var(--ac-rgb),.5) 40%,rgba(var(--ac-rgb),.75))}
 .proof-img{margin:0;position:relative;aspect-ratio:16/7;overflow:hidden;background:var(--void-2);border-bottom:1px solid var(--line)}
 .proof-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .proof-img::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(11,15,23,.85))}
@@ -112,8 +112,8 @@
 /* ═══ FINAL CALL ═════════════════════════════════════════════ */
 .lp-final{padding-block:0 var(--sec)}
 .lp-final-in{position:relative;overflow:hidden;isolation:isolate;padding:clamp(28px,5vw,64px);border-radius:var(--r-l);
-  border:1px solid transparent;background:linear-gradient(var(--void-2),var(--void-2)) padding-box,var(--grad) border-box}
-.lp-final-in::before{content:"";position:absolute;inset:-30% -10% auto 30%;height:120%;z-index:-1;
+  background:var(--void-2)}
+.lp-final-in::after{content:"";position:absolute;inset:-30% -10% auto 30%;height:120%;z-index:-1;
   background:radial-gradient(closest-side,rgba(var(--pu-rgb),.18),transparent),radial-gradient(closest-side at 70% 60%,rgba(var(--bc-rgb),.14),transparent)}
 .lp-final h2{font:600 clamp(32px,4.4vw,64px)/1.02 var(--f-d);letter-spacing:-.045em;max-width:18ch}
 .lp-final p{margin-top:16px;max-width:56ch;color:var(--text-2);font-size:clamp(16px,1.3vw,18.5px);line-height:1.6}

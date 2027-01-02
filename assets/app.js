@@ -1033,6 +1033,12 @@
   })();
 
 
+  /* an article that is not out yet: say when, and do not send anybody to an empty page */
+  $$('[data-from]').forEach(function (a) {
+    if (Date.now() >= Date.parse(a.getAttribute('data-from'))) return;
+    a.removeAttribute('href'); $('.go', a).textContent = a.getAttribute('data-soon');
+  });
+
   (function inviewVideo() {
     var vids = $$('video[data-inview]');
     if (!vids.length) return;
@@ -1092,7 +1098,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20270102-v19';
+      sc.src = '/assets/search-index.js?v=20270102-v20';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
