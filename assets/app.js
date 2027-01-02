@@ -1068,7 +1068,7 @@
 
     var SUGGEST = [
       { t: 'For game studios', u: '/for/game-studios', p: 'Path', x: 'Onboarding, feedback routes and a staff team for your game’s Discord.' },
-      { t: 'For Kickstarter creators', u: '/for/kickstarter', p: 'Path', x: 'Code-based backer access, support tickets and a home for backers.' },
+      { t: 'For Kickstarter creators', u: '/for/kickstarter', p: 'Path', x: 'Kickstarter opens the door. What backers find behind it.' },
       { t: 'For agencies', u: '/for/agencies', p: 'Path', x: 'Scoped, approved, built and handed over to your team.' },
       { t: 'Is your server dying?', u: '/server-check', p: 'Free check', x: 'Eight questions, two minutes, and the one thing to fix first.' },
       { t: 'Guildstew — client project', u: '/guildstew', p: 'Case D', x: 'A Discord built for a Kickstarter community.' },
@@ -1092,7 +1092,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20270102-v18';
+      sc.src = '/assets/search-index.js?v=20270102-v19';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
