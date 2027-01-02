@@ -327,7 +327,7 @@ html.js .ach:not(.wait) li:not(.no) .ic::after{content:"";position:absolute;inse
   .bar{margin-inline:calc(var(--gut)*-1);flex-direction:column;gap:0}
   .bar nav a{padding:0 15px;font-size:15.5px}
   .bar nav{scroll-padding-left:20px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .bar-q{flex:none;margin:0 14px 12px}.bar-q input{height:44px}.bar-q>svg{top:13px}
+  .bar-q{flex:none;margin:0 14px 12px}.js .bar-q[hidden]{display:block;visibility:hidden}.bar-q input{height:44px}.bar-q>svg{top:13px}
   .bar-q ul{width:100%;top:48px}
   .cap-s{padding:16px 16px 18px}
   .fe-d button{width:46px}.fe-c{gap:8px}

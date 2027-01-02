@@ -1051,7 +1051,9 @@
       });
     }, { threshold: 0.25 });
 
-    vids.forEach(function (v) { io.observe(v); });
+    /* the page comes first: clips start once everything you can read is there */
+    var go = function () { setTimeout(function () { vids.forEach(function (v) { io.observe(v); }); }, 600); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
   })();
 
   /* ─────────────────────────────────────────────
@@ -1090,7 +1092,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20270102-v17';
+      sc.src = '/assets/search-index.js?v=20270102-v18';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
