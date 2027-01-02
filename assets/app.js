@@ -175,9 +175,12 @@
       ScrollTrigger.create({
         trigger: el, start: 'top 88%', once: true,
         onEnter: function () {
+          var box = el.closest('.num-t') || el;   // hold the final width so the text beside it never rewraps
+          box.style.minWidth = Math.ceil(box.getBoundingClientRect().width) + 'px';
           el.textContent = '0';   // real value ships in the HTML for no-JS
           gsap.to(o, {
             v: to, duration: 1.9, ease: 'power3.out',
+            onComplete: function () { box.style.minWidth = ''; },
             onUpdate: function () {
               el.textContent = (dec ? o.v.toFixed(dec) : Math.round(o.v).toLocaleString('en-US')) + suffix;
             }
@@ -1087,7 +1090,7 @@
       if (loading) return;
       loading = true;
       var sc = document.createElement('script');
-      sc.src = '/assets/search-index.js?v=20261228-v16';
+      sc.src = '/assets/search-index.js?v=20270102-v17';
       sc.onload = function () { prep(window.SEARCH_INDEX || []); done(); };
       sc.onerror = function () { prep([]); done(); };
       document.head.appendChild(sc);
